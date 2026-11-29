@@ -48,8 +48,8 @@ AOC_ALIASES = {"Clos de Vougeot": "Clos Vougeot", "Crozes-Hermitage": "Crozes-Er
                "Bourgogne": "Bourgogne Côte d'Or, Hautes-Côtes de Beaune, Hautes-Côtes de Nuits, Côte Chalonnaise, Épineuil",
                "Muscadet Sèvre et Maine": "Clisson, Gorges, Le Pallet, Château-Thébaud, Goulaine, Monnières-Saint-Fiacre, Mouzillon-Tillières",
                "Côtes de Bordeaux": "Blaye, Côtes de Blaye, Sainte-Foy-Bordeaux, Sainte-Foy Côtes de Bordeaux, Blaye Côtes de Bordeaux, Cadillac Côtes de Bordeaux, Castillon Côtes de Bordeaux, Francs Côtes de Bordeaux",
-               "Languedoc": "Pézenas, Grès de Montpellier, Saint-Saturnin, Montpeyroux, Cabrières, Sommières",
-               "Grés de Montpellier": "Grès de Montpellier (ancienne dénomination de l'AOC Languedoc)", "Laudun": "Côtes du Rhône Villages Laudun (ancien nom)",
+               "Languedoc": "Pézenas, Grés de Montpellier, Saint-Saturnin, Montpeyroux, Cabrières, Sommières",
+               "Grés de Montpellier": "Grés de Montpellier (ancienne dénomination de l'AOC Languedoc)", "Laudun": "Côtes du Rhône Villages Laudun (ancien nom)",
                "Boutenac": "Corbières-Boutenac (ancien nom)", "Graves": "", "Anjou Brissac": "Anjou Villages Brissac (ancien nom)", "La Livinière": "Minervois-La Livinière (ancien nom)",
                "Coulée de Serrant": "Savennières Coulée de Serrant (ancien nom)",
                "Vin de Savoie ": ""}

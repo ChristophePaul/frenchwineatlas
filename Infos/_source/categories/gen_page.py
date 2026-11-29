@@ -142,8 +142,8 @@ def pyramid():
               f'<span class="bt"><i style="width:{area}%"></i></span><span class="bv">{area}&nbsp;%</span></div>'
               f'<div class="bar"><span class="bl" data-fr="Volume" data-en="Volume">Volume</span>'
               f'<span class="bt"><i style="width:{vol}%"></i></span><span class="bv">{vol}&nbsp;%</span></div></div></div>')
-    rows = [("AOC / AOP", "404 300 ha", "404,300 ha", "55 %", "15,0 Mhl", "15.0 Mhl", "42 %"),
-            ("IGP", "200 300 ha", "200,300 ha", "27 %", "10,6 Mhl", "10.6 Mhl", "29 %"),
+    rows = [("AOC / AOP", "404 300 ha", "404,300 ha", "55 %", "15,0 Mhl", "15.0 Mhl", "43 %"),
+            ("IGP", "200 300 ha", "200,300 ha", "27 %", "10,6 Mhl", "10.6 Mhl", "30 %"),
             ("Vin de France (VSIG)", "38 700 ha", "38,700 ha", "5 %", "1,7 Mhl", "1.7 Mhl", "5 %"),
             ("Cognac &amp; Armagnac *", "90 300 ha", "90,300 ha", "12 %", "7,8 Mhl", "7.8 Mhl", "22 %")]
     trs = "".join(

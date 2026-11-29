@@ -55,8 +55,43 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
 
+# English forms for answers written once in French (used by same()).
+SAME_EN = {
+ 'Alcée': 'Alcaeus', 'Homère': 'Homer', 'Sophocle': 'Sophocles', 'Pindare': 'Pindar',
+ 'Virgile': 'Virgil', 'Ovide': 'Ovid', 'Catulle': 'Catullus',
+ 'Bourgogne': 'Burgundy', 'Val de Loire': 'Loire Valley',
+ 'Cuivre': 'Copper', 'Inox': 'Stainless steel', 'Fonte': 'Cast iron', 'Laiton': 'Brass',
+ 'La bonne chauffe': 'The bonne chauffe (second distillation)', 'La première chauffe': 'The first heating',
+ 'La repasse froide': 'The cold repasse', 'La réduction': 'Reduction (adding water)',
+ 'La cicadelle': 'The leafhopper', 'La drosophile': 'The fruit fly', 'Le doryphore': 'The Colorado beetle',
+ 'Le phylloxéra': 'Phylloxera',
+ 'La loi Capus': 'The Capus law', 'La loi Evin': 'The Évin law', 'La loi Griffe': 'The Griffe law', 'La loi Royer': 'The Royer law',
+ 'Le BIVB': 'The BIVB', 'Le BNIC': 'The BNIC', 'Le CIVB': 'The CIVB', 'Le CIVC': 'The CIVC',
+ 'Le Calvados': 'Calvados', 'Le Cognac': 'Cognac', 'Le Kirsch': 'Kirsch', 'L’Armagnac': 'Armagnac',
+ 'Le Floc de Gascogne': 'Floc de Gascogne', 'Le Macvin du Jura': 'Macvin du Jura',
+ 'Le Pineau des Charentes': 'Pineau des Charentes', 'Le Pommeau de Normandie': 'Pommeau de Normandie',
+ 'Le brouillis': 'The brouillis', 'Le cœur': 'The heart', 'Les queues': 'The tails', 'Le rancio': 'Rancio',
+ 'Le châtaignier': 'Chestnut', 'Le chêne': 'Oak', 'Le merisier': 'Wild cherry', 'L’acacia': 'Acacia',
+ 'Les Anglais': 'The English', 'Les Hollandais': 'The Dutch', 'Les Vénitiens': 'The Venetians',
+ 'Les moines de Cluny': 'The monks of Cluny',
+ 'Les aubues': 'The aubues', 'Les boulbènes': 'The boulbènes', 'Les groies': 'The groies',
+ 'Les terres blanches': 'The terres blanches',
+ 'Angélus et Pavie': 'Angélus and Pavie', 'Cheval Blanc et Ausone': 'Cheval Blanc and Ausone',
+ 'Figeac et Angélus': 'Figeac and Angélus', 'Figeac et Pavie': 'Figeac and Pavie',
+ '1953 et 1959': '1953 and 1959', '≈ 2 millions d’ha': '≈ 2 million ha',
+}
+
+
+def _en_number(x):
+    x = re.sub(r'^1 an$', '1 year', x)
+    x = re.sub(r'^(\d+) ans$', r'\1 years', x)
+    x = re.sub(r'(\d),(\d)', r'\1.\2', x)          # 4,5 L -> 4.5 L
+    x = re.sub(r'(\d) (\d{3})\b', r'\1,\2', x)     # 767 000 ha -> 767,000 ha
+    return x
+
+
 def same(x):
-    return (x, x)
+    return (x, SAME_EN.get(x, _en_number(x)))
 
 
 REGION_EN = {'Bourgogne': 'Burgundy', 'Val de Loire': 'Loire Valley', 'Vallée du Rhône': 'Rhône Valley',
@@ -421,8 +456,8 @@ H('first6', 3, 'categ', ('Laquelle de ces appellations faisait partie des <b>six
   ('Les six premières : Arbois, Cassis, Châteauneuf-du-Pape, Cognac, Monbazillac et Tavel.', 'The first six: Arbois, Cassis, Châteauneuf-du-Pape, Cognac, Monbazillac and Tavel.'), CAT, LK_CAT)
 H('first6b', 3, 'categ', ('Laquelle de ces appellations faisait partie des <b>six premières AOC</b> (1936) ?', 'Which of these was among the <b>first six AOCs</b> (1936)?'),
   same('Monbazillac'), [same('Sauternes'), same('Chablis'), same('Sancerre')],
-  ('Sauternes, Chablis et Sancerre sont arrivés plus tard dans l’année 1936. Les six premières : Arbois, Cassis, Châteauneuf-du-Pape, Cognac, Monbazillac, Tavel.',
-   'Sauternes, Chablis and Sancerre came later in 1936. The first six: Arbois, Cassis, Châteauneuf-du-Pape, Cognac, Monbazillac, Tavel.'), CAT, LK_CAT)
+  ('Sauternes et Sancerre sont arrivés plus tard dans l’année 1936, Chablis en janvier 1938. Les six premières : Arbois, Cassis, Châteauneuf-du-Pape, Cognac, Monbazillac, Tavel.',
+   'Sauternes and Sancerre came later in 1936, Chablis in January 1938. The first six: Arbois, Cassis, Châteauneuf-du-Pape, Cognac, Monbazillac, Tavel.'), CAT, LK_CAT)
 H('capus', 3, 'categ', ('Qui est considéré comme le « père » de l’AOC ?', 'Who is considered the “father” of the AOC?'),
   same('Joseph Capus'), [same('Louis Pasteur'), same('Jules Guyot'), same('Émile Peynaud')],
   ('Agronome et sénateur de la Gironde, Joseph Capus inspire les lois de 1927 et 1935 et préside le Comité national jusqu’en 1947.',

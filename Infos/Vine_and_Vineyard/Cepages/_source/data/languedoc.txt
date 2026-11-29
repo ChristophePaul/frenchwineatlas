@@ -39,7 +39,7 @@ Rouge: grenache N/P; lledoner pelut N/P; mourvèdre N/P; syrah N/P; carignan N/A
 Rouge: grenache N/P; lledoner pelut N/P; mourvèdre N/P; syrah N/P; carignan N/A ≤40 %; cinsaut N/A ≤40 %; counoise N/A; grenache gris G/A; morrastel N/A; piquepoul noir N/A; rivairenc N/A; terret noir N/A
 Rosé: grenache N/P; lledoner pelut N/P; mourvèdre N/P; syrah N/P; bourboulenc B/A; carignan blanc B/A; carignan N/A; cinsaut N/A; clairette B/A; counoise N/A; grenache blanc B/A; grenache gris G/A; macabeu B/A; marsanne B/A; morrastel N/A; piquepoul blanc B/A; piquepoul noir N/A; rivairenc N/A; roussanne B/A; terret blanc B/A; terret noir N/A; tourbat B/A; vermentino B/A; viognier B/A
 Blanc: bourboulenc B/P; clairette B/P; grenache blanc B/P; marsanne B/P; piquepoul blanc B/P; roussanne B/P; tourbat B/P; vermentino B/P; carignan blanc B/A; macabeu B/A; terret blanc B/A; viognier B/A ≤10 %
-! Au moins 2 cépages, aucun >80 % ; rouges : grenache + lledoner + mourvèdre + syrah ≥40 % de l'assemblage. Dénominations : Cabrières, Grès de Montpellier, La Méjanelle, Montpeyroux, Pézenas, Quatourze, Saint-Christol, Saint-Drézéry, Saint-Georges-d'Orques, Saint-Saturnin, Sommières.
+! Au moins 2 cépages, aucun >80 % ; rouges : grenache + lledoner + mourvèdre + syrah ≥40 % de l'assemblage. Dénominations : Cabrières, Grés de Montpellier, La Méjanelle, Montpeyroux, Pézenas, Quatourze, Saint-Christol, Saint-Drézéry, Saint-Georges-d'Orques, Saint-Saturnin, Sommières.
 
 = Limoux | Languedoc | CDC Limoux
 Rouge: merlot N/P ≥50 % (vignoble); cot N/C; grenache N/C; syrah N/C; cabernet franc N/A; cabernet-sauvignon N/A

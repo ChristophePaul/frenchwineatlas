@@ -90,6 +90,31 @@ SOURCES = [
                  'Ramos-Madrigal J. <i>et al.</i> (2019). Palaeogenomic insights into the origins of French grapevine diversity. <i>Nature Plants</i> 5: 595–603 (medieval Orléans seed = Savagnin).' + doi('10.1038/s41477-019-0437-5')),
     ('muscat', 'Crespan M., Milani N. (2001). The Muscats: a molecular analysis of synonyms, homonyms and genetic relationships within a large family of grapevine cultivars. <i>Vitis</i> 40(1) : 23–30.',
                'Crespan M., Milani N. (2001). The Muscats: a molecular analysis of synonyms, homonyms and genetic relationships within a large family of grapevine cultivars. <i>Vitis</i> 40(1): 23–30.'),
+    # --- France section
+    ('narbonne', 'Encyclopædia Britannica, « Narbonne » (Narbo Martius, colonie romaine fondée en 118 av. J.-C.).' + L('https://www.britannica.com/place/Narbonne', 'britannica.com'),
+                 'Encyclopædia Britannica, “Narbonne” (Narbo Martius, Roman colony founded in 118 BC).' + L('https://www.britannica.com/place/Narbonne', 'britannica.com')),
+    ('diodore', 'Diodore de Sicile (I<sup>er</sup> s. av. J.-C.). <i>Bibliothèque historique</i>, livre V, 26 : les marchands italiens échangent une amphore de vin contre un esclave gaulois.' + L('https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/5B*.html', 'texte'),
+                'Diodorus Siculus (1st c. BC). <i>Library of History</i>, book V, 26: Italian merchants trade an amphora of wine for a Gaulish slave.' + L('https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/5B*.html', 'text')),
+    ('pline', 'Pline l’Ancien (≈&nbsp;77). <i>Histoire naturelle</i>, livre XIV : §&nbsp;26-27 (vignes « allobrogique » de Vienne et « biturique » des Bituriges de Bordeaux) ; §&nbsp;132 (près des Alpes, le vin est conservé dans des récipients de bois cerclés).' + L('https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Pliny_the_Elder/14*.html', 'texte'),
+              'Pliny the Elder (≈&nbsp;77). <i>Natural History</i>, book XIV: §&nbsp;26–27 (“Allobrogica” vine of Vienne and “Biturica” of the Bituriges of Bordeaux); §&nbsp;132 (near the Alps, wine is kept in hooped wooden vessels).' + L('https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Pliny_the_Elder/14*.html', 'text')),
+    ('ausone', 'Ausone (≈&nbsp;371). <i>Mosella</i> (La Moselle), poème décrivant les coteaux de vigne de la Moselle ; l’auteur est né à Burdigala (Bordeaux).',
+               'Ausonius (≈&nbsp;371). <i>Mosella</i>, poem describing the vine-covered slopes of the Moselle; the author was born in Burdigala (Bordeaux).'),
+    ('devillis', 'Capitulaire <i>De villis</i> (≈&nbsp;800), art. 48 : les pressoirs des domaines royaux doivent être bien tenus, et personne ne doit fouler la vendange aux pieds.' + L('https://fr.wikisource.org/wiki/Capitulaire_De_Villis', 'wikisource'),
+                 'Capitulary <i>De villis</i> (≈&nbsp;800), art. 48: presses on royal estates must be kept in good order, and no one may tread the grapes with their feet.' + L('https://fr.wikisource.org/wiki/Capitulaire_De_Villis', 'wikisource (in French)')),
+    ('pepys', 'Pepys S., <i>Journal</i>, 10 avril 1663 : à la taverne Royal Oak de Londres, il boit « une sorte de vin français appelé Ho Bryan ».' + L('https://www.pepysdiary.com/diary/1663/04/10/', 'pepysdiary.com'),
+              'Pepys S., <i>Diary</i>, 10 April 1663: at the Royal Oak tavern in London he drinks “a sort of French wine, called Ho Bryan”.' + L('https://www.pepysdiary.com/diary/1663/04/10/', 'pepysdiary.com')),
+    ('chaptal', 'Chaptal J.-A. (1807). <i>L’Art de faire le vin</i>. Paris, Deterville (ajout de sucre au moût : la « chaptalisation »).',
+                'Chaptal J.-A. (1807). <i>L’Art de faire le vin</i>. Paris, Deterville (adding sugar to the must: “chaptalisation”).'),
+    ('pasteur', 'Pasteur L. (1866). <i>Études sur le vin, ses maladies, causes qui les provoquent, procédés nouveaux pour le conserver et pour le vieillir</i>. Paris, Imprimerie impériale.',
+                'Pasteur L. (1866). <i>Études sur le vin, ses maladies, causes qui les provoquent, procédés nouveaux pour le conserver et pour le vieillir</i>. Paris, Imprimerie impériale (in French).'),
+    ('clicquot', 'Maison Veuve Clicquot, historique (Barbe-Nicole Ponsardin, veuve en 1805 ; table de remuage 1816 ; premier rosé d’assemblage 1818) ; <i>Oxford Companion to Wine</i>, « Clicquot ».',
+                 'Veuve Clicquot house history (Barbe-Nicole Ponsardin, widowed in 1805; riddling table 1816; first blended rosé 1818); <i>Oxford Companion to Wine</i>, “Clicquot”.'),
+    ('loi1905', 'Loi du 1<sup>er</sup> août 1905 sur les fraudes et falsifications en matière de produits ou de services ; loi du 6 mai 1919 relative à la protection des appellations d’origine (<i>Journal officiel</i>).',
+                'Law of 1 August 1905 on fraud and falsification of products and services; law of 6 May 1919 on the protection of appellations of origin (<i>Journal officiel</i>).'),
+    ('revolte', 'Article « Révolte des vignerons du Languedoc » (1907 : meeting de Montpellier le 9 juin, ≈&nbsp;600&nbsp;000 à 800&nbsp;000 personnes ; loi du 29 juin 1907 contre le mouillage des vins et l’abus du sucrage), Wikipédia.' + L('https://fr.wikipedia.org/wiki/R%C3%A9volte_des_vignerons_du_Languedoc', 'wikipedia'),
+                'Article “Revolt of the Languedoc winegrowers” (1907: Montpellier rally on 9 June, ≈&nbsp;600,000 to 800,000 people; law of 29 June 1907 against watering wine and excessive sugaring), Wikipedia.' + L('https://en.wikipedia.org/wiki/Revolt_of_the_Languedoc_winegrowers', 'wikipedia')),
+    ('emeutes', 'Article « Champagne Riots » (délimitation de 1908 excluant l’Aube, émeutes de 1911), Wikipédia.' + L('https://en.wikipedia.org/wiki/Champagne_Riots', 'wikipedia'),
+                'Article “Champagne Riots” (1908 delimitation excluding the Aube, riots of 1911), Wikipedia.' + L('https://en.wikipedia.org/wiki/Champagne_Riots', 'wikipedia')),
 ]
 NUM = {k: i + 1 for i, (k, _, _) in enumerate(SOURCES)}
 
@@ -312,6 +337,155 @@ ERAS.append(era('crises', ('08 · Crises & lois', '08 · Crises & laws'),
       ('Le décret-loi du <b>30 juillet 1935</b> crée le Comité national des appellations d’origine, futur <b>INAO</b>. Les premières AOC sont reconnues le <b>15 mai 1936</b> : Arbois, Cassis, Châteauneuf-du-Pape, Cognac, Monbazillac et Tavel' + r('inao') + '. Voir aussi <a href="../Categories_of_French_Wines.html">Comprendre l’AOC-AOP</a>.',
        'The decree-law of <b>30 July 1935</b> created the National Committee for Appellations of Origin, later the <b>INAO</b>. The first AOCs were recognised on <b>15 May 1936</b>: Arbois, Cassis, Châteauneuf-du-Pape, Cognac, Monbazillac and Tavel' + r('inao') + '. See also <a href="../Categories_of_French_Wines.html">Understanding AOC-AOP</a>.'))]))
 
+# 9 · France
+ACTORS = [
+    (('≈ 600 – 500 av. J.-C.', 'c. 600 – 500 BC'), ('Grecs & Étrusques', 'Greeks & Etruscans'), ('l’apportent', 'brought it'),
+     ('Les Grecs de Marseille et les marchands étrusques font connaître le vin aux peuples du sud de la Gaule, d’abord comme marchandise importée' + r('marseille', 'lattes') + '.',
+      'The Greeks of Marseille and Etruscan merchants introduced wine to the peoples of southern Gaul, first as an imported good' + r('marseille', 'lattes') + '.')),
+    (('≈ 425 av. J.-C.', 'c. 425 BC'), ('Les Gaulois', 'The Gauls'), ('le font les premiers', 'made it first'),
+     ('Ce sont des habitants gaulois de <b>Lattes</b> qui pressent le premier vin connu fait sur le sol français ; plus tard, les Gaulois conservent le vin dans des <b>tonneaux de bois cerclés</b>' + r('lattes', 'pline') + '.',
+      'Gaulish inhabitants of <b>Lattes</b> pressed the first known wine made on French soil; later, Gauls kept wine in <b>hooped wooden casks</b>' + r('lattes', 'pline') + '.')),
+    (('II<sup>e</sup> s. av. – IV<sup>e</sup> s.', '2nd c. BC – 4th c.'), ('Les Romains', 'The Romans'), ('le répandent', 'spread it'),
+     ('De Narbonne à la Moselle, la vigne gagne presque toute la Gaule ; les premiers cépages « gaulois » sont nommés par Pline' + r('pline', 'dion') + '.',
+      'From Narbonne to the Moselle, the vine spread across almost all of Gaul; the first “Gaulish” grape varieties are named by Pliny' + r('pline', 'dion') + '.')),
+    (('V<sup>e</sup> – XV<sup>e</sup> s.', '5th – 15th c.'), ('Moines & évêques', 'Monks & bishops'), ('le préservent et l’affinent', 'kept and refined it'),
+     ('Évêchés et abbayes (Cluny, Cîteaux…) entretiennent et agrandissent les vignobles, observent les parcelles et constituent des clos' + r('oxford', 'dion') + '.',
+      'Bishoprics and abbeys (Cluny, Cîteaux…) maintained and extended vineyards, observed plots and built up walled <i>clos</i>' + r('oxford', 'dion') + '.')),
+    (('XII<sup>e</sup> – XVIII<sup>e</sup> s.', '12th – 18th c.'), ('Princes & marchands', 'Princes & merchants'), ('le font connaître', 'made it famous'),
+     ('Ducs de Bourgogne, rois, papes d’Avignon, négociants anglais et hollandais : la demande des cours et des ports façonne les grands vignobles' + r('dion', 'oxford') + '.',
+      'Dukes of Burgundy, kings, the Avignon popes, English and Dutch merchants: the demand of courts and ports shaped the great vineyards' + r('dion', 'oxford') + '.')),
+    (('XIX<sup>e</sup> s.', '19th c.'), ('Savants', 'Scientists'), ('le comprennent', 'understood it'),
+     ('Chaptal, Pasteur, Planchon, Millardet : la chimie, la microbiologie et la botanique expliquent la fermentation et sauvent la vigne de ses maladies' + r('chaptal', 'pasteur', 'phyllo') + '.',
+      'Chaptal, Pasteur, Planchon, Millardet: chemistry, microbiology and botany explained fermentation and saved the vine from its diseases' + r('chaptal', 'pasteur', 'phyllo') + '.')),
+    (('XX<sup>e</sup> s.', '20th c.'), ('Vignerons & État', 'Growers & the State'), ('le protègent', 'protected it'),
+     ('Après les fraudes et les révoltes, les lois de 1905, 1919 et 1935 fondent le système des appellations d’origine' + r('loi1905', 'revolte', 'inao') + '.',
+      'After frauds and revolts, the laws of 1905, 1919 and 1935 founded the appellation-of-origin system' + r('loi1905', 'revolte', 'inao') + '.')),
+]
+
+
+def actors_html():
+    return ''.join(f'<article class="ac"><div class="ac-when">{t(w)}</div><h4>{t(who)}</h4>{t(verb, "p", "ac-verb")}{blk(body)}</article>'
+                   for w, who, verb, body in ACTORS)
+
+
+def cards(lst):
+    return '<div class="evs">' + ''.join(f'<article class="ev"><div class="ev-when">{t(w)}</div><h3>{t(h3)}</h3>{blk(body)}</article>'
+                                         for w, h3, body in lst) + '</div>'
+
+
+FR_PERIODS = [
+    (('Antiquité', 'Antiquity'), ('Les origines du vin français', 'The origins of French wine'), [
+        (('≈ 600 av. J.-C.', 'c. 600 BC'),
+         ('Marseille, porte d’entrée du vin', 'Marseille, the gateway for wine'),
+         ('Les Grecs de Phocée fondent <b>Massalia</b>. Par ce port, le vin et la culture du banquet grec remontent vers l’intérieur de la Gaule' + r('marseille', 'dion') + '. La vigne sauvage poussait déjà en France, mais rien ne montre qu’on en faisait du vin.',
+          'Greeks from Phocaea founded <b>Massalia</b>. Through this port, wine and the Greek banqueting culture travelled inland into Gaul' + r('marseille', 'dion') + '. The wild vine already grew in France, but nothing shows it was made into wine.')),
+        (('≈ 500 – 425 av. J.-C.', 'c. 500 – 425 BC'),
+         ('Lattes : des Gaulois deviennent vignerons', 'Lattes: Gauls become winemakers'),
+         ('Au port gaulois de <b>Lattara</b>, le vin arrive d’abord d’Italie dans des amphores étrusques (≈&nbsp;500 av. J.-C.). Vers ≈&nbsp;425 av. J.-C., les habitants installent un <b>pressoir en pierre</b> et font leur propre vin : c’est le plus ancien vin connu <b>produit</b> en France' + r('lattes') + '.',
+          'At the Gaulish port of <b>Lattara</b>, wine first arrived from Italy in Etruscan amphorae (≈&nbsp;500 BC). Around ≈&nbsp;425 BC, the inhabitants built a <b>stone press</b> and made their own wine: the oldest known wine <b>made</b> in France' + r('lattes') + '.')),
+        (('II<sup>e</sup> – I<sup>er</sup> s. av. J.-C.', '2nd – 1st c. BC'),
+         ('Une amphore contre un esclave', 'An amphora for a slave'),
+         ('Rome fonde <b>Narbonne</b> en 118 av. J.-C., sa première colonie hors d’Italie' + r('narbonne') + '. Les Gaulois achètent alors d’énormes quantités de vin italien : selon Diodore de Sicile, les marchands obtiennent <b>un esclave pour une amphore</b>' + r('diodore') + '.',
+          'Rome founded <b>Narbonne</b> in 118 BC, its first colony outside Italy' + r('narbonne') + '. Gauls then bought huge quantities of Italian wine: according to Diodorus Siculus, merchants got <b>a slave for an amphora</b>' + r('diodore') + '.')),
+        (('I<sup>er</sup> s.', '1st c.'),
+         ('Les premiers cépages « français »', 'The first “French” grapes'),
+         ('Pline l’Ancien décrit deux vignes de Gaule adaptées au froid : l’<b>allobrogique</b>, des Allobroges de la région de Vienne (vallée du Rhône), et la <b>biturique</b>, des Bituriges Vivisques de Bordeaux. Il note aussi que, près des Alpes, on garde le vin dans des <b>récipients de bois cerclés</b> : le tonneau' + r('pline') + '.',
+          'Pliny the Elder describes two cold-hardy vines of Gaul: the <b>Allobrogica</b>, of the Allobroges around Vienne (Rhône valley), and the <b>Biturica</b>, of the Bituriges Vivisci of Bordeaux. He also notes that near the Alps wine is kept in <b>hooped wooden vessels</b>: the cask' + r('pline') + '.')),
+        (('I<sup>er</sup> – IV<sup>e</sup> s.', '1st – 4th c.'),
+         ('La Gaule se couvre de vignes', 'Gaul covers itself in vines'),
+         ('La vigne remonte la vallée du Rhône, gagne le Bordelais, la Bourgogne, la Loire et la Moselle' + r('dion', 'oxford') + '. Vers 371, le poète <b>Ausone</b>, né à Bordeaux, chante les coteaux plantés de vignes de la <b>Moselle</b>' + r('ausone') + '.',
+          'The vine moved up the Rhône valley and reached Bordeaux, Burgundy, the Loire and the Moselle' + r('dion', 'oxford') + '. Around 371 the poet <b>Ausonius</b>, born in Bordeaux, sang of the vine-planted slopes of the <b>Moselle</b>' + r('ausone') + '.'))]),
+    (('Moyen Âge', 'Middle Ages'), ('Moines, rois et papes', 'Monks, kings and popes'), [
+        (('≈ 800', 'c. 800'),
+         ('Charlemagne règle la vendange', 'Charlemagne regulates the harvest'),
+         ('Le capitulaire <i>De villis</i>, qui organise les domaines royaux, demande que les <b>pressoirs</b> soient bien tenus et interdit de <b>fouler le raisin aux pieds</b>, par souci de propreté' + r('devillis') + '.',
+          'The capitulary <i>De villis</i>, which ran the royal estates, required <b>presses</b> to be kept in good order and banned <b>treading the grapes with feet</b>, for cleanliness' + r('devillis') + '.')),
+        (('X<sup>e</sup> – XII<sup>e</sup> s.', '10th – 12th c.'),
+         ('Les abbayes, premières « maisons »', 'Abbeys, the first “houses”'),
+         ('Les Bénédictins de <b>Cluny</b> (910) puis les Cisterciens de <b>Cîteaux</b> (1098) reçoivent des vignes en dons et les exploitent pendant des siècles ; Cîteaux constitue le <b>Clos de Vougeot</b>. Voir <a href="#moyen-age">06 · Moyen Âge</a>' + r('oxford', 'johnson') + '.',
+          'The Benedictines of <b>Cluny</b> (910) and then the Cistercians of <b>Cîteaux</b> (1098) received vineyards as gifts and farmed them for centuries; Cîteaux built up the <b>Clos de Vougeot</b>. See <a href="#moyen-age">06 · Middle Ages</a>' + r('oxford', 'johnson') + '.')),
+        (('XII<sup>e</sup> – XV<sup>e</sup> s.', '12th – 15th c.'),
+         ('Le vignoble suit les fleuves et les villes', 'The vineyard follows rivers and towns'),
+         ('Le géographe Roger Dion a montré que les grands vignobles naissent près des <b>marchés</b> et des <b>voies d’eau</b> : l’Île-de-France et ses « vins françois » pour Paris, Bordeaux et La Rochelle pour l’Angleterre et les pays du Nord, l’Yonne pour Paris' + r('dion') + '. En 1152, le mariage d’Aliénor d’Aquitaine ouvre le marché anglais au <b>claret</b> bordelais' + r('oxford') + '.',
+          'The geographer Roger Dion showed that the great vineyards grew up near <b>markets</b> and <b>waterways</b>: Île-de-France and its “vins françois” for Paris, Bordeaux and La Rochelle for England and the North, the Yonne for Paris' + r('dion') + '. In 1152 the marriage of Eleanor of Aquitaine opened the English market to Bordeaux <b>claret</b>' + r('oxford') + '.')),
+        (('1309 – 1377', '1309 – 1377'),
+         ('Les papes à Avignon', 'The popes in Avignon'),
+         ('Installée à Avignon, la cour pontificale stimule les vignobles de la vallée du Rhône ; le pape <b>Jean XXII</b> fait bâtir un château à <b>Châteauneuf</b>, qui deviendra Châteauneuf-du-Pape' + r('oxford') + '.',
+          'Settled in Avignon, the papal court boosted the vineyards of the Rhône valley; Pope <b>John XXII</b> had a castle built at <b>Châteauneuf</b>, which became Châteauneuf-du-Pape' + r('oxford') + '.')),
+        (('1395', '1395'),
+         ('Le duc protège le pinot', 'The duke protects Pinot'),
+         ('<b>Philippe le Hardi</b> fait arracher le gamay en Bourgogne au profit du pinot : un prince légifère pour la qualité. Voir <a href="#moyen-age">06 · Moyen Âge</a>' + r('gamay') + '.',
+          '<b>Philip the Bold</b> had Gamay uprooted in Burgundy in favour of Pinot: a prince legislating for quality. See <a href="#moyen-age">06 · Middle Ages</a>' + r('gamay') + '.'))]),
+    (('XVII<sup>e</sup> – XVIII<sup>e</sup> s.', '17th – 18th c.'), ('Grands crus et bulles', 'Great growths and bubbles'), [
+        (('1663', '1663'),
+         ('Haut-Brion, le premier « château »', 'Haut-Brion, the first “château”'),
+         ('<b>Arnaud de Pontac</b> vend le vin de son domaine sous le nom de la propriété. Le 10 avril 1663, l’Anglais <b>Samuel Pepys</b> note avoir bu à Londres un vin français « appelé Ho Bryan » : le premier vin connu sous le nom de son château' + r('pepys', 'oxford') + '.',
+          '<b>Arnaud de Pontac</b> sold his estate’s wine under the estate’s name. On 10 April 1663 the Englishman <b>Samuel Pepys</b> recorded drinking in London a French wine “called Ho Bryan”: the first wine known by its château’s name' + r('pepys', 'oxford') + '.')),
+        (('XVII<sup>e</sup> s.', '17th c.'),
+         ('Les Hollandais assèchent le Médoc', 'The Dutch drain the Médoc'),
+         ('Des ingénieurs hollandais drainent les marais du <b>Médoc</b>, ouvrant les graves qui porteront les grands crus. Les négociants hollandais achètent aussi vins blancs et eaux-de-vie de la façade atlantique' + r('oxford', 'johnson') + '.',
+          'Dutch engineers drained the marshes of the <b>Médoc</b>, opening up the gravel banks that would carry the great growths. Dutch merchants also bought white wines and brandies from the Atlantic coast' + r('oxford', 'johnson') + '.')),
+        (('1668 – 1715', '1668 – 1715'),
+         ('Dom Pérignon n’a pas inventé le champagne', 'Dom Pérignon did not invent Champagne'),
+         ('Cellérier de l’abbaye d’<b>Hautvillers</b>, <b>Dom Pierre Pérignon</b> améliore l’assemblage des raisins et le pressurage des raisins noirs en vin blanc. Mais il cherchait plutôt à éviter les bulles : la prise de mousse en bouteille était déjà décrite en Angleterre en 1662' + r('oxford', 'johnson') + '.',
+          'Cellarer of <b>Hautvillers</b> abbey, <b>Dom Pierre Pérignon</b> improved the blending of grapes and the pressing of black grapes into white wine. But he rather tried to avoid bubbles: secondary fermentation in bottle had already been described in England in 1662' + r('oxford', 'johnson') + '.')),
+        (('1728 – 1729', '1728 – 1729'),
+         ('Le champagne voyage en bouteille', 'Champagne travels in bottle'),
+         ('Un arrêt royal du 25 mai 1728 autorise le transport du vin de Champagne en bouteilles. En 1729 est fondée <b>Ruinart</b>, la plus ancienne maison de champagne' + r('oxford') + '.',
+          'A royal decree of 25 May 1728 allowed Champagne wine to be shipped in bottles. In 1729 <b>Ruinart</b>, the oldest Champagne house, was founded' + r('oxford') + '.'))]),
+    (('XIX<sup>e</sup> s.', '19th c.'), ('Le siècle des savants', 'The century of science'), [
+        (('1807', '1807'),
+         ('Chaptal et le sucre', 'Chaptal and sugar'),
+         ('Chimiste et ministre de Napoléon, <b>Jean-Antoine Chaptal</b> publie <i>L’Art de faire le vin</i> et recommande d’ajouter du sucre au moût des années froides : c’est la <b>chaptalisation</b>' + r('chaptal') + '.',
+          'Chemist and minister under Napoleon, <b>Jean-Antoine Chaptal</b> published <i>L’Art de faire le vin</i> and recommended adding sugar to the must in cold years: <b>chaptalisation</b>' + r('chaptal') + '.')),
+        (('1816 – 1818', '1816 – 1818'),
+         ('La veuve Clicquot', 'The widow Clicquot'),
+         ('Veuve à 27 ans, <b>Barbe-Nicole Ponsardin</b> dirige sa maison de Reims. On lui doit la <b>table de remuage</b> (1816), qui rend le champagne limpide, et le premier <b>rosé d’assemblage</b> (1818)' + r('clicquot') + '.',
+          'Widowed at 27, <b>Barbe-Nicole Ponsardin</b> ran her Reims house. She is credited with the <b>riddling table</b> (1816), which made Champagne clear, and the first <b>blended rosé</b> (1818)' + r('clicquot') + '.')),
+        (('1866', '1866'),
+         ('Pasteur explique le vin', 'Pasteur explains wine'),
+         ('Dans ses <i>Études sur le vin</i>, <b>Louis Pasteur</b> montre que des micro-organismes vivants font la fermentation et causent les « maladies » du vin, et propose de le chauffer légèrement pour le conserver : la future <b>pasteurisation</b>' + r('pasteur') + '.',
+          'In his <i>Études sur le vin</i>, <b>Louis Pasteur</b> showed that living micro-organisms carry out fermentation and cause wine’s “diseases”, and proposed heating it gently to preserve it: the future <b>pasteurisation</b>' + r('pasteur') + '.')),
+        (('1850 – 1885', '1850 – 1885'),
+         ('Trois fléaux venus d’ailleurs', 'Three plagues from abroad'),
+         ('L’<b>oïdium</b> ravage le vignoble dans les années 1850 (remède : le soufre), puis le <b>phylloxéra</b> à partir de ≈&nbsp;1863 (remède : la greffe, voir <a href="#crises">08</a>), enfin le <b>mildiou</b> en 1878 ; à Bordeaux, <b>Alexis Millardet</b> met au point la <b>bouillie bordelaise</b> (sulfate de cuivre et chaux) en 1885' + r('oxford', 'phyllo') + '.',
+          '<b>Powdery mildew</b> ravaged vineyards in the 1850s (cure: sulphur), then <b>phylloxera</b> from ≈&nbsp;1863 (cure: grafting, see <a href="#crises">08</a>), and finally <b>downy mildew</b> in 1878; in Bordeaux, <b>Alexis Millardet</b> developed <b>Bordeaux mixture</b> (copper sulphate and lime) in 1885' + r('oxford', 'phyllo') + '.'))]),
+    (('XX<sup>e</sup> – XXI<sup>e</sup> s.', '20th – 21st c.'), ('Des lois pour l’origine', 'Laws for origin'), [
+        (('1905', '1905'),
+         ('La loi contre les fraudes', 'The law against fraud'),
+         ('Après le phylloxéra, faux vins, vins mouillés et vins de raisins secs inondent le marché. La loi du <b>1<sup>er</sup> août 1905</b> réprime les fraudes et prévoit de délimiter les régions de production' + r('loi1905', 'inao') + '.',
+          'After phylloxera, fake wines, watered wines and raisin wines flooded the market. The law of <b>1 August 1905</b> punished fraud and provided for production areas to be delimited' + r('loi1905', 'inao') + '.')),
+        (('1907', '1907'),
+         ('La révolte du Midi', 'The revolt of the Midi'),
+         ('Ruinés par la chute des prix, les vignerons du Languedoc se soulèvent derrière <b>Marcelin Albert</b> ; le 9 juin, ≈&nbsp;600&nbsp;000 à 800&nbsp;000 personnes manifestent à Montpellier. La loi du 29 juin 1907 combat le mouillage et l’abus du sucrage' + r('revolte') + '.',
+          'Ruined by falling prices, the winegrowers of Languedoc rose up behind <b>Marcelin Albert</b>; on 9 June, ≈&nbsp;600,000 to 800,000 people marched in Montpellier. The law of 29 June 1907 fought watering and excessive sugaring' + r('revolte') + '.')),
+        (('1908 – 1911', '1908 – 1911'),
+         ('Les émeutes de Champagne', 'The Champagne riots'),
+         ('La délimitation de 1908 exclut l’<b>Aube</b> de la Champagne ; vignerons de la Marne et de l’Aube s’affrontent jusqu’aux émeutes de 1911. Où tracer la limite d’un vignoble devient une question nationale' + r('emeutes') + '.',
+          'The 1908 delimitation left the <b>Aube</b> out of Champagne; growers of the Marne and the Aube clashed until the riots of 1911. Where to draw a vineyard’s boundary became a national issue' + r('emeutes') + '.')),
+        (('1919 – 1936', '1919 – 1936'),
+         ('De l’appellation à l’AOC', 'From appellation to AOC'),
+         ('La loi du <b>6 mai 1919</b> protège les appellations d’origine devant les tribunaux ; celle de <b>1935</b> crée l’INAO et les AOC, qui fixent aussi cépages, rendements et méthodes. Voir <a href="#crises">08 · Crises &amp; lois</a>' + r('loi1905', 'inao') + '.',
+          'The law of <b>6 May 1919</b> protected appellations of origin through the courts; that of <b>1935</b> created INAO and the AOCs, which also set grapes, yields and methods. See <a href="#crises">08 · Crises &amp; laws</a>' + r('loi1905', 'inao') + '.')),
+        (('2024', '2024'),
+         ('La France aujourd’hui', 'France today'),
+         ('Avec ≈&nbsp;783&nbsp;000 hectares de vignes plantées, la France a le <b>2<sup>e</sup> vignoble du monde</b> derrière l’Espagne, et elle est le <b>1<sup>er</sup> exportateur de vin en valeur</b> (≈&nbsp;11,7 milliards d’euros)' + r('oiv') + '.',
+          'With ≈&nbsp;783,000 hectares of vines planted, France has the <b>world’s 2nd-largest vineyard</b> behind Spain, and is the <b>leading wine exporter by value</b> (≈&nbsp;€11.7 billion)' + r('oiv') + '.'))]),
+]
+
+france_body = ('<div class="panel answer" id="qui-france"><h3>' + t(('En bref : qui a créé, qui a développé le vin en France&nbsp;?', 'In short: who created and who developed wine in France?')) + '</h3>'
+    + blk(('Personne n’a « inventé » le vin français : il est l’œuvre de plusieurs peuples et de plusieurs métiers, sur 2&nbsp;500 ans.',
+           'No one “invented” French wine: it is the work of several peoples and several trades, over 2,500 years.'))
+    + '<div class="acs">' + actors_html() + '</div></div>')
+for (per, sub, lst) in FR_PERIODS:
+    france_body += f'<div class="fr-per"><h3 class="per">{t(per)}<small>{t(sub)}</small></h3>{cards(lst)}</div>'
+
+ERAS.append(f'<section class="sec" id="france"><div class="sec-head">{t(("09 · Le vin en France", "09 · Wine in France"), "p", "kick")}'
+    f'{t(("Qui a fait <em>le vin français</em>&nbsp;?", "Who made <em>French wine</em>?"), "h2")}</div>'
+    f'<div class="panel lede">' + blk(('Le vin est arrivé en France par la Méditerranée, il y a ≈&nbsp;2&nbsp;600 ans. Des Grecs aux moines, des négociants aux savants, puis aux vignerons et aux lois d’appellation, voici, période par période, ceux qui l’ont créé, répandu et façonné.',
+                                       'Wine reached France from the Mediterranean ≈&nbsp;2,600 years ago. From the Greeks to the monks, from merchants to scientists, and on to growers and appellation laws, here, period by period, are those who created, spread and shaped it.'))
+    + '</div>' + france_body + '</section>')
+
 # ------------------------------------------------------------------ ancestral grapes
 GRAPES = [
     ('Vitis vinifera sylvestris', 'Vitis vinifera sylvestris', ('La vigne sauvage', 'The wild vine'), '#6b8f4e',
@@ -359,7 +533,7 @@ def grapes_html():
 TOC = [('origines', '01 Origines', '01 Origins'), ('chine', '02 Chine', '02 China'), ('caucase', '03 Caucase', '03 Caucasus'),
        ('egypte', '04 Égypte', '04 Egypt'), ('mediterranee', '05 Grèce & Rome', '05 Greece & Rome'),
        ('moyen-age', '06 Moyen Âge', '06 Middle Ages'), ('temps-modernes', '07 Temps modernes', '07 Early modern'),
-       ('crises', '08 Phylloxéra & AOC', '08 Phylloxera & AOC'), ('cepages', 'Cépages ancestraux', 'Ancestral grapes'),
+       ('crises', '08 Phylloxéra & AOC', '08 Phylloxera & AOC'), ('france', '09 La France', '09 France'), ('cepages', '10 Cépages ancestraux', '10 Ancestral grapes'),
        ('sources', 'Sources', 'Sources')]
 
 KEYS = [
@@ -424,6 +598,15 @@ CSS = r'''
   .sources-list li:target{color:var(--title);background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:6px;}
   .sources-list a{color:var(--gold);}
   .method{font-size:12.5px;color:var(--faint);line-height:1.6;margin:14px 0 0;}
+  .acs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:16px;}
+  .ac{padding:14px 16px;border-radius:14px;border:1px solid var(--hair);background:var(--glass);border-left:3px solid var(--gold);}
+  .ac-when{font-size:11.5px;color:var(--muted);}
+  .ac h4{margin:2px 0 0;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--title);}
+  .ac-verb{margin:0 0 6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  .ac p.L{margin:0;font-size:13.6px;line-height:1.58;}
+  .fr-per{margin-top:26px;}
+  .per{margin:0;font-family:var(--serif);font-weight:500;font-size:26px;color:var(--title);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--hair-hi);padding-bottom:6px;}
+  .per small{font-family:inherit;font-size:15px;font-style:italic;color:var(--gold-soft);}
   @media (max-width:900px){ .keys{grid-template-columns:repeat(2,minmax(0,1fr));} .sources-list{columns:1;} }
   @media (max-width:620px){
     .fr-row{grid-template-columns:1fr;gap:4px;}
@@ -440,7 +623,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Histoire du vin</title>
-<meta name="description" content="Histoire du vin, de la domestication de la vigne il y a 11 000 ans à la naissance des AOC : Chine, Géorgie, Égypte, Rome, Moyen Âge, phylloxéra, cépages ancestraux. Faits sourcés.">
+<meta name="description" content="Histoire du vin, de la domestication de la vigne il y a 11 000 ans à la naissance des AOC : Chine, Géorgie, Égypte, Rome, histoire du vin en France, Moyen Âge, phylloxéra, cépages ancestraux. Faits sourcés.">
 <style>
 @@BASE_CSS@@
 @@CSS@@
@@ -469,7 +652,7 @@ TEMPLATE = '''<!DOCTYPE html>
 
   <section class="sec" id="cepages">
     <div class="sec-head">
-      <p class="kick" data-fr="09 · Les cépages ancestraux" data-en="09 · Ancestral grapes">09 · Les cépages ancestraux</p>
+      <p class="kick" data-fr="10 · Les cépages ancestraux" data-en="10 · Ancestral grapes">10 · Les cépages ancestraux</p>
       <h2 data-fr="Les ancêtres <em>de nos cépages</em>" data-en="The ancestors <em>of our grapes</em>">Les ancêtres <em>de nos cépages</em></h2>
     </div>
     <div class="panel lede">@@GRAPES_LEAD@@</div>

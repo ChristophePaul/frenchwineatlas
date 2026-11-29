@@ -327,7 +327,7 @@ def main():
     rep = {
         '@@BASE_CSS@@': base_css(),
         '@@PRO_ICON@@': PRO_ICON,
-        '@@PLATE_COTE@@': plate(IMG + 'cote_dor_section.webp', 'Coupe de la Côte d’Or / Côte d’Or cross-section', 1600, 1090, 'wide'),
+        '@@PLATE_COTE@@': plate(IMG + 'cote_dor_section.webp?v=20261025', 'Coupe de la Côte d’Or / Côte d’Or cross-section', 1600, 1098, 'wide'),
         '@@COTE_LINKS@@': cote_links,
         '@@CLIMAT_VOUGEOT@@': climat('Vougeot'),
         '@@HILLSIDE@@': hillside(),
