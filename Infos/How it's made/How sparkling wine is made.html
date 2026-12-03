@@ -1,1167 +1,989 @@
+<!doctype html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-fr="Comment se font les vins effervescents" data-en="How Sparkling Wine Is Made — Illustrated">Comment se font les vins effervescents</title>
-<style>
-  :root{
-    --parch:#f4ecd8; --parch2:#efe4c8; --ink:#2b2018; --ink-soft:#5c4a38;
-    --red:#7a1220; --red-lt:#a83247; --red-bg:#f6e2e2;
-    --white:#6f8b1e; --white-lt:#9bb43f; --white-bg:#eef2dd;
-    --sweet:#b8860b; --sweet-lt:#d4a72c; --sweet-bg:#f7eccf;
-    --rose:#c25b6e; --rose-lt:#dd8595; --rose-bg:#fbe6ea;
-    --gold:#b8892b; --line:#c9b98f; --card:#fbf6e9;
-    --cg:#bd9a2a; --cg-lt:#e3c766; --cm:#4f7d5e; --cm-lt:#7faa8c;
-    --an:#c26a3c; --an-lt:#df9469; --ch:#b24a86; --ch-lt:#d27fae;
-    --shadow:0 2px 6px rgba(60,40,20,.18);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    color:var(--ink); background:var(--parch);
-    background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 60%),
-                     radial-gradient(circle at 85% 90%,rgba(180,140,60,.10),transparent 55%);
-    line-height:1.5; -webkit-font-smoothing:antialiased;
-  }
-  header.top{
-    text-align:center; padding:26px 16px 10px;
-    border-bottom:3px double var(--gold);
-    background:linear-gradient(#fbf6e9,#f4ecd8);
-  }
-  .titlerow{display:flex; align-items:center; justify-content:center; gap:20px}
-  .tdeco{flex:0 0 auto; width:48px; height:56px; color:var(--gold); opacity:.9}
-  .tdeco.flip{transform:scaleX(-1)}
-  .tdeco svg{width:100%; height:100%; display:block}
-  @media(max-width:560px){ .tdeco{display:none} }
-  header.top h1{
-    margin:0; font-size:clamp(28px,5vw,46px); font-style:italic; letter-spacing:.5px;
-    font-variant:small-caps; color:var(--ink);
-  }
-  header.top p{margin:6px auto 0; max-width:640px; color:var(--ink-soft); font-size:15px}
-  .wrap{max-width:1180px; margin:0 auto; padding:16px}
-
-  /* toggle bar */
-  .tabs{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:18px 0 6px}
-  .tab{
-    cursor:pointer; border:1px solid var(--line); background:var(--card);
-    padding:9px 18px; border-radius:24px; font-size:15px; font-variant:small-caps;
-    letter-spacing:.4px; color:var(--ink-soft); transition:.15s; user-select:none;
-    font-weight:600;
-  }
-  .tab:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
-  .tab[data-k="red"].on{background:var(--red); color:#fff; border-color:var(--red)}
-  .tab[data-k="white"].on{background:var(--white); color:#fff; border-color:var(--white)}
-  .tab[data-k="sweet"].on{background:var(--sweet); color:#fff; border-color:var(--sweet)}
-  .tab[data-k="rose"].on{background:var(--rose); color:#fff; border-color:var(--rose)}
-  .tab[data-k="champagne"].on{background:var(--cg); color:#fff; border-color:var(--cg)}
-  .tab[data-k="cremant"].on{background:var(--cm); color:#fff; border-color:var(--cm)}
-  .tab[data-k="ancestrale"].on{background:var(--an); color:#fff; border-color:var(--an)}
-  .tab[data-k="charmat"].on{background:var(--ch); color:#fff; border-color:var(--ch)}
-  .hint{text-align:center; font-size:13px; color:var(--ink-soft); font-style:italic; margin:2px 0 14px}
-
-  /* layout: flows + detail panel */
-  .stage{display:grid; grid-template-columns:1fr 380px; gap:22px; align-items:start}
-  @media(max-width:900px){ .stage{grid-template-columns:1fr} }
-
-  .flows{display:flex; gap:26px; justify-content:center; flex-wrap:wrap}
-  .flow{flex:1 1 300px; min-width:270px; max-width:440px}
-  .flow h2{
-    text-align:center; font-variant:small-caps; letter-spacing:1px; margin:0 0 14px;
-    font-size:22px; padding:8px; border-radius:8px; color:#fff;
-  }
-  .flow.red h2{background:linear-gradient(var(--red-lt),var(--red))}
-  .flow.white h2{background:linear-gradient(var(--white-lt),var(--white))}
-  .flow.sweet h2{background:linear-gradient(var(--sweet-lt),var(--sweet))}
-  .flow.rose h2{background:linear-gradient(var(--rose-lt),var(--rose))}
-  .flow.champagne h2{background:linear-gradient(var(--cg-lt),var(--cg))}
-  .flow.cremant h2{background:linear-gradient(var(--cm-lt),var(--cm))}
-  .flow.ancestrale h2{background:linear-gradient(var(--an-lt),var(--an))}
-  .flow.charmat h2{background:linear-gradient(var(--ch-lt),var(--ch))}
-
-  .node{
-    position:relative; background:var(--card); border:1.5px solid var(--line);
-    border-left:6px solid var(--nc,#999); border-radius:10px; padding:10px 14px;
-    margin:0 auto; cursor:pointer; box-shadow:var(--shadow); transition:.15s; max-width:360px;
-    display:flex; align-items:center; gap:13px; text-align:left;
-  }
-  .node:hover{transform:translateX(3px); border-color:var(--nc)}
-  .node:hover .icon{transform:scale(1.08) rotate(-3deg)}
-  .node.active{outline:3px solid var(--nc); outline-offset:2px}
-  .node .icon{flex:0 0 46px; width:46px; height:46px; color:var(--nc); transition:.15s}
-  .node .icon svg{width:100%; height:100%; display:block}
-  .node .n-body{flex:1 1 auto; min-width:0}
-  .node .n-title{font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px}
-  .node .n-fr{font-style:italic; color:var(--ink-soft); font-size:13px; margin-top:1px}
-  .node .n-sub{font-size:12.5px; color:var(--ink-soft); margin-top:4px}
-  .badge{
-    font-size:10px; font-variant:small-caps; letter-spacing:.5px; font-weight:700;
-    padding:1px 7px; border-radius:10px; background:var(--parch2); color:var(--ink-soft);
-    border:1px solid var(--line); white-space:nowrap;
-  }
-  .arrow{display:flex; justify-content:center; color:var(--nc,#bbb); font-size:22px; line-height:1; margin:2px 0}
-  .flow.red{--nc:var(--red)} .flow.white{--nc:var(--white)}
-  .flow.sweet{--nc:var(--sweet)} .flow.rose{--nc:var(--rose)}
-  .flow.champagne{--nc:var(--cg)} .flow.cremant{--nc:var(--cm)}
-  .flow.ancestrale{--nc:var(--an)} .flow.charmat{--nc:var(--ch)}
-
-  /* detail panel */
-  .side{position:sticky; top:14px}
-  .panel{
-    background:var(--card); border:1.5px solid var(--line);
-    border-top:5px solid var(--gold); border-radius:12px; padding:20px; box-shadow:var(--shadow);
-    min-height:220px;
-  }
-  @media(max-width:900px){ .side{position:static} }
-  .panel .d-head{display:flex; gap:15px; align-items:center; margin-bottom:8px}
-  .panel .hero{flex:0 0 62px; width:62px; height:62px}
-  .panel .hero svg{width:100%; height:100%; display:block}
-  .panel .ph{font-variant:small-caps; letter-spacing:.5px; color:var(--gold); font-size:13px; font-weight:700}
-  .panel h3{margin:2px 0 2px; font-size:24px}
-  .panel .fr{font-style:italic; color:var(--ink-soft); margin:0 0 12px; font-size:15px}
-  .panel p{margin:0 0 11px; font-size:15px}
-  .panel .why{background:var(--parch2); border-radius:8px; padding:10px 12px; font-size:14px; margin:0 0 11px}
-  .panel .why b{color:var(--red)}
-  .panel .meta{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px}
-  .panel .empty{color:var(--ink-soft); font-style:italic; text-align:center; padding:40px 10px}
-  .g,.gdemo{color:var(--red); border-bottom:1px dotted var(--red); cursor:help; font-weight:600}
-  .gdemo{cursor:default}
-
-  /* hover preview picture (below the detail panel) */
-  #hoverpic{
-    margin:14px 0 0; display:none; text-align:center;
-    background:var(--card); border:1.5px solid var(--line);
-    border-top:5px solid var(--cg); border-radius:12px; padding:12px;
-    box-shadow:var(--shadow);
-  }
-  #hoverpic img{max-width:100%; height:auto; border-radius:8px; display:block; margin:0 auto; cursor:zoom-in}
-  #hoverpic figcaption{
-    margin-top:8px; font-variant:small-caps; letter-spacing:.5px;
-    font-size:13px; color:var(--ink-soft);
-  }
-
-  /* enlarged picture (lightbox) */
-  #bigpic{
-    position:fixed; inset:0; z-index:100; display:none;
-    align-items:center; justify-content:center; padding:24px;
-    background:rgba(20,12,6,.72);
-  }
-  #bigpic.show{display:flex}
-  .bigpic-inner{position:relative; max-width:92vw; max-height:92vh}
-  .bigpic-inner img{
-    max-width:92vw; max-height:92vh; width:auto; height:auto; display:block;
-    border-radius:10px; border:3px solid var(--card); box-shadow:0 10px 40px rgba(0,0,0,.5);
-  }
-  #bigpic-close{
-    position:absolute; top:-16px; right:-16px; width:40px; height:40px; padding:0;
-    display:flex; align-items:center; justify-content:center;
-    border-radius:50%; border:2px solid var(--card); background:var(--cg); color:#fff;
-    font-size:24px; line-height:1; cursor:pointer; box-shadow:var(--shadow);
-  }
-  #bigpic-close:hover{background:var(--cg-lt)}
-
-  /* prose + glossary */
-  section.prose{margin-top:40px; border-top:3px double var(--gold); padding-top:20px}
-  section.prose h2{font-variant:small-caps; letter-spacing:.5px; text-align:center; font-size:26px; margin:0 0 6px}
-  details.acc{background:var(--card); border:1px solid var(--line); border-radius:9px; margin:8px 0; overflow:hidden}
-  details.acc>summary{cursor:pointer; padding:12px 16px; font-weight:700; font-size:17px; list-style:none; display:flex; justify-content:space-between; align-items:center}
-  details.acc>summary::-webkit-details-marker{display:none}
-  details.acc>summary::after{content:"+"; color:var(--gold); font-size:22px; font-weight:400}
-  details.acc[open]>summary::after{content:"–"}
-  details.acc .body{padding:0 16px 14px; font-size:15px; color:var(--ink)}
-  details.acc.red>summary{border-left:6px solid var(--red)}
-  details.acc.white>summary{border-left:6px solid var(--white)}
-  details.acc.sweet>summary{border-left:6px solid var(--sweet)}
-  details.acc.champagne>summary{border-left:6px solid var(--cg)}
-  details.acc.cremant>summary{border-left:6px solid var(--cm)}
-  details.acc.ancestrale>summary{border-left:6px solid var(--an)}
-  details.acc.charmat>summary{border-left:6px solid var(--ch)}
-
-  .glist{columns:2; column-gap:26px}
-  @media(max-width:640px){ .glist{columns:1} }
-  .glitem{break-inside:avoid; margin:0 0 12px; padding:0 0 0 2px}
-  .glitem dt{font-weight:700; color:var(--red)}
-  .glitem dd{margin:1px 0 0; font-size:14px; color:var(--ink)}
-  .glitem dd .en{color:var(--ink-soft); font-style:italic}
-
-  footer{text-align:center; color:var(--ink-soft); font-size:13px; padding:26px 16px 40px}
-
-  /* tooltip */
-  #tip{position:fixed; z-index:50; max-width:260px; background:#2b2018; color:#f4ecd8;
-    font-size:13px; padding:8px 11px; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.35);
-    pointer-events:none; opacity:0; transition:opacity .12s; line-height:1.4}
-  #tip b{color:var(--sweet-lt)}
-</style>
-
-<header class="top">
+<title>Comment se fait le champagne — organigramme</title>
 <!--fw-theme:start--><script src="../../assets/theme.js"></script><!--fw-theme:end-->
 <!--fw-favicon:start--><link rel="icon" href="../../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="../../assets/favicon.png" sizes="192x192"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><!--fw-favicon:end-->
-  <div class="titlerow">
-    <span class="tdeco" id="deco1"></span>
-    <h1 data-fr="Comment se font les effervescents" data-en="How Sparkling Wine Is Made">Comment se font les effervescents</h1>
-    <span class="tdeco flip" id="deco2"></span>
-  </div>
-  <p data-fr="Comment les bulles entrent dans la bouteille : les quatre routes françaises vers le vin effervescent. Touchez une étape pour en lire le détail, survolez les &lt;span class=&quot;gdemo&quot;&gt;termes soulignés&lt;/span&gt; pour une définition rapide." data-en="How the bubbles get into the bottle — the four French roads to sparkling wine.
-     Tap any step to open the details, hover the &lt;span class=&quot;gdemo&quot;&gt;underlined terms&lt;/span&gt; for a quick definition.">Comment les bulles entrent dans la bouteille : les quatre routes françaises vers le vin effervescent. Touchez une étape pour en lire le détail, survolez les <span class="gdemo">termes soulignés</span> pour une définition rapide.</p>
+<style>
+  :root{
+    --parch:#f4ecd8; --parch2:#efe4c8; --card:#fbf6e9; --ink:#2b2018; --ink-soft:#5c4a38;
+    --gold:#b8892b; --line:#c9b98f;
+    --medal-ink:#fbf2e0; --shadow:0 2px 6px rgba(60,40,20,.18);
+    --nc:var(--w);
+  }
+  html[data-theme="dark"]{
+    --parch:#280a11; --parch2:#1f070d; --card:#3a111b; --ink:#f1e8d8; --ink-soft:#ccb4a3;
+    --gold:#e4c68b; --line:rgba(217,179,107,.40);
+    --shadow:0 2px 6px rgba(0,0,0,.35);
+  }
+
+  /* per-wine palettes */
+  :root{--w:#8a6a12; --w-lt:#b8922e; --w-bg:#f5ecd2}
+  :root[data-wine="cremant"]{--w:#5d7a2a; --w-lt:#86a24c; --w-bg:#e8efd8}
+  :root[data-wine="anc"]{--w:#a1522c; --w-lt:#c97a52; --w-bg:#f6e4d8}
+  html[data-theme="dark"][data-wine="cremant"]{--w:#93b35a; --w-lt:#b2cd7c; --w-bg:#2b3417}
+  html[data-theme="dark"][data-wine="anc"]{--w:#d07e55; --w-lt:#e3a07c; --w-bg:#3e2216}
+  :root[data-wine="charmat"]{--w:#2c6e6a; --w-lt:#4f9b95; --w-bg:#dfeeec}
+  :root[data-wine="gaz"]{--w:#4a5f86; --w-lt:#7489b0; --w-bg:#e3e8f2}
+  html[data-theme="dark"]{--w:#c9a54a; --w-lt:#e0c16e; --w-bg:#3d3112}
+  html[data-theme="dark"][data-wine="charmat"]{--w:#4fa39c; --w-lt:#78c2bb; --w-bg:#173634}
+  html[data-theme="dark"][data-wine="gaz"]{--w:#7d95c4; --w-lt:#a1b5dc; --w-bg:#1f2a40}
+  :root{--phase:color-mix(in srgb, var(--w) 5%, transparent); --phase-bd:color-mix(in srgb, var(--w) 25%, transparent)}
+
+  /* wine toggle */
+  .wines{position:sticky; top:0; z-index:30; display:flex; justify-content:center; padding:10px 8px; margin:0 -16px 6px;
+    background:color-mix(in srgb, var(--parch) 88%, transparent); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+  .wines .seg{display:inline-flex; gap:4px; padding:4px; border-radius:30px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); max-width:100%}
+  .wines button{font:inherit; display:inline-flex; align-items:center; gap:7px; border:0; background:none; cursor:pointer;
+    padding:7px 15px 7px 9px; border-radius:24px; font-size:15px; font-weight:700; font-variant:small-caps; letter-spacing:.4px;
+    color:var(--ink-soft); transition:background .2s, color .2s; white-space:nowrap}
+  .wines button:hover{background:var(--parch2)}
+  .wines button .dot{width:18px; height:18px; flex:none}
+  .wines button.on{color:#fff; background:var(--c)}
+  .wines button.on .dot path{stroke:#fff}
+  .wines button:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  .wines button[data-w="cremant"]{--c:#5d7a2a} .wines button[data-w="anc"]{--c:#a1522c}
+  .wines .seg{flex-wrap:wrap; justify-content:center; border-radius:22px}
+  .note{display:flex; gap:10px; align-items:flex-start; width:100%; max-width:470px; margin:0 0 14px; padding:10px 14px; border-radius:10px;
+    background:var(--w-bg); border:1.5px solid var(--gold); font-size:14px; line-height:1.45; color:var(--ink)}
+  .note .ni{flex:none; width:22px; height:22px; border-radius:50%; background:var(--gold); color:#fff; display:grid; place-items:center;
+    font:italic 700 14px Georgia,serif; margin-top:1px}
+  .note b{color:var(--w)}
+  .wines button[data-w="champ"]{--c:#8a6a12} .wines button[data-w="charmat"]{--c:#2c6e6a} .wines button[data-w="gaz"]{--c:#4a5f86}
+  .panel table.dose{border-collapse:collapse; margin:0 0 12px; font-size:14px; width:100%}
+  .panel table.dose td{padding:3px 8px; border-bottom:1px solid var(--line)}
+  .panel table.dose td:first-child{font-weight:700; color:var(--w)}
+  .panel table.dose td:last-child{text-align:right; color:var(--ink-soft)}
+  @media(max-width:560px){ .wines button{padding:6px 9px 6px 6px; font-size:13px; gap:4px} .wines button .dot{width:15px;height:15px} }
+  @media(max-width:380px){ .wines button span{font-size:12px} }
+  .intro{text-align:center; max-width:640px; margin:2px auto 12px; color:var(--ink); font-size:15.5px}
+  .chart.swap{animation:swap .35s ease}
+  @keyframes swap{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  /* the gold bracket and dashed panels follow the wine colour */
+  .phase-lbl{color:var(--w)}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; color:var(--ink);
+    background:var(--parch); line-height:1.5; -webkit-font-smoothing:antialiased}
+  header.top{text-align:center; padding:26px 16px 12px; border-bottom:3px double var(--gold)}
+  header.top h1{margin:0; font-size:clamp(28px,5vw,44px); font-style:italic; font-variant:small-caps; letter-spacing:.5px}
+  header.top p{margin:6px auto 0; max-width:660px; color:var(--ink-soft); font-size:15px}
+  .tryout{display:inline-block; margin-top:8px; font-size:12px; letter-spacing:.6px; font-variant:small-caps;
+    color:var(--gold); border:1px solid var(--gold); border-radius:12px; padding:1px 10px}
+  .wrap{max-width:1180px; margin:0 auto; padding:16px}
+
+  /* legend */
+  .legend{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; font-size:13px; color:var(--ink-soft); margin:6px 0 18px}
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .lg-box{width:26px; height:16px; border-radius:4px; background:var(--card); border:1.5px solid var(--w)}
+  .lg-box.opt{border-style:dashed}
+  .lg-fork{width:32px; height:20px; flex:none; color:var(--w)}
+
+  .stage{display:grid; grid-template-columns:1fr 360px; gap:24px; align-items:start}
+  @media(max-width:900px){ .stage{grid-template-columns:1fr} }
+
+  /* ---------- chart ---------- */
+  .chart{display:flex; flex-direction:column; align-items:center; min-width:0}
+  .phase{position:relative; width:100%; max-width:720px; background:var(--phase); border:1.5px dashed var(--phase-bd);
+    border-radius:16px; padding:34px 10px 18px; display:flex; flex-direction:column; align-items:center}
+  .phase-lbl{position:absolute; top:-13px; left:18px; background:var(--parch); padding:0 10px;
+    font-variant:small-caps; letter-spacing:1px; font-weight:700; font-size:15px; color:var(--w); display:flex; align-items:center; gap:8px}
+  .phase-lbl .rn{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%;
+    background:var(--w); color:var(--medal-ink); font-size:12px; font-variant:normal; letter-spacing:0}
+  .vl{position:relative; width:2px; height:26px; background:var(--nc); flex:none}
+  .vl.arrow::after{content:""; position:absolute; bottom:-1px; left:50%; transform:translateX(-50%);
+    border:6px solid transparent; border-top:7px solid var(--nc); border-bottom:0}
+  .vl.short{height:16px}
+  .vl.gap{height:30px}
+
+  /* main card */
+  .node{position:relative; display:flex; gap:14px; align-items:center; width:100%; max-width:430px;
+    background:var(--card); border:1.6px solid var(--nc); border-radius:14px; padding:12px 16px 12px 12px;
+    box-shadow:var(--shadow); cursor:pointer; transition:transform .15s, box-shadow .15s; text-align:left}
+  .node:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(60,40,20,.22)}
+  .node.opt{border-style:dashed}
+  .node.active, .kid.active .kcard, .act.active{outline:3px solid var(--gold); outline-offset:2px}
+  .num{position:absolute; top:-10px; left:-10px; width:24px; height:24px; border-radius:50%; background:var(--gold);
+    color:#fff; font-size:12.5px; font-weight:700; display:grid; place-items:center; box-shadow:var(--shadow); font-family:Georgia,serif}
+  .medal{flex:none; width:60px; height:60px; border-radius:50%; display:grid; place-items:center; color:var(--medal-ink);
+    background:radial-gradient(circle at 35% 30%, var(--w-lt), var(--w) 70%);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.18), inset 0 0 0 5px var(--w), 0 1px 3px rgba(0,0,0,.25)}
+  .medal svg{width:66%; height:66%}
+  .n-t{font-weight:700; font-size:17px; line-height:1.2; display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+  .n-alt{font-style:italic; color:var(--ink-soft); font-size:13px}
+  .n-sub{font-size:13px; color:var(--ink-soft); margin-top:2px}
+  .badge{font-size:10px; font-variant:small-caps; letter-spacing:.5px; font-weight:700; padding:0 7px; border-radius:10px;
+    background:var(--parch2); color:var(--ink-soft); border:1px solid var(--line); white-space:nowrap}
+  /* sub-actions inside a card */
+  .acts{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .act{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; padding:3px 10px 3px 3px; border-radius:16px;
+    background:var(--w-bg); color:var(--ink); border:1px solid var(--line); cursor:pointer}
+  .act:hover{border-color:var(--nc)}
+  .act i{width:22px; height:22px; border-radius:50%; background:var(--w); color:var(--medal-ink); display:grid; place-items:center}
+  .act i svg{width:16px; height:16px}
+
+  /* forks (org-chart branches) */
+  .fork{width:100%; max-width:700px; display:flex; flex-direction:column; align-items:center}
+  .fork-lbl{font-size:12px; font-variant:small-caps; letter-spacing:.6px; color:var(--ink-soft); background:var(--parch);
+    border:1px solid var(--line); border-radius:12px; padding:0 10px; margin:0 0 -1px; position:relative; z-index:1; font-weight:700}
+  html[data-theme="dark"] .fork-lbl{background:var(--card)}
+  .kids{display:flex; width:100%; justify-content:center}
+  .kid{flex:1 1 0; min-width:0; max-width:230px; display:flex; flex-direction:column; align-items:center; position:relative; padding:0 5px}
+  .kid .ct, .kid .cb{position:relative; width:100%; height:20px; flex:none}
+  .kid .cb{flex:1 1 auto; min-height:20px}
+  .kid .ct::before, .kid .cb::after{content:""; position:absolute; left:0; right:0; border-top:2px solid var(--nc)}
+  .kid .ct::before{top:0} .kid .cb::after{bottom:0}
+  .kid:first-child .ct::before, .kid:first-child .cb::after{left:50%}
+  .kid:last-child .ct::before, .kid:last-child .cb::after{right:50%}
+  .kid .ct::after, .kid .cb::before{content:""; position:absolute; left:50%; width:2px; margin-left:-1px; background:var(--nc); top:0; bottom:0}
+  .kid .ct::after{bottom:0}
+  .kcard{width:100%; background:var(--card); border:1.6px solid var(--nc); border-radius:12px; padding:12px 8px 10px;
+    box-shadow:var(--shadow); cursor:pointer; text-align:center; transition:transform .15s; display:flex; flex-direction:column; align-items:center}
+  .kcard:hover{transform:translateY(-2px)}
+  .kid.opt .kcard{border-style:dashed}
+  .kcard .medal{width:48px; height:48px; margin-bottom:6px}
+  .kcard .n-t{font-size:15px; justify-content:center}
+  .kcard .n-sub{font-size:12px}
+  .kid.result .kcard{background:var(--w-bg)}
+
+  @media(max-width:560px){
+    .phase{padding:38px 4px 14px; border-radius:12px}
+    .phase-lbl{font-size:12.5px; letter-spacing:.4px; left:10px; right:10px; gap:6px; line-height:1.25}
+    .phase-lbl .rn{width:20px; height:20px; font-size:10.5px; flex:none}
+    .node{gap:10px; padding:10px 12px 10px 10px}
+    .medal{width:50px; height:50px}
+    .n-t{font-size:15.5px}
+    .kid{padding:0 3px}
+    .kcard{padding:9px 4px 8px}
+    .kcard .medal{width:40px; height:40px}
+    .kcard .n-t{font-size:13px}
+    .kcard .n-sub{display:none}
+  }
+
+  /* ---------- detail panel ---------- */
+  .panel{position:sticky; top:14px; background:var(--card); border:1.5px solid var(--line); border-top:5px solid var(--gold);
+    border-radius:12px; padding:20px; box-shadow:var(--shadow); min-height:220px}
+  .panel .head{display:flex; gap:12px; align-items:center; margin-bottom:8px}
+  .panel .ph{font-variant:small-caps; letter-spacing:.5px; color:var(--gold); font-size:13px; font-weight:700}
+  .panel h3{margin:0; font-size:23px; line-height:1.15}
+  .panel .alt{font-style:italic; color:var(--ink-soft); font-size:14.5px}
+  .panel p{margin:0 0 11px; font-size:15px}
+  .panel .why{background:var(--parch2); border-radius:8px; padding:10px 12px; font-size:14px}
+  .panel .why b{color:var(--w)}
+  .panel .empty{color:var(--ink-soft); font-style:italic; text-align:center; padding:30px 10px}
+  .panel .close{display:none}
+  @media(max-width:900px){
+    .panel{position:fixed; left:0; right:0; bottom:0; top:auto; z-index:40; max-height:62vh; overflow:auto; border-radius:16px 16px 0 0;
+      transform:translateY(105%); transition:transform .25s; min-height:0; padding:18px 18px 26px}
+    .panel.open{transform:none}
+    .panel .close{display:block; position:absolute; top:8px; right:12px; background:none; border:0; font-size:26px; color:var(--ink-soft); cursor:pointer}
+    .panel .empty{display:none}
+  }
+  .g{color:var(--w); border-bottom:1px dotted var(--w); cursor:help; font-weight:600}
+  #tip{position:fixed; z-index:60; max-width:260px; background:#2b2018; color:#f4ecd8; font-size:13px; padding:8px 11px;
+    border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.35); pointer-events:none; opacity:0; transition:opacity .12s; line-height:1.4}
+  #tip b{color:#d4a72c}
+  footer{text-align:center; color:var(--ink-soft); font-size:14px; padding:30px 16px 40px}
+  footer a{color:var(--w); font-weight:700; text-decoration:none; border-bottom:1px solid currentColor}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="h1">Comment se fait <em>le champagne</em></h1>
+  <p data-fr="Cinq façons de mettre des bulles dans le vin, en organigramme. Quand la route se divise, c’est au vigneron de choisir. Touchez un bloc pour en lire le détail." data-en="Five ways to put bubbles into wine, as a flow chart. Where the road forks, the winemaker chooses. Tap any block to read the details.">Cinq façons de mettre des bulles dans le vin, en organigramme. Quand la route se divise, c’est au vigneron de choisir. Touchez un bloc pour en lire le détail.</p>
 </header>
 
 <div class="wrap">
-    <div class="tabs" id="tabs">
-    <div class="tab" data-k="champagne">Champagne</div>
-    <div class="tab" data-k="cremant">Cr&eacute;mant</div>
-    <div class="tab" data-k="ancestrale" data-fr="Méthode ancestrale" data-en="M&amp;eacute;thode Ancestrale">Méthode ancestrale</div>
-    <div class="tab" data-k="charmat">M&eacute;thode Charmat</div>
+  <div class="wines" id="wines"><div class="seg" role="group" aria-label="Méthode">
+    <button data-w="champ"><svg class="dot" viewBox="0 0 24 24"><path d="M8 2h8l-.8 9a3.2 3.2 0 0 1-6.4 0z" fill="#c9a54a" stroke="#c9a54a" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 14v6M8.5 21h7" fill="none" stroke="#c9a54a" stroke-width="1.8" stroke-linecap="round"/></svg><span>Champagne</span></button>
+    <button data-w="cremant"><svg class="dot" viewBox="0 0 24 24"><path d="M8 2h8l-.8 9a3.2 3.2 0 0 1-6.4 0z" fill="#93b35a" stroke="#93b35a" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 14v6M8.5 21h7" fill="none" stroke="#93b35a" stroke-width="1.8" stroke-linecap="round"/></svg><span>Crémant</span></button>
+    <button data-w="anc"><svg class="dot" viewBox="0 0 24 24"><path d="M8 2h8l-.8 9a3.2 3.2 0 0 1-6.4 0z" fill="#d07e55" stroke="#d07e55" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 14v6M8.5 21h7" fill="none" stroke="#d07e55" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ancestrale</span></button>
+    <button data-w="charmat"><svg class="dot" viewBox="0 0 24 24"><path d="M8 2h8l-.8 9a3.2 3.2 0 0 1-6.4 0z" fill="#4f9b95" stroke="#4f9b95" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 14v6M8.5 21h7" fill="none" stroke="#4f9b95" stroke-width="1.8" stroke-linecap="round"/></svg><span>Cuve close</span></button>
+    <button data-w="gaz"><svg class="dot" viewBox="0 0 24 24"><path d="M8 2h8l-.8 9a3.2 3.2 0 0 1-6.4 0z" fill="#7d95c4" stroke="#7d95c4" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 14v6M8.5 21h7" fill="none" stroke="#7d95c4" stroke-width="1.8" stroke-linecap="round"/></svg><span>Gazéification</span></button>
+  </div></div>
+  <p class="intro" id="intro"></p>
+  <div class="legend">
+    <span><i class="lg-box"></i><b data-fr="Étape essentielle" data-en="Essential step">Étape essentielle</b></span>
+    <span><i class="lg-box opt"></i><b data-fr="Étape facultative" data-en="Optional step">Étape facultative</b></span>
+    <span><svg class="lg-fork" viewBox="0 0 32 20" aria-hidden="true"><path d="M16 0v5M6 5h20M6 5v4M26 5v4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="9" width="10" height="9" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><rect x="21" y="9" width="10" height="9" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/></svg><b data-fr="Choix du vigneron" data-en="Winemaker’s choice">Choix du vigneron</b></span>
   </div>
-  <div class="hint" data-fr="Affichage : &lt;b&gt;Champagne&lt;/b&gt; et &lt;b&gt;Crémant&lt;/b&gt; côte à côte — tous deux en méthode traditionnelle. Activez &lt;b&gt;Ancestrale&lt;/b&gt; (pét-nat) ou &lt;b&gt;Charmat&lt;/b&gt; (cuve close) pour comparer." data-en="Showing &lt;b&gt;Champagne&lt;/b&gt; and &lt;b&gt;Cr&amp;eacute;mant&lt;/b&gt; side-by-side &amp;mdash; both the M&amp;eacute;thode Traditionnelle. Switch on &lt;b&gt;Ancestrale&lt;/b&gt; (p&amp;eacute;t-nat) or &lt;b&gt;Charmat&lt;/b&gt; (tank method) to compare.">Affichage : <b>Champagne</b> et <b>Crémant</b> côte à côte — tous deux en méthode traditionnelle. Activez <b>Ancestrale</b> (pét-nat) ou <b>Charmat</b> (cuve close) pour comparer.</div>
-
   <div class="stage">
-    <div class="flows" id="flows"></div>
-    <div class="side">
-      <aside class="panel" id="panel">
-        <div class="empty" id="empty" data-fr="Choisissez une étape pour lire ce qui s’y passe, pourquoi c’est important,&lt;br&gt;et son nom en anglais." data-en="Select a step in the flow to read what happens, why it matters,&lt;br&gt;and its French name.">Choisissez une étape pour lire ce qui s’y passe, pourquoi c’est important,<br>et son nom en anglais.</div>
-        <div id="detail" style="display:none"></div>
-      </aside>
-      <figure id="hoverpic">
-        <img src="Images/Champagne/Harvesting.png" alt="">
-        <figcaption></figcaption>
-      </figure>
-    </div>
+    <div class="chart" id="chart"></div>
+    <aside class="panel" id="panel">
+      <button class="close" id="close" aria-label="Fermer">×</button>
+      <div class="empty" id="empty" data-fr="Choisissez un bloc de l’organigramme pour lire ce qui s’y passe et pourquoi c’est important." data-en="Pick a block in the chart to read what happens there and why it matters.">Choisissez un bloc de l’organigramme pour lire ce qui s’y passe et pourquoi c’est important.</div>
+      <div id="detail" style="display:none"></div>
+    </aside>
   </div>
-
-  <!-- PROSE -->
-    <section class="prose">
-    <h2 data-fr="Les quatre routes vers les bulles" data-en="The four roads to bubbles">Les quatre routes vers les bulles</h2>
-    <details class="acc champagne"><summary data-fr="Champagne — méthode traditionnelle" data-en="Champagne &amp;mdash; M&amp;eacute;thode Traditionnelle">Champagne — méthode traditionnelle</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;Le champagne est la référence de la &lt;span class=&quot;g&quot; data-g=&quot;méthode traditionnelle&quot;&gt;méthode traditionnelle&lt;/span&gt; : un &lt;span class=&quot;g&quot; data-g=&quot;base wine&quot;&gt;vin de base&lt;/span&gt; tranquille est assemblé (&lt;span class=&quot;g&quot; data-g=&quot;assemblage&quot;&gt;assemblage&lt;/span&gt;), mis en bouteille avec une &lt;span class=&quot;g&quot; data-g=&quot;liqueur de tirage&quot;&gt;liqueur de tirage&lt;/span&gt;, et fermente une &lt;b&gt;seconde fois dans la bouteille&lt;/b&gt; (&lt;span class=&quot;g&quot; data-g=&quot;prise de mousse&quot;&gt;prise de mousse&lt;/span&gt;). Un long élevage &lt;span class=&quot;g&quot; data-g=&quot;sur lie&quot;&gt;sur lie&lt;/span&gt;, puis le &lt;span class=&quot;g&quot; data-g=&quot;remuage&quot;&gt;remuage&lt;/span&gt;, le &lt;span class=&quot;g&quot; data-g=&quot;dégorgement&quot;&gt;dégorgement&lt;/span&gt; et le &lt;span class=&quot;g&quot; data-g=&quot;dosage&quot;&gt;dosage&lt;/span&gt; achèvent le vin. Seuls les raisins cultivés et vendangés à la main en Champagne peuvent porter ce nom.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;Champagne is the benchmark for the &lt;span class=&quot;g&quot;&gt;m&amp;eacute;thode traditionnelle&lt;/span&gt;: a still &lt;span class=&quot;g&quot;&gt;base wine&lt;/span&gt; is blended (&lt;span class=&quot;g&quot;&gt;assemblage&lt;/span&gt;), bottled with a &lt;span class=&quot;g&quot;&gt;liqueur de tirage&lt;/span&gt;, and fermented a &lt;b&gt;second time inside the bottle&lt;/b&gt; (&lt;span class=&quot;g&quot;&gt;prise de mousse&lt;/span&gt;). Long ageing &lt;span class=&quot;g&quot;&gt;sur lie&lt;/span&gt;, then &lt;span class=&quot;g&quot;&gt;remuage&lt;/span&gt;, &lt;span class=&quot;g&quot;&gt;d&amp;eacute;gorgement&lt;/span&gt; and &lt;span class=&quot;g&quot;&gt;dosage&lt;/span&gt; finish the wine. Only grapes grown and hand-harvested in the Champagne region may carry the name.&lt;/p&gt;
-      ">
-        <p>Le champagne est la référence de la <span class="g" data-g="méthode traditionnelle">méthode traditionnelle</span> : un <span class="g" data-g="base wine">vin de base</span> tranquille est assemblé (<span class="g" data-g="assemblage">assemblage</span>), mis en bouteille avec une <span class="g" data-g="liqueur de tirage">liqueur de tirage</span>, et fermente une <b>seconde fois dans la bouteille</b> (<span class="g" data-g="prise de mousse">prise de mousse</span>). Un long élevage <span class="g" data-g="sur lie">sur lie</span>, puis le <span class="g" data-g="remuage">remuage</span>, le <span class="g" data-g="dégorgement">dégorgement</span> et le <span class="g" data-g="dosage">dosage</span> achèvent le vin. Seuls les raisins cultivés et vendangés à la main en Champagne peuvent porter ce nom.</p>
-      </div>
-    </details>
-    <details class="acc cremant"><summary data-fr="Crémant — la méthode au-delà de la Champagne" data-en="Cr&amp;eacute;mant &amp;mdash; the method beyond Champagne">Crémant — la méthode au-delà de la Champagne</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;Le crémant, c’est exactement la même méthode, pratiquée &lt;b&gt;hors&lt;/b&gt; de la Champagne — en Alsace, dans la Loire, en Bourgogne, à Limoux, à Bordeaux, à Die, dans le Jura et en Savoie. Vendange manuelle et pressurage en grappes entières sont obligatoires ; la principale différence est un élevage minimal &lt;span class=&quot;g&quot; data-g=&quot;sur lie&quot;&gt;sur lie&lt;/span&gt; plus court (9 mois). Souvent un excellent rapport qualité-prix pour un vrai effervescent fermenté en bouteille.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;Cr&amp;eacute;mant is the very same method used &lt;b&gt;outside&lt;/b&gt; Champagne &amp;mdash; Alsace, Loire, Bourgogne, Limoux, Bordeaux, Die, Jura, Savoie. Hand-harvest and whole-bunch pressing are required; the main difference is a shorter minimum ageing &lt;span class=&quot;g&quot;&gt;sur lie&lt;/span&gt; (9 months). Often excellent value for a true bottle-fermented sparkler.&lt;/p&gt;
-      ">
-        <p>Le crémant, c’est exactement la même méthode, pratiquée <b>hors</b> de la Champagne — en Alsace, dans la Loire, en Bourgogne, à Limoux, à Bordeaux, à Die, dans le Jura et en Savoie. Vendange manuelle et pressurage en grappes entières sont obligatoires ; la principale différence est un élevage minimal <span class="g" data-g="sur lie">sur lie</span> plus court (9 mois). Souvent un excellent rapport qualité-prix pour un vrai effervescent fermenté en bouteille.</p>
-      </div>
-    </details>
-    <details class="acc ancestrale"><summary data-fr="Méthode ancestrale — le « pét-nat » d’origine" data-en="M&amp;eacute;thode Ancestrale &amp;mdash; the original ‘p&amp;eacute;t-nat’">Méthode ancestrale — le « pét-nat » d’origine</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;La &lt;span class=&quot;g&quot; data-g=&quot;méthode ancestrale&quot;&gt;méthode ancestrale&lt;/span&gt; est plus ancienne que le champagne et bien plus simple : une fermentation &lt;b&gt;unique&lt;/b&gt; est mise en bouteille avant d’être achevée, ce qui emprisonne un CO₂ naturel, sans levures ni sucre ajoutés et sans &lt;span class=&quot;g&quot; data-g=&quot;dosage&quot;&gt;dosage&lt;/span&gt;. Le &lt;span class=&quot;g&quot; data-g=&quot;pétillant naturel&quot;&gt;pétillant naturel&lt;/span&gt; d’aujourd’hui la fait revivre — légèrement pétillant, souvent trouble. Les classiques : blanquette de Limoux méthode ancestrale, bugey-cerdon, clairette de Die, gaillac.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;The &lt;span class=&quot;g&quot;&gt;m&amp;eacute;thode ancestrale&lt;/span&gt; is older than Champagne and far simpler: a &lt;b&gt;single&lt;/b&gt; fermentation is bottled before it finishes, trapping natural CO&amp;#8322; with no added yeast or sugar and no &lt;span class=&quot;g&quot;&gt;dosage&lt;/span&gt;. Today&#x27;s &lt;span class=&quot;g&quot;&gt;p&amp;eacute;tillant naturel&lt;/span&gt; revives it &amp;mdash; lightly fizzy, often cloudy. Classics: Blanquette de Limoux ancestrale, Bugey-Cerdon, Clairette de Die, Gaillac.&lt;/p&gt;
-      ">
-        <p>La <span class="g" data-g="méthode ancestrale">méthode ancestrale</span> est plus ancienne que le champagne et bien plus simple : une fermentation <b>unique</b> est mise en bouteille avant d’être achevée, ce qui emprisonne un CO₂ naturel, sans levures ni sucre ajoutés et sans <span class="g" data-g="dosage">dosage</span>. Le <span class="g" data-g="pétillant naturel">pétillant naturel</span> d’aujourd’hui la fait revivre — légèrement pétillant, souvent trouble. Les classiques : blanquette de Limoux méthode ancestrale, bugey-cerdon, clairette de Die, gaillac.</p>
-      </div>
-    </details>
-    <details class="acc charmat"><summary data-fr="Méthode Charmat — la cuve close" data-en="M&amp;eacute;thode Charmat &amp;mdash; the tank method">Méthode Charmat — la cuve close</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;La &lt;span class=&quot;g&quot; data-g=&quot;méthode charmat&quot;&gt;méthode Charmat&lt;/span&gt; (méthode en cuve / &lt;i&gt;cuve close&lt;/i&gt;) fait la seconde fermentation dans une grande &lt;b&gt;cuve sous pression&lt;/b&gt; plutôt qu’en bouteille, puis met en bouteille sous pression. Rapide et axée sur le fruit, elle est idéale pour les cépages aromatiques — c’est la méthode du prosecco et de l’asti.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;The &lt;span class=&quot;g&quot;&gt;m&amp;eacute;thode charmat&lt;/span&gt; (tank method / &lt;i&gt;cuve close&lt;/i&gt;) runs the second fermentation in a big &lt;b&gt;pressurised tank&lt;/b&gt; instead of the bottle, then bottles under pressure. Fast and fruit-forward, it is ideal for aromatic grapes &amp;mdash; the method behind Prosecco and Asti.&lt;/p&gt;
-      ">
-        <p>La <span class="g" data-g="méthode charmat">méthode Charmat</span> (méthode en cuve / <i>cuve close</i>) fait la seconde fermentation dans une grande <b>cuve sous pression</b> plutôt qu’en bouteille, puis met en bouteille sous pression. Rapide et axée sur le fruit, elle est idéale pour les cépages aromatiques — c’est la méthode du prosecco et de l’asti.</p>
-      </div>
-    </details>
-  </section>
-
-  <!-- GLOSSARY -->
-  <section class="prose">
-    <h2 data-fr="Glossaire" data-en="Glossary">Glossaire</h2>
-    <dl class="glist" id="glossary"></dl>
-  </section>
-
-  <footer data-fr="
-    Guide interactif des vins effervescents français · A Quick Glance at French Wine · Christophe A. Paul.&lt;br&gt;
-    Fonctionne entièrement hors ligne — un seul fichier autonome.
-  " data-en="
-    Interactive guide to French sparkling wine &amp;middot; A Quick Glance at French Wine &amp;middot; Chris Paul.&lt;br&gt;
-    Works fully offline &amp;mdash; a single self-contained file.
-  ">
-    Guide interactif des vins effervescents français · A Quick Glance at French Wine · Christophe A. Paul.<br>
-    Fonctionne entièrement hors ligne — un seul fichier autonome.
-  </footer>
+  <footer><a href="How%20wine%20is%20made.html" data-fr="← Vins rouges, blancs, liquoreux &amp; rosés" data-en="← Red, white, sweet &amp; rosé wines">← Vins rouges, blancs, liquoreux &amp; rosés</a></footer>
 </div>
-
-<div id="bigpic" role="dialog" aria-modal="true" aria-label="Sparkling wine step">
-  <div class="bigpic-inner">
-    <button type="button" id="bigpic-close" aria-label="Close">&times;</button>
-    <img src="Images/Champagne/Harvesting.png" alt="">
-  </div>
-</div>
-
 <div id="tip"></div>
 
 <script>
-/* ---------- GLOSSARY DATA ---------- */
-const GLOSS = {
- "base wine":["Base wine — <i>vin de base / vin clair</i>","A dry, tart, low-alcohol still wine — the raw material for every sparkling wine before the bubbles are added."],
- "méthode traditionnelle":["Méthode Traditionnelle — <i>Champenoise</i>","The classic method where the bubbles come from a <b>second fermentation inside the bottle</b>. Used for Champagne, Crémant, Cava and more."],
- "assemblage":["Assemblage — blending","Blending different grapes, villages and vintages — often with older reserve wines — to build a consistent house style before bottling."],
- "reserve wines":["Reserve wines — <i>vins de réserve</i>","Still wines held back from earlier harvests and blended in to keep a non-vintage cuvée tasting the same year after year."],
- "tirage":["Tirage","Bottling the blended base wine with the liqueur de tirage and a crown cap, to trigger the second fermentation."],
- "liqueur de tirage":["Liqueur de tirage","A dose of wine, sugar and yeast added at bottling — the fuel for the second fermentation that makes the bubbles."],
- "prise de mousse":["Prise de mousse","‘Capturing the sparkle’ — the second fermentation in the sealed bottle, whose CO₂ cannot escape and dissolves into the wine as fine bubbles."],
- "sur lie":["Sur lie — on the lees","Ageing the wine in contact with the dead yeast cells; the source of Champagne's toast, brioche and biscuit character."],
- "lees":["Lees — <i>lie</i>","The spent yeast cells left after fermentation. Long contact with them (autolysis) adds creamy, bready complexity."],
- "autolysis":["Autolysis","The slow breakdown of dead yeast cells during lees ageing, releasing the toasty, brioche flavours prized in traditional-method sparkling wine."],
- "remuage":["Remuage — riddling","Gradually tilting and twisting each bottle neck-down so the lees slide into the neck. Done by hand on <i>pupitres</i> or by machine (gyropalette)."],
- "gyropalette":["Gyropalette","A computer-controlled cage that riddles hundreds of bottles at once — days of work where hand-remuage took weeks."],
- "dégorgement":["Dégorgement — disgorgement","Removing the plug of lees: the neck is frozen, the cap flicked off, and the frozen pellet shoots out under the bottle's own pressure."],
- "dosage":["Dosage","The final touch of wine and sugar added after disgorgement, which sets the wine's sweetness."],
- "liqueur d'expédition":["Liqueur d'expédition","The wine-and-sugar mixture used for dosage; how much sugar it carries decides whether the wine is Brut, Extra Brut, and so on."],
- "brut":["Brut & the sweetness scale","Dosage sets the style: <b>Brut Nature</b> (0–3 g/L, nothing added), <b>Extra Brut</b>, <b>Brut</b> (&lt;12 g/L), <b>Extra Dry</b>, <b>Sec</b>, <b>Demi-Sec</b>, <b>Doux</b> (sweetest)."],
- "muselet":["Muselet","The wire cage holding the mushroom cork against the bottle's pressure — about 6 bar, three times a car tyre."],
- "méthode ancestrale":["Méthode Ancestrale","The oldest way to make sparkling wine: a <b>single</b> fermentation, bottled before it finishes so the last of the CO₂ is trapped. No added yeast or sugar."],
- "pétillant naturel":["Pétillant Naturel — ‘pét-nat’","The modern name for méthode ancestrale wines: lightly fizzy, often cloudy and off-dry, sealed under a crown cap."],
- "méthode charmat":["Méthode Charmat — <i>cuve close</i>","The tank method: the second fermentation happens in a large <b>pressurised tank</b>, not the bottle. Fast and fruit-forward — how Prosecco and Asti are made."],
- "coquard":["Coquard press","The wide, shallow traditional Champagne press that gently squeezes whole bunches, keeping the juice pale even from black grapes."]
+/* ================= SYMBOLS (48×48, single colour = currentColor) ================= */
+const SW = 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+const ICO = {
+  // secateurs cutting a bunch
+  harvest:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 15V9c0-3 4-5 9-4" stroke-width="2.2"/>
+    <g fill="currentColor"><circle cx="9" cy="20" r="3.8"/><circle cx="17" cy="20" r="3.8"/><circle cx="5.5" cy="27.5" r="3.6" opacity=".8"/><circle cx="13" cy="27.5" r="3.8"/><circle cx="21" cy="27.5" r="3.6" opacity=".8"/><circle cx="9" cy="35" r="3.8"/><circle cx="17" cy="35" r="3.8"/><circle cx="13" cy="42" r="3.6"/></g>
+    <path ${SW} d="M33 22C30 15 30 9 34 4" stroke-width="3"/><path ${SW} d="M33 22c3-5 7-8 12-8" stroke-width="3"/>
+    <path ${SW} d="M33 22l-6 21M33 22l9 20" stroke-width="3.6"/><path ${SW} d="M30 33l3 2 3-2 3 2" stroke-width="1.8" opacity=".7"/><circle cx="33" cy="22" r="2" fill="currentColor"/></svg>`,
+  // harvest basket with bunches
+  hand:`<svg viewBox="0 0 48 48"><g fill="currentColor" opacity=".75"><circle cx="17" cy="15" r="4"/><circle cx="25" cy="12" r="4"/><circle cx="32" cy="16" r="4"/><circle cx="21" cy="19" r="3.5"/><circle cx="29" cy="20" r="3.5"/></g>
+    <path ${SW} d="M7 22h34l-4 19a4 4 0 0 1-4 3H15a4 4 0 0 1-4-3z"/><path ${SW} d="M9 22c3-12 27-12 30 0" opacity=".9"/><path ${SW} d="M17 29l1 10M24 29v10M31 29l-1 10" stroke-width="2" opacity=".6"/></svg>`,
+  // straddle harvester over a vine row
+  machine:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 41V22q0-6 6-6h22q6 0 6 6v19" stroke-width="3"/><path ${SW} d="M27 16V7h11v9"/><path ${SW} d="M30 10h5" stroke-width="2"/>
+    <circle cx="7" cy="41" r="3.6" fill="currentColor"/><circle cx="41" cy="41" r="3.6" fill="currentColor"/>
+    <path ${SW} d="M24 44V25" stroke-width="2.2"/><path d="M24 29c-4-3-7-1-7 2 4 1 6 0 7-2zM24 34c4-3 7-1 7 2-4 1-6 0-7-2z" fill="currentColor" opacity=".75"/>
+    <path ${SW} d="M14 26q-2 4 0 8M34 26q2 4 0 8" stroke-width="2" opacity=".7"/></svg>`,
+  // sorting table: berries on a belt, one rejected
+  sort:`<svg viewBox="0 0 48 48"><rect x="4" y="26" width="32" height="7" rx="3.5" ${SW}/><circle cx="8" cy="29.5" r="1.4" fill="currentColor"/><circle cx="32" cy="29.5" r="1.4" fill="currentColor"/>
+    <g fill="currentColor"><circle cx="11" cy="21" r="3.4"/><circle cx="19" cy="21" r="3.4"/><circle cx="27" cy="21" r="3.4"/></g>
+    <path ${SW} d="M13 11l4 4 8-8" stroke-width="2.8"/><circle cx="42" cy="40" r="3.4" fill="currentColor" opacity=".5"/><path ${SW} d="M37 25q5 3 5 10" stroke-width="2" stroke-dasharray="2 3"/>
+    <path ${SW} d="M10 33l-2 11M30 33l2 11" stroke-width="2"/></svg>`,
+  // destemming: stalk with berries dropping off
+  destem:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4v18M24 10l-9 7M24 10l9 7M24 16l-6 6M24 16l6 6"/>
+    <g fill="currentColor"><circle cx="13" cy="31" r="3.6"/><circle cx="23" cy="34" r="3.6"/><circle cx="34" cy="31" r="3.6"/><circle cx="18" cy="42" r="3.6"/><circle cx="29" cy="42" r="3.6"/></g>
+    <path ${SW} d="M13 22v3M34 22v3M23 26v3" stroke-width="2" opacity=".6"/></svg>`,
+  // whole bunch with intact stalk and leaf
+  whole:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4v9"/><path d="M24 8c5-5 13-4 16 0-5 3-11 4-16 0z" fill="currentColor" opacity=".55"/>
+    <g fill="currentColor"><circle cx="17" cy="17" r="4.2"/><circle cx="26" cy="16" r="4.2"/><circle cx="34" cy="18" r="4.2" opacity=".8"/><circle cx="13" cy="25.5" r="4.2"/><circle cx="22" cy="25" r="4.2"/><circle cx="31" cy="26" r="4.2"/><circle cx="17" cy="34" r="4.2"/><circle cx="26" cy="34" r="4.2"/><circle cx="21.5" cy="42" r="4.2"/></g></svg>`,
+  // vat: cap on top, bubbles, circulation
+  vat:`<svg viewBox="0 0 48 48"><path ${SW} d="M9 12h30v26a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z"/>
+    <path d="M9 14h30v7c-5 2-10-1-15 1s-10 0-15-1z" fill="currentColor" opacity=".6"/>
+    <g fill="currentColor" opacity=".8"><circle cx="17" cy="37" r="2"/><circle cx="25" cy="31" r="1.7"/><circle cx="31" cy="38" r="2.2"/><circle cx="21" cy="27" r="1.3"/></g>
+    <path ${SW} d="M14 6c6-3 14-3 20 0" stroke-width="2"/><path ${SW} d="M31 3l3 3-4 2" stroke-width="2"/></svg>`,
+  // pigeage: plunger pushing the cap down
+  pigeage:`<svg viewBox="0 0 48 48"><path ${SW} d="M9 20h30v18a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z"/><path d="M9 22h30v6c-5 1-10-1-15 0s-10 1-15 0z" fill="currentColor" opacity=".55"/>
+    <path ${SW} d="M24 3v22" stroke-width="3"/><path ${SW} d="M16 25h16" stroke-width="3.4"/><path ${SW} d="M33 6v9M30 12l3 3 3-3" stroke-width="2"/></svg>`,
+  // remontage: juice drawn from bottom and sprayed on top
+  remontage:`<svg viewBox="0 0 48 48"><path ${SW} d="M6 20h26v18a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/><path d="M6 22h26v6c-4 1-9-1-13 0s-9 1-13 0z" fill="currentColor" opacity=".55"/>
+    <path ${SW} d="M32 40h8V9H21v6"/><path ${SW} d="M37 22l3-3 3 3" stroke-width="2"/>
+    <g fill="currentColor"><circle cx="17" cy="18" r="1.4"/><circle cx="21" cy="19" r="1.4"/><circle cx="25" cy="18" r="1.4"/></g></svg>`,
+  // thermometer
+  thermo:`<svg viewBox="0 0 48 48"><path ${SW} d="M19 9a5 5 0 0 1 10 0v19a9 9 0 1 1-10 0z"/><circle cx="24" cy="35" r="5" fill="currentColor"/><rect x="22" y="15" width="4" height="18" rx="2" fill="currentColor"/>
+    <path ${SW} d="M33 13h5M33 20h4M33 27h5" stroke-width="2" opacity=".7"/></svg>`,
+  // running off: vat tap pouring
+  ecoulage:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 5h24v24a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z"/><path d="M8 12h24v15a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="currentColor" opacity=".45"/>
+    <path ${SW} d="M32 25h7v4"/><path ${SW} d="M37 22h4" stroke-width="2.2"/><path d="M39 32c2 3 2.6 5 2.6 6.3a2.6 2.6 0 0 1-5.2 0c0-1.3.6-3.3 2.6-6.3z" fill="currentColor"/>
+    <path ${SW} d="M30 44h16" stroke-width="2"/></svg>`,
+  // a single drop: free-run wine (« goutte »)
+  goutte:`<svg viewBox="0 0 48 48"><path d="M24 5c8 11 13 19 13 25a13 13 0 0 1-26 0c0-6 5-14 13-25z" fill="currentColor"/>
+    <path d="M18 31a6 6 0 0 0 5 6" fill="none" stroke="var(--w)" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>`,
+  // basket press
+  press:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 3v10"/><path ${SW} d="M17 4h14" stroke-width="3"/><rect x="12" y="13" width="24" height="5" rx="2" fill="currentColor"/>
+    <rect x="10" y="20" width="28" height="20" rx="2" ${SW}/><path ${SW} d="M16 22v16M22 22v16M28 22v16M34 22v16" stroke-width="2"/><path ${SW} d="M6 44h36"/></svg>`,
+  // blending: two streams into one glass
+  blend:`<svg viewBox="0 0 48 48"><path d="M9 3c3 4 4.5 6.5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5 1.5-4 4.5-8zM39 3c3 4 4.5 6.5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5 1.5-4 4.5-8z" fill="currentColor"/>
+    <path ${SW} d="M12 18q4 4 9 5M36 18q-4 4-9 5" stroke-width="2.2" stroke-dasharray="2.5 3"/>
+    <path ${SW} d="M14 24h20l-2 7a8 8 0 0 1-16 0z"/><path d="M15 26.5h18l-1.2 4.5a7 7 0 0 1-15.6 0z" fill="currentColor" opacity=".55"/><path ${SW} d="M24 39v5M17 44h14"/></svg>`,
+  // malolactic: flask with bacteria
+  malo:`<svg viewBox="0 0 48 48"><path ${SW} d="M19 4h10M20 4v12L9 37a5 5 0 0 0 4.5 7h21A5 5 0 0 0 39 37L28 16V4"/>
+    <path d="M14.5 30h19l4 7.3A3 3 0 0 1 34.8 42H13.2a3 3 0 0 1-2.7-4.7z" fill="currentColor" opacity=".45"/>
+    <g fill="currentColor"><rect x="16" y="33" width="7" height="3" rx="1.5" transform="rotate(-20 19.5 34.5)"/><rect x="26" y="36" width="7" height="3" rx="1.5" transform="rotate(25 29.5 37.5)"/><rect x="21" y="25" width="6" height="2.6" rx="1.3"/></g></svg>`,
+  // hourglass: time / élevage
+  hourglass:`<svg viewBox="0 0 48 48"><path ${SW} d="M12 4h24M12 44h24"/><path ${SW} d="M15 4c0 12 18 12 18 20S15 32 15 44M33 4c0 12-18 12-18 20s18 8 18 20"/>
+    <path d="M19 11h10c-1 4-4 6-5 7-1-1-4-3-5-7zM17 42c1-5 5-8 7-9 2 1 6 4 7 9z" fill="currentColor" opacity=".7"/></svg>`,
+  // barrique lying on its stand
+  barrique:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 13q17-5 34 0 4 11 0 22-17 5-34 0-4-11 0-22z"/><path ${SW} d="M14 11.5q-2.5 12.5 0 25M34 11.5q2.5 12.5 0 25" stroke-width="2.2"/>
+    <path ${SW} d="M6 20q18 3 36 0M6 28q18 3 36 0" stroke-width="1.6" opacity=".45"/><circle cx="24" cy="12" r="1.8" fill="currentColor"/>
+    <path ${SW} d="M12 37l-3 7M36 37l3 7M8 44h32" stroke-width="2.2"/></svg>`,
+  // foudre: big cask seen from the front
+  foudre:`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="22" rx="17" ry="16" ${SW}/><ellipse cx="24" cy="22" rx="12.5" ry="11.5" ${SW} stroke-width="1.6" opacity=".5"/>
+    <path ${SW} d="M13 22h22M24 11v22" stroke-width="1.4" opacity=".35"/><rect x="19" y="24" width="10" height="8" rx="2" fill="currentColor" opacity=".75"/>
+    <path ${SW} d="M24 38v2M10 44h28M14 38l-2 6M34 38l2 6" stroke-width="2.2"/></svg>`,
+  // stainless / concrete tank
+  cuve:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 12l11-8 11 8v26H13z"/><path ${SW} d="M13 12h22"/><rect x="19" y="20" width="10" height="8" rx="4" ${SW} stroke-width="2"/>
+    <path ${SW} d="M17 15v20" stroke-width="1.6" opacity=".5"/><path ${SW} d="M15 38l-2 6M33 38l2 6M24 38v4"/><path ${SW} d="M35 33h4" stroke-width="2.2"/></svg>`,
+  // clarity: glass, clear top, deposit at bottom
+  clarify:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 5h22l-2 15a9 9 0 0 1-18 0z"/><path d="M14.6 14h18.8l-.8 6a8.6 8.6 0 0 1-17.2 0z" fill="currentColor" opacity=".55"/>
+    <path ${SW} d="M24 29v12M16 43h16"/><path d="M33 3l1.4 3 3 1.2-3 1.3L33 11l-1.3-2.5-3-1.3 3-1.2z" fill="currentColor"/></svg>`,
+  // fining: egg white into the wine
+  egg:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4c7 0 12 9 12 16a12 12 0 0 1-24 0c0-7 5-16 12-16z"/><path ${SW} d="M17 18l4 3 3-4 3 4 4-3" stroke-width="2"/>
+    <g fill="currentColor"><circle cx="18" cy="38" r="1.8"/><circle cx="24" cy="41" r="2"/><circle cx="30" cy="38" r="1.8"/><circle cx="24" cy="45" r="1.4" opacity=".6"/></g></svg>`,
+  // filter funnel
+  filter:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 7h34L28 24v14l-8 4V24z"/><path ${SW} d="M12 13h24" stroke-width="2" opacity=".55"/><path d="M24 40c2.4 3.2 2.4 6 0 6s-2.4-2.8 0-6z" fill="currentColor"/></svg>`,
+  // bottle with cork going in
+  bottle:`<svg viewBox="0 0 48 48"><rect x="20" y="2" width="8" height="7" rx="1.5" fill="currentColor"/><path ${SW} d="M30 3l3-1M30 7l3 1" stroke-width="1.8" opacity=".7"/>
+    <path ${SW} d="M20 11h8v6c0 3 6 5 6 12v13a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V29c0-7 6-9 6-12z"/><rect x="15.5" y="29" width="17" height="10" rx="1" fill="currentColor" opacity=".55"/></svg>`,
+  // débourbage: juice settling, clear juice racked off
+  settle:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 6h24v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M9.3 33h21.4v7a2.7 2.7 0 0 1-2.7 2.7H12a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".7"/>
+    <g fill="currentColor" opacity=".6"><circle cx="15" cy="22" r="1.4"/><circle cx="24" cy="26" r="1.4"/><circle cx="19" cy="29" r="1.2"/></g>
+    <path ${SW} d="M32 18h9v14"/><path ${SW} d="M37.5 28l3.5 4 3.5-4" stroke-width="2.2"/><path ${SW} d="M11 12h18" stroke-width="1.6" opacity=".45"/></svg>`,
+  // fermentation in tank: rising bubbles
+  ferment:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 10h28v28a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M11.3 18h25.4v20a4.7 4.7 0 0 1-4.7 4.7H16a4.7 4.7 0 0 1-4.7-4.7z" fill="currentColor" opacity=".35"/>
+    <g fill="currentColor"><circle cx="18" cy="36" r="2.3"/><circle cx="28" cy="33" r="2"/><circle cx="22" cy="27" r="1.7"/><circle cx="31" cy="23" r="1.4"/><circle cx="17" cy="22" r="1.2"/></g>
+    <path ${SW} d="M18 6q2-3 0-5M24 6q2-3 0-5M30 6q2-3 0-5" stroke-width="2" opacity=".7"/></svg>`,
+  // malolactic blocked: flask struck through
+  malono:`<svg viewBox="0 0 48 48"><path ${SW} d="M19 4h10M20 4v12L9 37a5 5 0 0 0 4.5 7h21A5 5 0 0 0 39 37L28 16V4" opacity=".55"/>
+    <path d="M14.5 30h19l4 7.3A3 3 0 0 1 34.8 42H13.2a3 3 0 0 1-2.7-4.7z" fill="currentColor" opacity=".3"/><path ${SW} d="M7 41L41 7" stroke-width="3.6"/></svg>`,
+  // bâtonnage: stick stirring the lees in a barrel
+  baton:`<svg viewBox="0 0 48 48"><path ${SW} d="M6 20q16-5 32 0 4 10 0 20-16 5-32 0-4-10 0-20z"/><path ${SW} d="M12 18.5q-2.5 11.5 0 23M32 18.5q2.5 11.5 0 23" stroke-width="2" opacity=".6"/>
+    <path d="M7 34q15 4 30 0l-1 5q-14 4-28 0z" fill="currentColor" opacity=".6"/><path ${SW} d="M30 3L21 34" stroke-width="3.2"/><path ${SW} d="M16 30q5 5 11 1" stroke-width="2"/><path ${SW} d="M38 8q5 3 4 9" stroke-width="2"/><path ${SW} d="M40 15l2 2.5 2.5-2" stroke-width="2"/></svg>`,
+  // cold: snowflake
+  cold:`<svg viewBox="0 0 48 48"><g ${SW}><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 7l6 5 6-5M18 41l6-5 6 5M6 21l8-1-3-7M42 27l-8 1 3 7M6 27l8 1-3 7M42 21l-8-1 3-7" stroke-width="2.2"/></g></svg>`,
+  // bentonite: clay grabbing particles, settling
+  clay:`<svg viewBox="0 0 48 48"><path ${SW} d="M12 4h24M14 4v34a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V4"/><path d="M15.3 34h17.4v4a4.7 4.7 0 0 1-4.7 4.7h-8a4.7 4.7 0 0 1-4.7-4.7z" fill="currentColor" opacity=".7"/>
+    <g fill="currentColor"><circle cx="20" cy="13" r="1.6" opacity=".5"/><circle cx="28" cy="16" r="1.6" opacity=".5"/><circle cx="22" cy="21" r="2.2"/><circle cx="27" cy="26" r="2.2"/><circle cx="20" cy="29" r="1.8"/></g><path ${SW} d="M24 9v4M21 11l3 3 3-3" stroke-width="1.8" opacity=".7"/></svg>`,
+  // noble rot: shrivelled berries with spores
+  botrytis:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4v8" stroke-width="2.2"/><g fill="currentColor"><path d="M15 13q4-2 6 1t-1 6q-4 2-6-1t1-6z"/><path d="M27 12q5 0 6 4t-3 6q-5 1-6-3t3-7z"/><path d="M11 23q4-1 6 2t-1 6q-4 2-6-2t1-6z"/><path d="M22 23q5-1 6 3t-2 6q-5 1-6-3t2-6z" opacity=".8"/><path d="M32 23q4 0 5 4t-3 5q-4 1-5-3t3-6z"/><path d="M16 33q4-1 6 2t-2 6q-4 1-5-2t1-6z"/><path d="M27 33q4 0 5 3t-2 6q-4 1-5-3t2-6z"/></g>
+    <g fill="currentColor" opacity=".55"><circle cx="8" cy="15" r="1"/><circle cx="40" cy="14" r="1"/><circle cx="42" cy="30" r="1"/><circle cx="6" cy="34" r="1"/><circle cx="37" cy="40" r="1"/><circle cx="11" cy="42" r="1"/><circle cx="35" cy="8" r="1"/></g></svg>`,
+  // passerillage: sun over drying grapes
+  sun:`<svg viewBox="0 0 48 48"><circle cx="36" cy="12" r="5.5" fill="currentColor"/><g ${SW} stroke-width="2"><path d="M36 2v2.5M36 19.5V22M26 12h2.5M43.5 12H46M29 5l1.8 1.8M41.2 17.2L43 19M29 19l1.8-1.8M41.2 6.8L43 5"/></g>
+    <path ${SW} d="M17 12v6" stroke-width="2.2"/><g fill="currentColor"><path d="M12 19q4-2 6 1t-1 5q-4 2-6-1t1-5z"/><path d="M20 19q4-1 5 2t-2 5q-4 1-5-2t2-5z"/><path d="M8 27q4-1 5 2t-1 5q-4 2-5-2t1-5z"/><path d="M16 27q4-1 5 2t-1 5q-4 1-5-2t1-5z"/><path d="M24 27q4-1 5 2t-2 5q-4 1-5-2t2-5z" opacity=".8"/><path d="M12 35q4-1 5 2t-1 5q-4 1-5-2t1-5z"/><path d="M20 35q4-1 5 2t-2 5q-4 1-5-2t2-5z"/></g>
+    <path ${SW} d="M30 44h16M33 40h10" stroke-width="2" opacity=".55"/></svg>`,
+  // ice wine: frozen bunch
+  ice:`<svg viewBox="0 0 48 48"><path ${SW} d="M15 6v6" stroke-width="2.2"/><g fill="currentColor"><circle cx="10" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><circle cx="6" cy="24" r="3.6" opacity=".8"/><circle cx="14.5" cy="24" r="4"/><circle cx="23" cy="24" r="3.6" opacity=".8"/><circle cx="10" cy="32" r="4"/><circle cx="19" cy="32" r="4"/><circle cx="14.5" cy="40" r="3.8"/></g>
+    <g ${SW} stroke-width="2.2"><path d="M37 14v26M25.7 20.5l22.6 13M25.7 33.5l22.6-13"/><path d="M33.5 16.5l3.5 3 3.5-3M33.5 37.5l3.5-3 3.5 3"/></g></svg>`,
+  // successive pickings: bunch circled by repeat arrows
+  tries:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 18A16 16 0 0 1 38 14"/><path ${SW} d="M38 30A16 16 0 0 1 10 34"/><path ${SW} d="M33 9l5 5-6 3M15 39l-5-5 6-3" stroke-width="2.4"/>
+    <g fill="currentColor"><circle cx="20" cy="20" r="3.4"/><circle cx="28" cy="20" r="3.4"/><circle cx="16.5" cy="27" r="3.2" opacity=".75"/><circle cx="24" cy="27" r="3.4"/><circle cx="31.5" cy="27" r="3.2" opacity=".75"/><circle cx="20" cy="34" r="3.2"/><circle cx="28" cy="34" r="3.2"/></g></svg>`,
+  // mutage: spirit poured into the fermenting wine
+  mutage:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 22h24v18a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M9.3 28h21.4v12a2.7 2.7 0 0 1-2.7 2.7H12a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".45"/>
+    <g transform="rotate(35 36 12)"><rect x="32" y="2" width="8" height="5" rx="1" fill="currentColor"/><path ${SW} d="M33 7h6v4c0 2 4 3 4 8v6a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-6c0-5 4-6 4-8z"/></g>
+    <path d="M26 16c1.8 2.5 2.3 4 2.3 5a2.3 2.3 0 0 1-4.6 0c0-1 .5-2.5 2.3-5z" fill="currentColor"/><path ${SW} d="M14 33h0M20 36h0" stroke-width="3"/></svg>`,
+  // oxidative ageing: demijohn in the sun
+  oxy:`<svg viewBox="0 0 48 48"><circle cx="39" cy="9" r="4.5" fill="currentColor"/><g ${SW} stroke-width="1.8"><path d="M39 1v2M39 15v2M31 9h2M45 9h2M33.3 3.3l1.4 1.4M43.3 13.3l1.4 1.4M33.3 14.7l1.4-1.4"/></g>
+    <rect x="16" y="4" width="8" height="5" rx="1.5" fill="currentColor"/><path ${SW} d="M17 9h6v5c8 2 13 8 13 16 0 9-7 14-16 14S4 39 4 30c0-8 5-14 13-16z"/>
+    <path d="M6.5 28h27c.3 1 .5 1.8.5 2 0 7.5-6 12-14 12S6 37.5 6 30c0-.2.2-1 .5-2z" fill="currentColor" opacity=".55"/><path ${SW} d="M12 20q-4 4-4 8" stroke-width="1.8" opacity=".5"/></svg>`,
+  // short maceration: clock over skins
+  clock:`<svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="16" ${SW}/><path ${SW} d="M24 11v10l7 4"/><g fill="currentColor"><circle cx="24" cy="6.5" r="1.3"/><circle cx="38.5" cy="21" r="1.3"/><circle cx="9.5" cy="21" r="1.3"/></g>
+    <g fill="currentColor" opacity=".75"><circle cx="13" cy="42" r="3.2"/><circle cx="21" cy="43" r="3.2"/><circle cx="29" cy="43" r="3.2"/><circle cx="37" cy="42" r="3.2"/></g></svg>`,
+  // stopping by cold: tank with snowflake
+  stopcold:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 6h24v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><g ${SW} stroke-width="2"><path d="M20 15v20M11.3 20l17.4 10M11.3 30l17.4-10"/></g>
+    <path ${SW} d="M38 8v20" stroke-width="2.4"/><path ${SW} d="M34 24l4 5 4-5" stroke-width="2.2"/><path ${SW} d="M35 8h6" stroke-width="2.2"/></svg>`,
+  // la taille: smaller drops
+  taille:`<svg viewBox="0 0 48 48"><path d="M14 10c4 5.5 6 9 6 11.5a6 6 0 0 1-12 0c0-2.5 2-6 6-11.5zM32 6c4 5.5 6 9 6 11.5a6 6 0 0 1-12 0C26 15 28 11.5 32 6z" fill="currentColor" opacity=".55"/><path d="M24 24c4.5 6 6.5 10 6.5 12.5a6.5 6.5 0 0 1-13 0c0-2.5 2-6.5 6.5-12.5z" fill="currentColor"/></svg>`,
+  // flute with bubbles
+  flute:`<svg viewBox="0 0 48 48"><path ${SW} d="M17 3h14l-1.2 17a5.8 5.8 0 0 1-11.6 0z"/><path d="M17.9 10h12.2l-.8 10a5.3 5.3 0 0 1-10.6 0z" fill="currentColor" opacity=".5"/>
+    <g fill="currentColor"><circle cx="22" cy="17" r="1.2"/><circle cx="26" cy="13" r="1"/><circle cx="24" cy="20" r="1"/><circle cx="27" cy="7" r=".9"/></g>
+    <path ${SW} d="M24 26v14M16 44h16"/><path ${SW} d="M35 8l3-2M36 13h4M10 8l3 2" stroke-width="2" opacity=".7"/></svg>`,
+  // tirage: bottle with crown cap, sugar and yeast inside
+  tirage:`<svg viewBox="0 0 48 48"><path d="M19 2h10v5l-1.2 1h-7.6L19 7z" fill="currentColor"/><path ${SW} d="M19 2l1.7 1.5L22.5 2l1.5 1.5L25.5 2l1.8 1.5L29 2" stroke-width="1.6"/>
+    <path ${SW} d="M20.5 8h7v7c0 3 6.5 5 6.5 12v14a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V27c0-7 6.5-9 6.5-12z"/>
+    <rect x="19" y="32" width="6" height="6" rx="1" fill="currentColor" opacity=".8"/><g fill="currentColor" opacity=".7"><circle cx="28" cy="33" r="1.4"/><circle cx="29" cy="38" r="1.2"/><circle cx="24.5" cy="27" r="1.2"/><circle cx="19" cy="27" r="1"/></g></svg>`,
+  // second fermentation: bottle lying, bubbles
+  mousse:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 16h20c4 0 6 3.5 10 3.5h3v9h-3c-4 0-6 3.5-10 3.5H7a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z"/><rect x="40" y="18.5" width="5" height="11" rx="1.2" fill="currentColor"/>
+    <g fill="currentColor"><circle cx="10" cy="22" r="1.8"/><circle cx="16" cy="26" r="2.2"/><circle cx="22" cy="21" r="1.6"/><circle cx="28" cy="27" r="1.4"/><circle cx="12" cy="28" r="1.2"/><circle cx="33" cy="23" r="1.1"/></g>
+    <path ${SW} d="M8 38h30M8 42h30" stroke-width="1.8" opacity=".5"/><path ${SW} d="M12 10l2 3M24 8v4M36 10l-2 3" stroke-width="2" opacity=".7"/></svg>`,
+  // ageing sur lattes: stacked bottles
+  lattes:`<svg viewBox="0 0 48 48"><g ${SW} stroke-width="2.2"><path d="M4 7h22c3 0 4 2.5 7 2.5h5v5h-5c-3 0-4 2.5-7 2.5H4z"/><path d="M10 19h22c3 0 4 2.5 7 2.5h5v5h-5c-3 0-4 2.5-7 2.5H10z"/><path d="M4 31h22c3 0 4 2.5 7 2.5h5v5h-5c-3 0-4 2.5-7 2.5H4z"/></g>
+    <g fill="currentColor" opacity=".6"><rect x="5" y="13" width="20" height="3" rx="1"/><rect x="11" y="25" width="20" height="3" rx="1"/><rect x="5" y="37" width="20" height="3" rx="1"/></g><path ${SW} d="M2 18h44M2 30h44" stroke-width="1.6" opacity=".5"/></svg>`,
+  // riddling rack (pupitre) with a bottle neck-down
+  pupitre:`<svg viewBox="0 0 48 48"><path ${SW} d="M22 44L32 4l12 40"/><path ${SW} d="M25 30h14" stroke-width="2" opacity=".6"/>
+    <g transform="rotate(32 26 14)"><path ${SW} d="M3 10h14c2.5 0 3.5 2 6 2h4v4h-4c-2.5 0-3.5 2-6 2H3a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" stroke-width="2.2"/><rect x="4" y="12.5" width="11" height="3" rx="1" fill="currentColor" opacity=".6"/></g>
+    <g transform="rotate(32 23 28)"><path ${SW} d="M0 24h14c2.5 0 3.5 2 6 2h4v4h-4c-2.5 0-3.5 2-6 2H0a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" stroke-width="2.2"/><rect x="1" y="26.5" width="11" height="3" rx="1" fill="currentColor" opacity=".6"/></g></svg>`,
+  // gyropalette: crate of bottles rotating
+  gyro:`<svg viewBox="0 0 48 48"><rect x="11" y="15" width="26" height="22" rx="2" ${SW}/><g fill="currentColor"><circle cx="17" cy="21" r="2.4"/><circle cx="24" cy="21" r="2.4"/><circle cx="31" cy="21" r="2.4"/><circle cx="17" cy="28" r="2.4"/><circle cx="24" cy="28" r="2.4"/><circle cx="31" cy="28" r="2.4"/></g>
+    <path ${SW} d="M8 11a18 18 0 0 1 32 0"/><path ${SW} d="M35 6l5 5-6 2" stroke-width="2.4"/><path ${SW} d="M16 37l-4 7M32 37l4 7M10 44h28"/></svg>`,
+  // disgorging on ice: neck down in freezing brine
+  icecol:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 4h14v12c0 4-4 5-4 9v9h-6v-9c0-4-4-5-4-9z"/><rect x="16.5" y="33" width="7" height="6" rx="1" fill="currentColor"/>
+    <path ${SW} d="M6 30h28v14H6z" stroke-width="2"/><path d="M7 36h26v7H7z" fill="currentColor" opacity=".35"/>
+    <g ${SW} stroke-width="1.8"><path d="M40 6v14M34 9.5l12 7M34 16.5l12-7"/></g></svg>`,
+  // disgorging à la volée: cap flying off
+  volee:`<svg viewBox="0 0 48 48"><g transform="rotate(35 20 30)"><path ${SW} d="M15 14h10v8c0 3 5 5 5 11v9a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3v-9c0-6 5-8 5-11z"/></g>
+    <rect x="31" y="4" width="8" height="5" rx="1.2" fill="currentColor" transform="rotate(25 35 6.5)"/><g fill="currentColor" opacity=".75"><circle cx="30" cy="13" r="1.6"/><circle cx="35" cy="15" r="1.2"/><circle cx="38" cy="11" r="1"/><circle cx="27" cy="9" r="1"/></g>
+    <path ${SW} d="M40 18q4 2 5 6M24 4q2-2 5-2" stroke-width="1.8" opacity=".6"/></svg>`,
+  // dosage: liqueur poured into bottle
+  dosage:`<svg viewBox="0 0 48 48"><path ${SW} d="M20 16h8v5c0 3 6 5 6 11v10a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V32c0-6 6-8 6-11z"/><path d="M15.4 34h17.2v8a2.6 2.6 0 0 1-2.6 2.6H18a2.6 2.6 0 0 1-2.6-2.6z" fill="currentColor" opacity=".5"/>
+    <path ${SW} d="M30 3h10l-2 6h-6z"/><path ${SW} d="M35 9v2"/><path d="M24 7c1.6 2.2 2 3.4 2 4.2a2 2 0 0 1-4 0c0-.8.4-2 2-4.2z" fill="currentColor"/><path ${SW} d="M32 10q-4 0-7 0" stroke-width="1.8" opacity=".6"/></svg>`,
+  // cork & wire cage
+  cork:`<svg viewBox="0 0 48 48"><path d="M12 14a12 9 0 0 1 24 0v4H12z" fill="currentColor"/><path ${SW} d="M16 18h16v10H16z"/><path ${SW} d="M16 32h16l-1 10H17z"/>
+    <path ${SW} d="M14 18l4 14M34 18l-4 14M24 6v12" stroke-width="1.8" opacity=".8"/><path ${SW} d="M13 31h22" stroke-width="2.2"/><circle cx="24" cy="6" r="2.2" fill="currentColor"/></svg>`,
+  // sealed pressure tank (autoclave) with gauge
+  autoclave:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 12q0-8 10-8h0q10 0 10 8v26H10z"/><path d="M11.3 20h17.4v17H11.3z" fill="currentColor" opacity=".4"/><g fill="currentColor"><circle cx="16" cy="32" r="1.5"/><circle cx="23" cy="28" r="1.3"/><circle cx="19" cy="24" r="1.1"/></g>
+    <circle cx="38" cy="12" r="6" ${SW}/><path ${SW} d="M38 12l3-3" stroke-width="2.2"/><path ${SW} d="M30 14h2"/><path ${SW} d="M13 38l-2 6M27 38l2 6"/></svg>`,
+  // filtering under pressure
+  isofilter:`<svg viewBox="0 0 48 48"><path ${SW} d="M4 9h28L21 24v12l-6 3V24z"/><path ${SW} d="M8 14h20" stroke-width="2" opacity=".55"/><path d="M18 40c2 2.8 2 5 0 5s-2-2.2 0-5z" fill="currentColor"/>
+    <circle cx="38" cy="30" r="7" ${SW}/><path ${SW} d="M38 30l3.5-3.5" stroke-width="2.2"/><path ${SW} d="M33 34.5h10" stroke-width="1.6" opacity=".6"/></svg>`,
+  // isobaric filler: nozzle into bottle, gauge
+  filler:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 4h22v6H8z"/><path ${SW} d="M19 10v8"/><path ${SW} d="M15 20h8v4c0 3 6 4 6 10v8a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3v-8c0-6 6-7 6-10z"/><path d="M10.3 34h17.4v8a1.7 1.7 0 0 1-1.7 1.7H12a1.7 1.7 0 0 1-1.7-1.7z" fill="currentColor" opacity=".5"/>
+    <circle cx="39" cy="9" r="6" ${SW}/><path ${SW} d="M39 9l-3-3" stroke-width="2.2"/><path ${SW} d="M30 7h3"/></svg>`,
+  // CO2 cylinder feeding a tank
+  co2:`<svg viewBox="0 0 48 48"><rect x="4" y="12" width="12" height="32" rx="6" ${SW}/><path ${SW} d="M8 12V7h4v5"/><path ${SW} d="M6 5h8" stroke-width="2.2"/><path ${SW} d="M12 4v-1" stroke-width="2"/>
+    <path ${SW} d="M10 22h6M7 28h6" stroke-width="1.8" opacity=".55"/><path ${SW} d="M12 7h12v14"/>
+    <path ${SW} d="M20 18h22v22a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z"/><path d="M21.3 26h19.4v14a2.7 2.7 0 0 1-2.7 2.7H24a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".4"/>
+    <g fill="currentColor"><circle cx="26" cy="37" r="2"/><circle cx="33" cy="33" r="1.7"/><circle cx="29" cy="28" r="1.4"/><circle cx="37" cy="39" r="1.5"/></g></svg>`,
+  // label on a bottle
+  label:`<svg viewBox="0 0 48 48"><path ${SW} d="M20 3h8v10c0 3 6 5 6 11v18a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V24c0-6 6-8 6-11z"/><rect x="14" y="25" width="20" height="14" fill="currentColor"/>
+    <path d="M17 29h14M17 33h10" stroke="var(--w)" stroke-width="2" stroke-linecap="round"/></svg>`,
+  // France with crémant regions
+  map:`<svg viewBox="0 0 48 48"><path ${SW} d="M20 4l7 3 7 1 6 6-2 6 3 5-4 7 1 7-8 1-6 4-6-3-9-1-2-7-4-4 3-6-2-6 5-3 3-5z" stroke-width="2.2"/>
+    <g fill="currentColor"><circle cx="37" cy="17" r="2"/><circle cx="31" cy="22" r="2"/><circle cx="34" cy="27" r="2"/><circle cx="37" cy="31" r="2"/><circle cx="31" cy="34" r="2"/><circle cx="23" cy="38" r="2"/><circle cx="13" cy="32" r="2"/><circle cx="18" cy="20" r="2"/></g></svg>`,
+  // transfer: bottles emptied into a tank, filtered, rebottled
+  transfer:`<svg viewBox="0 0 48 48"><path ${SW} d="M6 6h6v4c0 2 4 3 4 7v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8c0-4 4-5 4-7z" stroke-width="2.2"/><path ${SW} d="M36 21h6v4c0 2 4 3 4 7v8a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-8c0-4 4-5 4-7z" stroke-width="2.2"/>
+    <path ${SW} d="M17 30h12v12a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" stroke-width="2.2"/><path d="M18.2 36h9.6v6a1.8 1.8 0 0 1-1.8 1.8h-6a1.8 1.8 0 0 1-1.8-1.8z" fill="currentColor" opacity=".45"/>
+    <path ${SW} d="M12 20q8-2 9 8M28 28q1-10 8-8" stroke-width="2"/><path ${SW} d="M18 25l3 3 2-4M33 18l3 2-3 2" stroke-width="1.8"/></svg>`,
+  // cloudy pét-nat bottle with deposit
+  cloudy:`<svg viewBox="0 0 48 48"><path d="M19 2h10v5l-1.2 1h-7.6L19 7z" fill="currentColor"/><path ${SW} d="M20.5 8h7v7c0 3 6.5 5 6.5 12v14a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V27c0-7 6.5-9 6.5-12z"/>
+    <g fill="currentColor" opacity=".55"><circle cx="19" cy="28" r="1.3"/><circle cx="24" cy="25" r="1.1"/><circle cx="28" cy="30" r="1.3"/><circle cx="21" cy="34" r="1.2"/><circle cx="27" cy="36" r="1"/><circle cx="18" cy="38" r="1"/></g>
+    <path d="M15.5 40h17v1a2.5 2.5 0 0 1-2.5 2.5H18a2.5 2.5 0 0 1-2.5-2.5z" fill="currentColor"/></svg>`
 };
 
-/* ---------- ICONS (inline SVG, monochrome, adopt flow colour) ---------- */
-const ICONS = {
-grape:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M33 26V12c0-4 3-7 8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M41 6c5-3 10-1 10-1-2 4-6 6-10 4z" opacity=".5"/><circle cx="26" cy="26" r="6"/><circle cx="38" cy="26" r="6"/><circle cx="20" cy="35" r="6"/><circle cx="32" cy="35" r="6"/><circle cx="44" cy="35" r="6"/><circle cx="26" cy="45" r="6"/><circle cx="38" cy="45" r="6"/><circle cx="32" cy="55" r="6"/></svg>',
-press:'<svg viewBox="0 0 64 64" fill="currentColor"><line x1="32" y1="5" x2="32" y2="15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="26" y="4" width="12" height="4" rx="2"/><rect x="16" y="14" width="32" height="6" rx="3"/><rect x="13" y="24" width="38" height="31" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="2.6"><line x1="22" y1="27" x2="22" y2="52"/><line x1="30" y1="27" x2="30" y2="52"/><line x1="38" y1="27" x2="38" y2="52"/><line x1="46" y1="27" x2="46" y2="52" opacity=".6"/></g></svg>',
-ferment:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M17 13h30v33a9 9 0 0 1-9 9H26a9 9 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="3"/><g opacity=".7"><circle cx="26" cy="45" r="2.6"/><circle cx="36" cy="41" r="2.1"/><circle cx="30" cy="35" r="1.8"/><circle cx="38" cy="30" r="1.5"/><circle cx="24" cy="33" r="1.4"/></g></svg>',
-clarify:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M17 11h30v35a9 9 0 0 1-9 9H26a9 9 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 41h30v5a9 9 0 0 1-9 9H26a9 9 0 0 1-9-9z" opacity=".55"/><path d="M17 18h30" stroke="currentColor" stroke-width="2" opacity=".45"/><circle cx="27" cy="47" r="1.8" opacity=".8"/><circle cx="36" cy="49" r="1.6" opacity=".8"/></svg>',
-blend:'<svg viewBox="0 0 64 64" fill="currentColor"><circle cx="18" cy="12" r="5" opacity=".55"/><circle cx="46" cy="12" r="5" opacity=".55"/><path d="M18 17c0 6 4 8 10 9M46 17c0 6-4 8-10 9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M18 26h28v20a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="18" y="35" width="28" height="6" opacity=".45"/></svg>',
-tirage:'<svg viewBox="0 0 64 64" fill="currentColor"><rect x="27" y="4" width="10" height="5" rx="1.5"/><path d="M28 9h8v9c0 3 6 6 6 14v20a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5V32c0-8 6-11 6-14z" fill="none" stroke="currentColor" stroke-width="3"/><g opacity=".7"><circle cx="30" cy="42" r="1.7"/><circle cx="35" cy="46" r="1.7"/><circle cx="32" cy="50" r="1.7"/></g></svg>',
-mousse:'<svg viewBox="0 0 64 64" fill="currentColor"><rect x="8" y="24" width="40" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M48 27h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-6z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="55" y="29" width="4" height="6" rx="1"/><g opacity=".7"><circle cx="18" cy="32" r="2"/><circle cx="26" cy="30" r="1.6"/><circle cx="24" cy="36" r="1.5"/><circle cx="33" cy="32" r="1.8"/></g></svg>',
-lees:'<svg viewBox="0 0 64 64" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="8" y="15" width="40" height="10" rx="5"/><rect x="8" y="29" width="40" height="10" rx="5"/><rect x="8" y="43" width="40" height="10" rx="5"/></g><g opacity=".7"><circle cx="14" cy="20" r="1.8"/><circle cx="14" cy="34" r="1.8"/><circle cx="14" cy="48" r="1.8"/></g><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="48" y1="20" x2="54" y2="20"/><line x1="48" y1="34" x2="54" y2="34"/><line x1="48" y1="48" x2="54" y2="48"/></g></svg>',
-remuage:'<svg viewBox="0 0 64 64" fill="currentColor"><g transform="rotate(150 32 32)"><rect x="28" y="8" width="8" height="5" rx="1.5"/><path d="M28 13h8v9c0 3 5 5 5 12v18a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4V34c0-7 5-9 5-12z" fill="none" stroke="currentColor" stroke-width="3"/></g><path d="M45 41a9 9 0 0 0 4-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M47 31l3 4-5 1z"/></svg>',
-disgorge:'<svg viewBox="0 0 64 64" fill="currentColor"><g transform="rotate(-35 30 34)"><path d="M12 28h24c8 0 8 12 0 12H12z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="36" y="29" width="8" height="10" rx="2"/></g><circle cx="52" cy="15" r="3.5"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="57" y1="11" x2="60" y2="9"/><line x1="56" y1="17" x2="60" y2="18"/><line x1="49" y1="9" x2="51" y2="6"/></g></svg>',
-dosage:'<svg viewBox="0 0 64 64" fill="currentColor"><rect x="30" y="6" width="6" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 26h6l-3 5z"/><rect x="29" y="2" width="8" height="5" rx="2" opacity=".7"/><path d="M33 34c2 3 2 6 0 6s-2-3 0-6z" opacity=".8"/><path d="M22 44h22l-2 12a4 4 0 0 1-4 3.5H28a4 4 0 0 1-4-3.5z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M23 50h20" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>',
-autoclave:'<svg viewBox="0 0 64 64" fill="currentColor"><rect x="16" y="12" width="28" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><g opacity=".7"><circle cx="26" cy="42" r="2.2"/><circle cx="34" cy="38" r="1.8"/><circle cx="30" cy="32" r="1.6"/><circle cx="36" cy="46" r="1.5"/></g><circle cx="50" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M50 20l4-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="44" y1="26" x2="44" y2="30" stroke="currentColor" stroke-width="2.6"/></svg>',
-sparkbottle:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M27 18h10v6c0 3 7 8 7 18v13a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V42c0-10 7-15 7-18z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="26" y="12" width="12" height="7" rx="1.5"/><ellipse cx="32" cy="6" rx="4" ry="3.5"/><g opacity=".7"><circle cx="44" cy="8" r="2"/><circle cx="50" cy="14" r="1.6"/><circle cx="47" cy="4" r="1.4"/></g></svg>'
+/* ================= TEXTS ================= */
+const T = {
+ /* ======================= CHAMPAGNE — méthode traditionnelle ======================= */
+ c_harvest:{ico:'hand', fr:{t:'Vendange à la main', alt:'Hand harvest', sub:'Obligatoire, en grappes entières',
+   html:"<p>En Champagne, la vendange est <b>manuelle</b> par obligation, en grappes entières : chardonnay, pinot noir et meunier surtout (quelques cépages rares sont aussi autorisés). On cueille <b>tôt</b>, quand l’acidité est encore haute et le sucre modeste.</p>",
+   why:"<b>Pourquoi c’est important :</b> beaucoup d’acidité et peu d’alcool : c’est l’ossature d’un vin qui devra supporter une seconde fermentation et un long vieillissement."},
+  en:{t:'Hand harvest', alt:'Vendange manuelle', sub:'Compulsory, in whole bunches',
+   html:"<p>In Champagne, picking <b>by hand</b> is compulsory, in whole bunches: mainly Chardonnay, Pinot Noir and Meunier (a few rare varieties are also allowed). Grapes are picked <b>early</b>, while acidity is high and sugar modest.</p>",
+   why:"<b>Why it matters:</b> high acidity and low alcohol are the backbone of a wine that must survive a second fermentation and long ageing."}},
+ c_press:{ico:'press', fr:{t:'Pressurage', alt:'Pressing', sub:'Doux — jus blanc de raisins noirs',
+   html:"<p>Les grappes entières sont pressées doucement, au pressoir traditionnel <span class='g' data-g='coquard'>coquard</span> ou en pressoir pneumatique. Même les pinots noirs donnent un jus presque incolore. Les volumes sont strictement limités : 4 000 kg de raisins (un <b>marc</b>) ne donnent que 25,5 hectolitres, en deux fractions.</p>",
+   why:"<b>Pourquoi c’est important :</b> un pressurage doux garde le jus blanc et sans tanins durs — indispensable pour un vin effervescent élégant."},
+  en:{t:'Pressing', alt:'Pressurage', sub:'Gentle — white juice from black grapes',
+   html:"<p>Whole bunches are pressed gently, in a traditional <span class='g' data-g='coquard'>coquard</span> or a pneumatic press. Even Pinot Noir gives almost colourless juice. Volumes are strictly capped: 4,000 kg of grapes (a <b>marc</b>) may give only 25.5 hectolitres, in two fractions.</p>",
+   why:"<b>Why it matters:</b> gentle pressing keeps the juice white and free of harsh tannin — essential for an elegant sparkling wine."}},
+ c_cuvee:{ico:'goutte', fr:{t:'La cuvée', alt:'First pressing', sub:'Les 20,5 premiers hectolitres',
+   html:"<p>Les premiers jus, les plus purs : 20,5 hectolitres par marc. Ils sont riches en acidité et en sucre, et donnent des vins fins, aptes au vieillissement.</p>",
+   why:"<b>Pourquoi c’est important :</b> les grandes cuvées de prestige sont faites de « cuvée » uniquement."},
+  en:{t:'The cuvée', alt:'La cuvée', sub:'The first 20.5 hectolitres',
+   html:"<p>The first, purest juice: 20.5 hectolitres per marc. Rich in acidity and sugar, it gives fine wines built to age.</p>",
+   why:"<b>Why it matters:</b> the great prestige cuvées are made from the ‘cuvée’ alone."}},
+ c_taille:{ico:'taille', fr:{t:'La taille', alt:'Second pressing', sub:'Les 5 hectolitres suivants',
+   html:"<p>Les jus suivants, 5 hectolitres par marc : plus colorés, plus fruités, moins acides.</p>",
+   why:"<b>Pourquoi c’est important :</b> une touche de taille apporte du fruit et de la rondeur à certains assemblages, surtout ceux à base de meunier."},
+  en:{t:'The taille', alt:'La taille', sub:'The next 5 hectolitres',
+   html:"<p>The following juice, 5 hectolitres per marc: deeper in colour, fruitier, lower in acidity.</p>",
+   why:"<b>Why it matters:</b> a touch of taille adds fruit and roundness to some blends, especially Meunier-based ones."}},
+ c_settle:{ico:'settle', fr:{t:'Débourbage', alt:'Settling', sub:'Un jus parfaitement propre',
+   html:"<p>Le jus repose quelques heures pour que les bourbes tombent ; le jus clair est soutiré. Un peu de <span class='g' data-g='sulphur'>soufre</span> le protège.</p>",
+   why:"<b>Pourquoi c’est important :</b> fermenter un jus propre donne des vins de base nets et précis."},
+  en:{t:'Settling', alt:'Débourbage', sub:'A perfectly clean juice',
+   html:"<p>The juice rests a few hours so the solids drop out, and the clear juice is racked off. A little <span class='g' data-g='sulphur'>sulphur</span> protects it.</p>",
+   why:"<b>Why it matters:</b> fermenting clean juice gives clean, precise base wines."}},
+ c_ferment:{ico:'ferment', fr:{t:'Première fermentation', alt:'First fermentation', sub:'Le vin de base, tranquille',
+   html:"<p>Le jus fermente en un vin sec, vif et <b>tranquille</b> — le <span class='g' data-g='vin clair'>vin clair</span>, de 10 à 11 % vol. environ —, en cuve le plus souvent, parfois en fût. Chaque cépage, village et parcelle est en général vinifié à part.</p>",
+   why:"<b>Pourquoi c’est important :</b> ce vin austère est la toile blanche sur laquelle toute la méthode est construite."},
+  en:{t:'First fermentation', alt:'Première fermentation', sub:'The still base wine',
+   html:"<p>The juice ferments into a dry, sharp, <b>still</b> wine — the <span class='g' data-g='vin clair'>vin clair</span>, of about 10–11% vol. — mostly in tank, sometimes in cask. Each variety, village and plot is usually kept separate.</p>",
+   why:"<b>Why it matters:</b> this austere still wine is the blank canvas the whole method is built on."}},
+ c_maloyes:{ico:'malo', fr:{t:'Malo faite', alt:'Malolactic: yes', sub:'La règle générale',
+   html:"<p>La plupart des maisons laissent la fermentation malolactique se faire : le vin de base est plus souple et plus stable.</p>",
+   why:"<b>Pourquoi c’est important :</b> des champagnes plus ronds, prêts à boire plus tôt."},
+  en:{t:'Malo: yes', alt:'Malo faite', sub:'The usual choice',
+   html:"<p>Most houses let malolactic fermentation happen: the base wine is softer and more stable.</p>",
+   why:"<b>Why it matters:</b> rounder Champagnes, ready to drink sooner."}},
+ c_malono:{ico:'malono', fr:{t:'Malo bloquée', alt:'Malolactic: blocked', sub:'Le choix de quelques maisons',
+   html:"<p>Certaines maisons la bloquent pour garder l’acide malique et toute la tension du vin.</p>",
+   why:"<b>Pourquoi c’est important :</b> des vins plus vifs, qui demandent souvent plus de temps en cave."},
+  en:{t:'Malo: blocked', alt:'Malo bloquée', sub:'A few houses’ choice',
+   html:"<p>Some houses block it to keep the malic acid and all the wine's tension.</p>",
+   why:"<b>Why it matters:</b> livelier wines, which often need longer in the cellar."}},
+ c_blend:{ico:'blend', fr:{t:'Assemblage', alt:'Blending', sub:'Créer la cuvée',
+   html:"<p>Le chef de cave assemble des dizaines de vins de base — cépages, crus, années — et souvent des <span class='g' data-g='vins de réserve'>vins de réserve</span> plus anciens. C’est là que naît le style d’une maison, et c’est ainsi qu’un brut sans année garde le même goût d’une année sur l’autre.</p>",
+   why:"<b>Pourquoi c’est important :</b> l’assemblage, plus qu’une parcelle unique, est l’art au cœur du champagne."},
+  en:{t:'Assemblage', alt:'Blending', sub:'Creating the cuvée',
+   html:"<p>The cellar master blends dozens of base wines — varieties, crus, years — often with older <span class='g' data-g='vins de réserve'>reserve wines</span>. This is where a house's style is born, and how a non-vintage brut tastes the same year after year.</p>",
+   why:"<b>Why it matters:</b> blending, rather than a single plot, is the art at the heart of Champagne."}},
+ c_grapes:{ico:'whole', fr:{t:'Cépages', alt:'Grape varieties', sub:'Blanc de blancs, blanc de noirs…',
+   html:"<p>Chardonnay pour la finesse, pinot noir pour la structure, meunier pour le fruit. Un <b>blanc de blancs</b> n’est fait que de raisins blancs ; un <b>blanc de noirs</b>, que de raisins noirs.</p>",
+   why:"<b>Pourquoi c’est important :</b> la part de chaque cépage dessine le caractère de la cuvée."},
+  en:{t:'Grapes', alt:'Cépages', sub:'Blanc de blancs, blanc de noirs…',
+   html:"<p>Chardonnay for finesse, Pinot Noir for structure, Meunier for fruit. A <b>blanc de blancs</b> is made from white grapes only; a <b>blanc de noirs</b>, from black grapes only.</p>",
+   why:"<b>Why it matters:</b> the share of each variety shapes the cuvée's character."}},
+ c_reserve:{ico:'foudre', fr:{t:'Vins de réserve', alt:'Reserve wines', sub:'La mémoire de la maison',
+   html:"<p>Des vins des années précédentes, gardés en cuve ou en foudre, ajoutés à l’assemblage. Un <b>millésimé</b> n’en contient pas : il ne vient que d’une seule année.</p>",
+   why:"<b>Pourquoi c’est important :</b> ils apportent profondeur et régularité, quelle que soit l’année."},
+  en:{t:'Reserve wines', alt:'Vins de réserve', sub:'The house’s memory',
+   html:"<p>Wines from previous years, kept in tank or cask and added to the blend. A <b>vintage</b> Champagne contains none: it comes from a single year.</p>",
+   why:"<b>Why it matters:</b> they bring depth and consistency, whatever the year."}},
+ c_blanc:{ico:'flute', fr:{t:'Blanc', alt:'White', sub:'Le cas le plus courant',
+   html:"<p>L’assemblage reste un vin blanc : c’est l’immense majorité des champagnes.</p>",
+   why:"<b>Pourquoi c’est important :</b> le style classique, de l’apéritif à la table."},
+  en:{t:'White', alt:'Blanc', sub:'By far the most common',
+   html:"<p>The blend stays white: this is the vast majority of Champagne.</p>",
+   why:"<b>Why it matters:</b> the classic style, from aperitif to the table."}},
+ c_roseass:{ico:'blend', fr:{t:'Rosé d’assemblage', alt:'Blended rosé', sub:'Un peu de vin rouge',
+   html:"<p>On ajoute au vin blanc un peu de vin rouge tranquille de Champagne. C’est la grande exception européenne : partout ailleurs, mélanger rouge et blanc pour faire un rosé tranquille est interdit.</p>",
+   why:"<b>Pourquoi c’est important :</b> la méthode permet de régler la couleur avec précision, d’une année à l’autre."},
+  en:{t:'Blended rosé', alt:'Rosé d’assemblage', sub:'A little red wine',
+   html:"<p>A little still red Champagne wine is added to the white. This is Europe's great exception: elsewhere, blending red and white to make still rosé is forbidden.</p>",
+   why:"<b>Why it matters:</b> it lets the colour be set precisely, year after year."}},
+ c_rosesai:{ico:'ecoulage', fr:{t:'Rosé de saignée', alt:'Saignée rosé', sub:'Par macération',
+   html:"<p>Plus rare : les raisins noirs macèrent quelques heures, puis on tire le jus rose, comme pour un rosé tranquille.</p>",
+   why:"<b>Pourquoi c’est important :</b> une couleur plus soutenue, un vin plus vineux."},
+  en:{t:'Saignée rosé', alt:'Rosé de saignée', sub:'By maceration',
+   html:"<p>Rarer: black grapes macerate a few hours, then the pink juice is drawn off, as for a still rosé.</p>",
+   why:"<b>Why it matters:</b> deeper colour, a more vinous wine."}},
+ c_tirage:{ico:'tirage', fr:{t:'Tirage', alt:'Bottling for the second fermentation', sub:'En bouteille, avec sucre et levures',
+   html:"<p>Le vin est mis en bouteille avec la <span class='g' data-g='liqueur de tirage'>liqueur de tirage</span> (vin, sucre et levures) et fermé par une capsule. C’est le <span class='g' data-g='tirage'>tirage</span> — le déclencheur de la magie à venir.</p>",
+   why:"<b>Pourquoi c’est important :</b> à partir d’ici, les bulles se forment <i>dans la bouteille même</i> que l’on ouvrira — l’idée qui définit la méthode."},
+  en:{t:'Tirage', alt:'Mise en tirage', sub:'Bottled with sugar and yeast',
+   html:"<p>The wine is bottled with the <span class='g' data-g='liqueur de tirage'>liqueur de tirage</span> (wine, sugar and yeast) and closed with a crown cap. This is the <span class='g' data-g='tirage'>tirage</span> — the trigger for the magic to come.</p>",
+   why:"<b>Why it matters:</b> from here the bubbles are made <i>in the very bottle</i> you will open — the defining idea of the method."}},
+ c_mousse:{ico:'mousse', fr:{t:'Prise de mousse', alt:'Second fermentation', sub:'Les bulles naissent',
+   html:"<p>Couchées en cave fraîche, les bouteilles font une lente seconde fermentation : la <span class='g' data-g='prise de mousse'>prise de mousse</span>. Le gaz carbonique ne peut pas s’échapper ; il se dissout dans le vin, et la pression monte à environ 6 bars.</p>",
+   why:"<b>Pourquoi c’est important :</b> cette fermentation en bouteille sépare la méthode traditionnelle de toutes les méthodes plus rapides."},
+  en:{t:'Prise de mousse', alt:'Second fermentation', sub:'The bubbles are born',
+   html:"<p>Laid down in a cool cellar, the bottles undergo a slow second fermentation: the <span class='g' data-g='prise de mousse'>prise de mousse</span>. The carbon dioxide cannot escape; it dissolves into the wine and the pressure rises to about 6 bar.</p>",
+   why:"<b>Why it matters:</b> this in-bottle fermentation is what sets the traditional method apart from every quicker one."}},
+ c_lees:{ico:'lattes', fr:{t:'Vieillissement sur lies', alt:'Ageing on the lees', sub:'15 mois minimum, souvent bien plus',
+   html:"<p>Le vin repose « sur lattes », au contact des levures mortes, les <span class='g' data-g='lies'>lies</span>. Leur lente dégradation donne au champagne ses notes de pain grillé, de brioche, de biscuit. Minimum légal : 15 mois après le tirage (dont 12 sur lies), 3 ans pour un millésimé ; les grandes maisons vont bien au-delà.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est sur lies qu’un vin à bulles devient <i>champagne</i> — complexe, crémeux, profond."},
+  en:{t:'Ageing on the lees', alt:'Vieillissement sur lies', sub:'15 months minimum, often far more',
+   html:"<p>The wine rests ‘sur lattes’, in contact with the spent yeast, the <span class='g' data-g='lies'>lees</span>. Their slow breakdown gives Champagne its toast, brioche and biscuit notes. Legal minimum: 15 months after tirage (12 of them on lees), 3 years for a vintage; great houses go far beyond.</p>",
+   why:"<b>Why it matters:</b> lees ageing is where a fizzy wine becomes <i>Champagne</i> — complex, creamy and deep."}},
+ c_remuage:{ico:'pupitre', fr:{t:'Remuage', alt:'Riddling', sub:'Amener le dépôt dans le col',
+   html:"<p>Chaque bouteille est peu à peu inclinée tête en bas et tournée, jusqu’à ce que tout le dépôt glisse contre la capsule : c’est le <span class='g' data-g='remuage'>remuage</span>.</p>",
+   why:"<b>Pourquoi c’est important :</b> rassembler le dépôt dans le col permet ensuite de l’expulser proprement."},
+  en:{t:'Riddling', alt:'Remuage', sub:'Working the deposit into the neck',
+   html:"<p>Each bottle is gradually tipped neck-down and turned until all the deposit slides against the cap: this is <span class='g' data-g='remuage'>remuage</span>.</p>",
+   why:"<b>Why it matters:</b> gathering the deposit in the neck lets it be removed cleanly next."}},
+ c_hand:{ico:'pupitre', fr:{t:'À la main', alt:'By hand', sub:'Sur pupitres',
+   html:"<p>Un remueur tourne les bouteilles une à une, piquées dans des pupitres de bois, pendant plusieurs semaines. Encore pratiqué pour les grands formats et certaines cuvées de prestige.</p>",
+   why:"<b>Pourquoi c’est important :</b> le geste historique, inventé en Champagne au début du XIXᵉ siècle."},
+  en:{t:'By hand', alt:'À la main', sub:'On wooden racks',
+   html:"<p>A riddler turns the bottles one by one, set in wooden racks (pupitres), over several weeks. Still done for large formats and some prestige cuvées.</p>",
+   why:"<b>Why it matters:</b> the historic gesture, invented in Champagne in the early 19th century."}},
+ c_gyro:{ico:'gyro', fr:{t:'Gyropalette', alt:'Gyropalette', sub:'Automatique, en quelques jours',
+   html:"<p>Une machine fait tourner et incline des caisses de plusieurs centaines de bouteilles, jour et nuit : le remuage ne prend plus que quelques jours.</p>",
+   why:"<b>Pourquoi c’est important :</b> le même résultat, plus vite et plus régulièrement — c’est la règle aujourd’hui."},
+  en:{t:'Gyropalette', alt:'Gyropalette', sub:'Automatic, in a few days',
+   html:"<p>A machine turns and tilts crates of several hundred bottles, day and night: riddling now takes only a few days.</p>",
+   why:"<b>Why it matters:</b> the same result, faster and more evenly — today's norm."}},
+ c_disgorge:{ico:'icecol', fr:{t:'Dégorgement', alt:'Disgorgement', sub:'Expulser le dépôt',
+   html:"<p>On retire la capsule : la pression de la bouteille chasse le dépôt — c’est le <span class='g' data-g='dégorgement'>dégorgement</span>. Le vin reste parfaitement limpide.</p>",
+   why:"<b>Pourquoi c’est important :</b> le dépôt part sans que les précieuses bulles s’en aillent."},
+  en:{t:'Disgorgement', alt:'Dégorgement', sub:'Ejecting the deposit',
+   html:"<p>The cap is removed and the bottle's own pressure shoots out the deposit — <span class='g' data-g='dégorgement'>dégorgement</span>. The wine stays perfectly clear.</p>",
+   why:"<b>Why it matters:</b> the sediment goes without the precious bubbles going with it."}},
+ c_glace:{ico:'cold', fr:{t:'À la glace', alt:'Frozen neck', sub:'La méthode courante',
+   html:"<p>Le col est plongé dans un bain glacé à environ −25 °C : le dépôt est pris dans un petit glaçon, qui saute à l’ouverture.</p>",
+   why:"<b>Pourquoi c’est important :</b> propre, rapide, très peu de vin perdu."},
+  en:{t:'Frozen neck', alt:'À la glace', sub:'The usual method',
+   html:"<p>The neck is dipped in a freezing bath at about −25 °C: the deposit is trapped in a little ice plug, which shoots out on opening.</p>",
+   why:"<b>Why it matters:</b> clean, quick, very little wine lost."}},
+ c_volee:{ico:'volee', fr:{t:'À la volée', alt:'By hand, unfrozen', sub:'Le geste ancien',
+   html:"<p>Sans congélation : le dégorgeur ouvre la bouteille tenue presque à la verticale et la redresse d’un geste vif pour ne laisser partir que le dépôt.</p>",
+   why:"<b>Pourquoi c’est important :</b> un savoir-faire rare, encore utilisé pour les grands formats et quelques cuvées."},
+  en:{t:'À la volée', alt:'Unfrozen, by hand', sub:'The old gesture',
+   html:"<p>No freezing: the disgorger opens the bottle held almost upright and tilts it back in one quick move so only the deposit escapes.</p>",
+   why:"<b>Why it matters:</b> a rare skill, still used for large formats and a few cuvées."}},
+ c_dosage:{ico:'dosage', fr:{t:'Dosage', alt:'Dosage', sub:'Il fixe la douceur',
+   html:"<p>On complète le niveau avec la <span class='g' data-g='liqueur d’expédition'>liqueur d’expédition</span> (vin et sucre). La quantité de sucre, en grammes par litre, fixe la mention :</p><table class='dose'><tr><td>Brut nature</td><td>moins de 3</td></tr><tr><td>Extra brut</td><td>0 à 6</td></tr><tr><td>Brut</td><td>moins de 12</td></tr><tr><td>Extra dry</td><td>12 à 17</td></tr><tr><td>Sec</td><td>17 à 32</td></tr><tr><td>Demi-sec</td><td>32 à 50</td></tr><tr><td>Doux</td><td>plus de 50</td></tr></table>",
+   why:"<b>Pourquoi c’est important :</b> quelques grammes de sucre décident si le vin paraît tranchant ou arrondi."},
+  en:{t:'Dosage', alt:'Dosage', sub:'It sets the sweetness',
+   html:"<p>The bottle is topped up with the <span class='g' data-g='liqueur d’expédition'>liqueur d’expédition</span> (wine and sugar). The amount of sugar, in grams per litre, sets the term:</p><table class='dose'><tr><td>Brut nature</td><td>under 3</td></tr><tr><td>Extra brut</td><td>0–6</td></tr><tr><td>Brut</td><td>under 12</td></tr><tr><td>Extra dry</td><td>12–17</td></tr><tr><td>Sec</td><td>17–32</td></tr><tr><td>Demi-sec</td><td>32–50</td></tr><tr><td>Doux</td><td>over 50</td></tr></table>",
+   why:"<b>Why it matters:</b> a few grams of sugar decide whether the wine tastes racy or rounded."}},
+ c_cork:{ico:'cork', fr:{t:'Bouchage', alt:'Corking', sub:'Bouchon, muselet, coiffe',
+   html:"<p>Le bouchon de liège est enfoncé puis écrasé en forme de champignon, tenu par le <span class='g' data-g='muselet'>muselet</span> de fil de fer et sa plaque, puis habillé d’une coiffe.</p>",
+   why:"<b>Pourquoi c’est important :</b> il faut tenir 6 bars de pression — deux à trois fois celle d’un pneu de voiture."},
+  en:{t:'Corking', alt:'Bouchage', sub:'Cork, wire cage, foil',
+   html:"<p>The cork is driven in and squashed into a mushroom shape, held by the wire <span class='g' data-g='muselet'>muselet</span> and its cap, then dressed with foil.</p>",
+   why:"<b>Why it matters:</b> it must hold 6 bar of pressure — two to three times a car tyre."}},
+ c_release:{ico:'flute', fr:{t:'Repos & expédition', alt:'Rest & release', sub:'Quelques mois encore',
+   html:"<p>Les bouteilles reposent encore quelques mois pour que le dosage se fonde, puis elles sont étiquetées et expédiées — prêtes à s’ouvrir dans un soupir, jamais dans une détonation qui gâche la mousse.</p>",
+   why:"<b>Pourquoi c’est important :</b> ce dernier repos laisse tout s’harmoniser."},
+  en:{t:'Rest & release', alt:'Repos & expédition', sub:'A few more months',
+   html:"<p>The bottles rest a few more months for the dosage to blend in, then are labelled and shipped — ready to open with a sigh, never a bang that wastes the mousse.</p>",
+   why:"<b>Why it matters:</b> this last rest lets everything come together."}},
+
+ /* ======================= CUVE CLOSE (Charmat) ======================= */
+ m_harvest:{ico:'harvest', fr:{t:'Vendange', alt:'Harvesting', sub:'Souvent des cépages aromatiques',
+   html:"<p>À la main ou à la machine. La cuve close convient particulièrement aux cépages <b>aromatiques</b> dont on veut garder le parfum frais et floral : muscat, glera (pour le prosecco)…</p>",
+   why:"<b>Pourquoi c’est important :</b> toute la méthode est pensée pour préserver le fruit et les fleurs du raisin."},
+  en:{t:'Harvesting', alt:'Vendange', sub:'Often aromatic grapes',
+   html:"<p>By hand or by machine. The tank method particularly suits <b>aromatic</b> varieties whose fresh, floral scent you want to keep: Muscat, Glera (for Prosecco)…</p>",
+   why:"<b>Why it matters:</b> the whole method is designed to keep the grape's fruit and flowers."}},
+ m_base:{ico:'ferment', fr:{t:'Vin de base', alt:'Base wine', sub:'Pressurage et première fermentation',
+   html:"<p>Les raisins sont pressés, le jus débourbé puis fermenté en un vin tranquille, frais et fruité, comme un vin blanc.</p>",
+   why:"<b>Pourquoi c’est important :</b> un vin de base net et aromatique, que la méthode veut garder intact."},
+  en:{t:'Base wine', alt:'Vin de base', sub:'Pressing and first fermentation',
+   html:"<p>The grapes are pressed and the juice settled and fermented into a fresh, fruity still wine, just like a white.</p>",
+   why:"<b>Why it matters:</b> a clean, aromatic base that the method sets out to keep intact."}},
+ m_tank:{ico:'autoclave', fr:{t:'Mise en cuve close', alt:'Into the sealed tank', sub:'Avec sucre et levures',
+   html:"<p>Voici la grande différence : le vin de base est versé, avec sucre et levures, dans une grande <b>cuve close</b> en inox résistant à la pression (un autoclave). Inventée en Italie par Federico Martinotti en 1895, la méthode a été perfectionnée et brevetée en France par Eugène Charmat en 1907 : c’est la <span class='g' data-g='cuve close'>méthode Charmat</span>, ou méthode Martinotti. Elle n’est pas autorisée pour le champagne ni pour les crémants.</p>",
+   why:"<b>Pourquoi c’est important :</b> toute la cuve prend mousse d’un coup — en semaines plutôt qu’en années."},
+  en:{t:'Into the sealed tank', alt:'Mise en cuve close', sub:'With sugar and yeast',
+   html:"<p>Here is the big difference: the base wine goes, with sugar and yeast, into a large pressure-proof stainless-steel <b>sealed tank</b> (an autoclave). Invented in Italy by Federico Martinotti in 1895, the method was perfected and patented in France by Eugène Charmat in 1907: the <span class='g' data-g='cuve close'>Charmat method</span>, or Martinotti method. It is not allowed for Champagne or the crémants.</p>",
+   why:"<b>Why it matters:</b> the whole tank sparkles at once — in weeks rather than years."}},
+ m_mousse:{ico:'autoclave', fr:{t:'Prise de mousse en cuve', alt:'Second fermentation in tank', sub:'Fraîche et rapide',
+   html:"<p>La seconde fermentation se fait dans la cuve fermée, au frais : le gaz carbonique se dissout dans le vin et la pression monte. Le vigneron choisit la durée.</p>",
+   why:"<b>Pourquoi c’est important :</b> une fermentation rapide et fraîche garde les arômes de raisin que de longues années sur lies masqueraient."},
+  en:{t:'Second fermentation in tank', alt:'Prise de mousse en cuve', sub:'Cool and quick',
+   html:"<p>The second fermentation takes place in the closed tank, kept cool: the carbon dioxide dissolves into the wine and the pressure rises. The winemaker chooses how long.</p>",
+   why:"<b>Why it matters:</b> a quick, cool fermentation keeps grapey aromas that long years on lees would mask."}},
+ m_short:{ico:'clock', fr:{t:'Court', alt:'Short', sub:'Quelques semaines',
+   html:"<p>La plupart des vins en cuve close restent peu de temps sur leurs lies, pour rester éclatants de fruit.</p>",
+   why:"<b>Pourquoi c’est important :</b> le fruit et les fleurs avant tout."},
+  en:{t:'Short', alt:'Court', sub:'A few weeks',
+   html:"<p>Most tank-method wines spend little time on their lees, to stay bursting with fruit.</p>",
+   why:"<b>Why it matters:</b> fruit and flowers first."}},
+ m_long:{ico:'hourglass', fr:{t:'Long', alt:'Long', sub:'Plusieurs mois, lies remuées',
+   html:"<p>Dans la version « longue », le vin reste plusieurs mois sur lies dans la cuve, souvent remuées par un agitateur.</p>",
+   why:"<b>Pourquoi c’est important :</b> un peu plus de crémeux et de complexité, sans perdre la fraîcheur."},
+  en:{t:'Long', alt:'Long', sub:'Several months, lees stirred',
+   html:"<p>In the ‘long’ version, the wine stays several months on its lees in the tank, often stirred by a paddle.</p>",
+   why:"<b>Why it matters:</b> a little more creaminess and complexity without losing freshness."}},
+ m_filter:{ico:'isofilter', fr:{t:'Filtration isobare', alt:'Filtering under pressure', sub:'Refroidi et clarifié',
+   html:"<p>Le vin est refroidi puis filtré <b>sous pression</b> (« isobare ») pour retirer les levures sans laisser partir les bulles.</p>",
+   why:"<b>Pourquoi c’est important :</b> pas de remuage ni de dégorgement : le dépôt est retiré en une fois, pour toute la cuve."},
+  en:{t:'Filtering under pressure', alt:'Filtration isobare', sub:'Chilled and clarified',
+   html:"<p>The wine is chilled and filtered <b>under pressure</b> (‘isobaric’) to remove the yeast without letting the bubbles escape.</p>",
+   why:"<b>Why it matters:</b> no riddling, no disgorging: the deposit is removed in one go, for the whole tank."}},
+ m_bottle:{ico:'filler', fr:{t:'Dosage & tirage isobare', alt:'Dosage & bottling under pressure', sub:'De la cuve à la bouteille',
+   html:"<p>Le vin reçoit son <span class='g' data-g='dosage'>dosage</span>, puis une tireuse à contre-pression le met en bouteille sans perte de gaz.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est l’astuce qui fait passer les bulles intactes de la cuve à la bouteille."},
+  en:{t:'Dosage & isobaric bottling', alt:'Dosage & tirage isobare', sub:'From tank to bottle',
+   html:"<p>The wine receives its <span class='g' data-g='dosage'>dosage</span>, then a counter-pressure filler bottles it without losing gas.</p>",
+   why:"<b>Why it matters:</b> this is the trick that gets the bubbles safely from tank to bottle."}},
+ m_release:{ico:'flute', fr:{t:'À boire jeune', alt:'Drink young', sub:'Fraîcheur avant tout',
+   html:"<p>Ces vins sont faits pour être bus jeunes, quand leur fruit et leurs fleurs sont les plus vifs.</p>",
+   why:"<b>Pourquoi c’est important :</b> une fraîcheur immédiate et joyeuse, pas un vin de garde."},
+  en:{t:'Drink young', alt:'À boire jeune', sub:'Freshness first',
+   html:"<p>These wines are made to be drunk young, when their fruit and flowers are at their brightest.</p>",
+   why:"<b>Why it matters:</b> immediate, joyful freshness — not a wine for the cellar."}},
+
+ /* ======================= GAZÉIFICATION ======================= */
+ g_harvest:{ico:'harvest', fr:{t:'Vendange', alt:'Harvesting', sub:'Comme pour un vin tranquille',
+   html:"<p>Rien de particulier : les raisins sont récoltés, le plus souvent à la machine, comme pour un vin tranquille.</p>",
+   why:"<b>Pourquoi c’est important :</b> aucune exigence spéciale pour la vigne — c’est la méthode la moins coûteuse."},
+  en:{t:'Harvesting', alt:'Vendange', sub:'As for a still wine',
+   html:"<p>Nothing special: the grapes are picked, usually by machine, as for any still wine.</p>",
+   why:"<b>Why it matters:</b> no special demands on the vineyard — this is the cheapest method."}},
+ g_wine:{ico:'ferment', fr:{t:'Vin tranquille', alt:'Still wine', sub:'Une seule fermentation',
+   html:"<p>On élabore un vin tranquille — blanc, rosé ou rouge —, fini et filtré. Il n’y aura <b>pas de seconde fermentation</b>.</p>",
+   why:"<b>Pourquoi c’est important :</b> les bulles ne viennent pas des levures : c’est toute la différence avec les autres méthodes."},
+  en:{t:'Still wine', alt:'Vin tranquille', sub:'A single fermentation',
+   html:"<p>A still wine — white, rosé or red — is made, finished and filtered. There is <b>no second fermentation</b>.</p>",
+   why:"<b>Why it matters:</b> the bubbles don't come from yeast — that is the whole difference from the other methods."}},
+ g_chill:{ico:'cold', fr:{t:'Refroidissement', alt:'Chilling', sub:'Près de 0 °C',
+   html:"<p>Le vin est refroidi : plus il est froid, mieux le gaz carbonique s’y dissout.</p>",
+   why:"<b>Pourquoi c’est important :</b> un vin tiède laisserait le gaz s’échapper aussitôt."},
+  en:{t:'Chilling', alt:'Refroidissement', sub:'Close to 0 °C',
+   html:"<p>The wine is chilled: the colder it is, the better carbon dioxide dissolves in it.</p>",
+   why:"<b>Why it matters:</b> a warm wine would let the gas escape at once."}},
+ g_co2:{ico:'co2', fr:{t:'Injection de CO₂', alt:'Carbonation', sub:'Comme une boisson gazeuse',
+   html:"<p>Du gaz carbonique est injecté sous pression dans le vin, en cuve ou en ligne, avec un carbonateur — exactement comme pour une limonade. La quantité de gaz fixe la catégorie.</p>",
+   why:"<b>Pourquoi c’est important :</b> rapide et bon marché ; mais les bulles, plus grosses, se dissipent vite dans le verre."},
+  en:{t:'Carbonation', alt:'Gazéification', sub:'Like a soft drink',
+   html:"<p>Carbon dioxide is injected into the wine under pressure, in tank or in line, with a carbonator — exactly as for lemonade. The amount of gas sets the category.</p>",
+   why:"<b>Why it matters:</b> quick and cheap — but the bubbles, larger, fade fast in the glass."}},
+ g_mousseux:{ico:'mousse', fr:{t:'Mousseux gazéifié', alt:'Aerated sparkling wine', sub:'3 bars ou plus',
+   html:"<p>Au moins 3 bars de pression à 20 °C : c’est un « vin mousseux gazéifié ».</p>",
+   why:"<b>Pourquoi c’est important :</b> la mousse d’un mousseux, sans la seconde fermentation."},
+  en:{t:'Aerated sparkling', alt:'Vin mousseux gazéifié', sub:'3 bar or more',
+   html:"<p>At least 3 bar of pressure at 20 °C: an ‘aerated sparkling wine’ (vin mousseux gazéifié).</p>",
+   why:"<b>Why it matters:</b> the foam of a sparkling wine, without the second fermentation."}},
+ g_petillant:{ico:'flute', fr:{t:'Pétillant gazéifié', alt:'Aerated semi-sparkling wine', sub:'1 à 2,5 bars',
+   html:"<p>Entre 1 et 2,5 bars : c’est un « vin pétillant gazéifié », légèrement perlant.</p>",
+   why:"<b>Pourquoi c’est important :</b> une bulle discrète, rafraîchissante."},
+  en:{t:'Aerated semi-sparkling', alt:'Vin pétillant gazéifié', sub:'1 to 2.5 bar',
+   html:"<p>Between 1 and 2.5 bar: an ‘aerated semi-sparkling wine’ (vin pétillant gazéifié), lightly prickly.</p>",
+   why:"<b>Why it matters:</b> a discreet, refreshing sparkle."}},
+ g_bottle:{ico:'filler', fr:{t:'Tirage isobare', alt:'Bottling under pressure', sub:'Sans perdre le gaz',
+   html:"<p>Le vin, toujours froid, est mis en bouteille sous contre-pression pour garder son gaz.</p>",
+   why:"<b>Pourquoi c’est important :</b> le gaz ajouté est fragile : la moindre fuite et le vin s’éventerait."},
+  en:{t:'Isobaric bottling', alt:'Tirage isobare', sub:'Without losing the gas',
+   html:"<p>The wine, still cold, is bottled under counter-pressure to keep its gas.</p>",
+   why:"<b>Why it matters:</b> added gas is fragile: the slightest leak and the wine goes flat."}},
+ g_label:{ico:'label', fr:{t:'Étiquetage', alt:'Labelling', sub:'Une mention obligatoire',
+   html:"<p>L’étiquette doit le dire : « vin mousseux gazéifié » ou « vin pétillant gazéifié ». Ces vins ne peuvent pas porter d’appellation d’origine, et on les boit jeunes.</p>",
+   why:"<b>Pourquoi c’est important :</b> le consommateur sait que les bulles ont été ajoutées, et non nées dans le vin."},
+  en:{t:'Labelling', alt:'Étiquetage', sub:'A compulsory term',
+   html:"<p>The label must say so: ‘aerated sparkling wine’ or ‘aerated semi-sparkling wine’. These wines cannot carry an appellation of origin, and are drunk young.</p>",
+   why:"<b>Why it matters:</b> the drinker knows the bubbles were added, not born in the wine."}},
+ /* ======================= CRÉMANT ======================= */
+ k_harvest:{ico:'hand', fr:{t:'Vendange à la main', alt:'Hand harvest', sub:'Obligatoire, en grappes entières',
+   html:"<p>Comme en Champagne, la vendange est <b>manuelle</b> et les raisins arrivent au pressoir en grappes entières : c’est une condition pour avoir droit au nom « crémant ». On cueille assez tôt pour garder l’acidité.</p>",
+   why:"<b>Pourquoi c’est important :</b> des grappes intactes donnent un jus pur, peu coloré, idéal pour un effervescent."},
+  en:{t:'Hand harvest', alt:'Vendange manuelle', sub:'Compulsory, in whole bunches',
+   html:"<p>As in Champagne, picking is <b>by hand</b> and the grapes reach the press in whole bunches — a condition for using the name ‘crémant’. Grapes are picked fairly early to keep acidity.</p>",
+   why:"<b>Why it matters:</b> intact bunches give a pure, pale juice, ideal for a sparkling wine."}},
+ k_press:{ico:'press', fr:{t:'Pressurage', alt:'Pressing', sub:'100 litres pour 150 kg au plus',
+   html:"<p>Les grappes entières sont pressées doucement. La règle est stricte : pas plus de 100 litres de jus pour 150 kg de raisins.</p>",
+   why:"<b>Pourquoi c’est important :</b> on ne garde que les jus les plus fins, sans dureté."},
+  en:{t:'Pressing', alt:'Pressurage', sub:'At most 100 litres per 150 kg',
+   html:"<p>The whole bunches are pressed gently. The rule is strict: no more than 100 litres of juice per 150 kg of grapes.</p>",
+   why:"<b>Why it matters:</b> only the finest juice is kept, without harshness."}},
+ k_ferment:{ico:'ferment', fr:{t:'Première fermentation', alt:'First fermentation', sub:'Le vin de base',
+   html:"<p>Après débourbage, le jus fermente en un vin tranquille, sec et vif : le vin de base.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est sa fraîcheur qui fera la vivacité du crémant."},
+  en:{t:'First fermentation', alt:'Première fermentation', sub:'The base wine',
+   html:"<p>After settling, the juice ferments into a dry, crisp still wine: the base wine.</p>",
+   why:"<b>Why it matters:</b> its freshness becomes the crémant's liveliness."}},
+ k_blend:{ico:'blend', fr:{t:'Assemblage', alt:'Blending', sub:'Les cépages de chaque région',
+   html:"<p>Chaque région assemble ses propres cépages : c’est ce qui donne à chaque crémant son caractère.</p>",
+   why:"<b>Pourquoi c’est important :</b> même méthode que le champagne, mais d’autres raisins et d’autres terroirs."},
+  en:{t:'Blending', alt:'Assemblage', sub:'Each region’s own grapes',
+   html:"<p>Each region blends its own grape varieties — this is what gives every crémant its character.</p>",
+   why:"<b>Why it matters:</b> the same method as Champagne, but other grapes and other terroirs."}},
+ k_regions:{ico:'map', fr:{t:'Huit crémants', alt:'Eight French crémants', sub:'Et leurs cépages',
+   html:"<p>La France compte huit appellations crémant :</p><table class='dose'><tr><td>Alsace</td><td>pinot blanc, riesling, pinot gris, chardonnay, pinot noir…</td></tr><tr><td>Bordeaux</td><td>sémillon, sauvignon, cabernets, merlot…</td></tr><tr><td>Bourgogne</td><td>chardonnay, pinot noir, aligoté, gamay…</td></tr><tr><td>Die</td><td>clairette, aligoté, muscat</td></tr><tr><td>Jura</td><td>chardonnay, pinot noir, poulsard, savagnin, trousseau</td></tr><tr><td>Limoux</td><td>chardonnay, chenin, mauzac, pinot noir</td></tr><tr><td>Loire</td><td>chenin, chardonnay, cabernet franc…</td></tr><tr><td>Savoie</td><td>jacquère, altesse, chardonnay…</td></tr></table>",
+   why:"<b>Pourquoi c’est important :</b> derrière un même nom, huit styles très différents."},
+  en:{t:'Eight crémants', alt:'Huit crémants', sub:'And their grapes',
+   html:"<p>France has eight crémant appellations:</p><table class='dose'><tr><td>Alsace</td><td>Pinot Blanc, Riesling, Pinot Gris, Chardonnay, Pinot Noir…</td></tr><tr><td>Bordeaux</td><td>Sémillon, Sauvignon, the Cabernets, Merlot…</td></tr><tr><td>Bourgogne</td><td>Chardonnay, Pinot Noir, Aligoté, Gamay…</td></tr><tr><td>Die</td><td>Clairette, Aligoté, Muscat</td></tr><tr><td>Jura</td><td>Chardonnay, Pinot Noir, Poulsard, Savagnin, Trousseau</td></tr><tr><td>Limoux</td><td>Chardonnay, Chenin, Mauzac, Pinot Noir</td></tr><tr><td>Loire</td><td>Chenin, Chardonnay, Cabernet Franc…</td></tr><tr><td>Savoie</td><td>Jacquère, Altesse, Chardonnay…</td></tr></table>",
+   why:"<b>Why it matters:</b> one name, eight very different styles."}},
+ k_tirage:{ico:'tirage', fr:{t:'Tirage', alt:'Bottling for the second fermentation', sub:'En bouteille, avec sucre et levures',
+   html:"<p>Le vin de base est mis en bouteille avec la <span class='g' data-g='liqueur de tirage'>liqueur de tirage</span> (vin, sucre, levures) et fermé par une capsule — exactement comme pour le champagne.</p>",
+   why:"<b>Pourquoi c’est important :</b> les bulles vont naître dans la bouteille même : c’est la méthode traditionnelle."},
+  en:{t:'Tirage', alt:'Mise en tirage', sub:'Bottled with sugar and yeast',
+   html:"<p>The base wine is bottled with the <span class='g' data-g='liqueur de tirage'>liqueur de tirage</span> (wine, sugar, yeast) and closed with a crown cap — exactly as for Champagne.</p>",
+   why:"<b>Why it matters:</b> the bubbles will be born in the bottle itself — the traditional method."}},
+ k_mousse:{ico:'mousse', fr:{t:'Prise de mousse', alt:'Second fermentation', sub:'Les bulles naissent',
+   html:"<p>Couchées en cave, les bouteilles font leur seconde fermentation : le gaz carbonique, prisonnier, se dissout dans le vin.</p>",
+   why:"<b>Pourquoi c’est important :</b> une bulle fine, née de la fermentation et non ajoutée."},
+  en:{t:'Prise de mousse', alt:'Second fermentation', sub:'The bubbles are born',
+   html:"<p>Laid down in the cellar, the bottles undergo their second fermentation: the trapped carbon dioxide dissolves into the wine.</p>",
+   why:"<b>Why it matters:</b> fine bubbles, born of fermentation rather than added."}},
+ k_lees:{ico:'lattes', fr:{t:'Vieillissement sur lies', alt:'Ageing on the lees', sub:'9 mois minimum',
+   html:"<p>Le vin reste au moins <b>9 mois</b> sur ses <span class='g' data-g='lies'>lies</span> (contre 12 pour le champagne), et ne peut être vendu que 12 mois après le tirage. Beaucoup de producteurs vont plus loin, et certaines appellations prévoient des mentions de plus longue garde.</p>",
+   why:"<b>Pourquoi c’est important :</b> les lies donnent des notes briochées et une bulle plus crémeuse."},
+  en:{t:'Ageing on the lees', alt:'Vieillissement sur lies', sub:'9 months minimum',
+   html:"<p>The wine stays at least <b>9 months</b> on its <span class='g' data-g='lies'>lees</span> (against 12 for Champagne), and cannot be sold until 12 months after tirage. Many producers go further, and some appellations have terms for longer ageing.</p>",
+   why:"<b>Why it matters:</b> the lees give brioche notes and a creamier mousse."}},
+ k_release:{ico:'flute', fr:{t:'Expédition', alt:'Release', sub:'Pas avant 12 mois après le tirage',
+   html:"<p>Dégorgé, dosé et bouché, le crémant est étiqueté « méthode traditionnelle » — le mot « champenoise » lui est interdit.</p>",
+   why:"<b>Pourquoi c’est important :</b> une méthode de champagne à un prix plus doux."},
+  en:{t:'Release', alt:'Expédition', sub:'Not before 12 months after tirage',
+   html:"<p>Disgorged, dosed and corked, the crémant is labelled ‘méthode traditionnelle’ — the word ‘champenoise’ is off-limits.</p>",
+   why:"<b>Why it matters:</b> the Champagne method at a gentler price."}},
+
+ /* ======================= ANCESTRALE ======================= */
+ a_harvest:{ico:'harvest', fr:{t:'Vendange', alt:'Harvesting', sub:'Raisins bien mûrs',
+   html:"<p>Les raisins sont cueillis mûrs : il faudra assez de sucre pour faire les bulles et laisser un peu de douceur. Mauzac à Limoux et à Gaillac, muscat à Die, gamay et poulsard dans le Bugey (Cerdon).</p>",
+   why:"<b>Pourquoi c’est important :</b> tout le sucre vient du raisin — on n’en ajoutera pas."},
+  en:{t:'Harvesting', alt:'Vendange', sub:'Well-ripened grapes',
+   html:"<p>The grapes are picked ripe: there must be enough sugar to make the bubbles and leave a little sweetness. Mauzac in Limoux and Gaillac, Muscat in Die, Gamay and Poulsard in Bugey (Cerdon).</p>",
+   why:"<b>Why it matters:</b> all the sugar comes from the grape — none will be added."}},
+ a_press:{ico:'press', fr:{t:'Pressurage & débourbage', alt:'Pressing & settling', sub:'Un jus très propre',
+   html:"<p>Le jus est pressé puis débourbé avec soin : moins il contient de levures et de nutriments, plus la fermentation sera lente et facile à freiner.</p>",
+   why:"<b>Pourquoi c’est important :</b> une fermentation trop vive serait impossible à maîtriser."},
+  en:{t:'Pressing & settling', alt:'Pressurage & débourbage', sub:'A very clean juice',
+   html:"<p>The juice is pressed and carefully settled: the fewer yeasts and nutrients it holds, the slower and easier to rein in the fermentation will be.</p>",
+   why:"<b>Why it matters:</b> too lively a fermentation would be impossible to control."}},
+ a_ferment:{ico:'cold', fr:{t:'Fermentation lente', alt:'Slow fermentation', sub:'Au froid, freinée',
+   html:"<p>La fermentation démarre en cuve, au froid. Le vigneron la freine — par le froid, parfois par des filtrations — pour garder une bonne partie du sucre.</p>",
+   why:"<b>Pourquoi c’est important :</b> il n’y a qu’<b>une seule</b> fermentation : elle doit encore avoir du sucre à transformer quand on met en bouteille."},
+  en:{t:'Slow fermentation', alt:'Fermentation lente', sub:'Cold, held back',
+   html:"<p>Fermentation starts in tank, in the cold. The winemaker holds it back — by chilling, sometimes by filtering — to keep much of the sugar.</p>",
+   why:"<b>Why it matters:</b> there is only <b>one</b> fermentation: it must still have sugar to work on when the wine is bottled."}},
+ a_bottle:{ico:'tirage', fr:{t:'Mise en bouteille', alt:'Bottling mid-fermentation', sub:'En pleine fermentation',
+   html:"<p>Le vin est mis en bouteille <b>avant la fin</b> de sa première fermentation, sans ajout de sucre ni de levures, et fermé par une capsule.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est toute la différence avec la méthode traditionnelle, qui fait une seconde fermentation avec une liqueur de tirage."},
+  en:{t:'Bottling', alt:'Mise en bouteille', sub:'Mid-fermentation',
+   html:"<p>The wine is bottled <b>before the end</b> of its first fermentation, with no added sugar or yeast, and closed with a crown cap.</p>",
+   why:"<b>Why it matters:</b> that is the whole difference from the traditional method, which runs a second fermentation with a liqueur de tirage."}},
+ a_mousse:{ico:'mousse', fr:{t:'Fin de fermentation en bouteille', alt:'Fermentation finishes in bottle', sub:'Les bulles naissent',
+   html:"<p>La fermentation s’achève dans la bouteille : le gaz reste prisonnier et devient bulles. Elle s’arrête souvent d’elle-même au froid, en laissant un peu de sucre.</p>",
+   why:"<b>Pourquoi c’est important :</b> des vins souvent légèrement doux et peu alcoolisés (7 à 8 % vol. pour une clairette de Die ou un cerdon)."},
+  en:{t:'Fermentation ends in bottle', alt:'Fin de fermentation en bouteille', sub:'The bubbles are born',
+   html:"<p>Fermentation finishes inside the bottle: the gas is trapped and becomes bubbles. It often stops by itself in the cold, leaving some sugar.</p>",
+   why:"<b>Why it matters:</b> often lightly sweet, low-alcohol wines (7–8% vol. for a Clairette de Die or a Cerdon)."}},
+ a_transfer:{ico:'transfer', fr:{t:'Transvasage', alt:'Transfer', sub:'Clairette de Die, Cerdon',
+   html:"<p>Les bouteilles sont vidées sous pression dans une cuve, le vin est filtré pour retirer le dépôt, puis remis en bouteilles neuves sous contre-pression. C’est la <b>méthode dioise ancestrale</b>.</p>",
+   why:"<b>Pourquoi c’est important :</b> un vin limpide, sans remuage ni dégorgement."},
+  en:{t:'Transfer', alt:'Transvasage', sub:'Clairette de Die, Cerdon',
+   html:"<p>The bottles are emptied under pressure into a tank, the wine is filtered to remove the deposit, then refilled into new bottles under counter-pressure. This is the <b>méthode dioise ancestrale</b>.</p>",
+   why:"<b>Why it matters:</b> a clear wine, without riddling or disgorging."}},
+ a_disgorge:{ico:'icecol', fr:{t:'Dégorgement', alt:'Disgorgement', sub:'Comme pour le champagne',
+   html:"<p>Certains producteurs font un remuage puis un dégorgement pour chasser le dépôt, comme en méthode traditionnelle — mais sans dosage.</p>",
+   why:"<b>Pourquoi c’est important :</b> un vin limpide qui garde sa bulle d’origine."},
+  en:{t:'Disgorgement', alt:'Dégorgement', sub:'As for Champagne',
+   html:"<p>Some producers riddle and disgorge to remove the deposit, as in the traditional method — but with no dosage.</p>",
+   why:"<b>Why it matters:</b> a clear wine that keeps its original bubbles."}},
+ a_natural:{ico:'cloudy', fr:{t:'Tel quel', alt:'Left as is', sub:'Le « pét-nat »',
+   html:"<p>Le dépôt reste dans la bouteille : le vin est un peu trouble. C’est souvent le cas des « pétillants naturels » (pét-nat), très à la mode chez les vignerons nature.</p>",
+   why:"<b>Pourquoi c’est important :</b> un vin brut de bouteille, vivant, sans intervention."},
+  en:{t:'Left as is', alt:'Tel quel', sub:'The ‘pét-nat’',
+   html:"<p>The deposit stays in the bottle: the wine is slightly cloudy. This is often the case for ‘pétillants naturels’ (pét-nat), much in vogue with natural-wine growers.</p>",
+   why:"<b>Why it matters:</b> a wine straight from the bottle, alive, with no intervention."}},
+ a_release:{ico:'flute', fr:{t:'Expédition', alt:'Release', sub:'Souvent légèrement doux',
+   html:"<p>La plus ancienne méthode de vin effervescent : on la dit pratiquée à Limoux dès le XVIᵉ siècle. Ces vins se boivent jeunes, pour leur fruit.</p>",
+   why:"<b>Pourquoi c’est important :</b> une bulle née d’une seule fermentation, toute naturelle."},
+  en:{t:'Release', alt:'Expédition', sub:'Often lightly sweet',
+   html:"<p>The oldest sparkling-wine method: it is said to have been practised in Limoux as early as the 16th century. These wines are drunk young, for their fruit.</p>",
+   why:"<b>Why it matters:</b> bubbles born of a single, wholly natural fermentation."}}
 };
 
-function stepIcon(st){ return ICONS[st.ic] || ICONS.grape; }
-function iconFor(t){ return ICONS.grape; }
+const GL = {
+ sulphur:{fr:['Soufre (SO₂)','Le principal antioxydant et antiseptique du vigneron ; un peu protège le jus de l’oxydation et des micro-organismes indésirables.'],en:['Sulphur (SO₂)','The winemaker’s main antioxidant and antiseptic; a little protects juice from oxidation and stray microbes.']},
+ coquard:{fr:['Coquard','Le pressoir traditionnel champenois, large et peu profond, qui presse les grappes entières très doucement.'],en:['Coquard','The traditional Champagne press, wide and shallow, which presses whole bunches very gently.']},
+ 'vin clair':{fr:['Vin clair','Le vin de base tranquille, sec et acide, avant la prise de mousse.'],en:['Vin clair','The still, dry, sharp base wine before the second fermentation.']},
+ 'vins de réserve':{fr:['Vins de réserve','Des vins d’années précédentes, gardés pour être assemblés aux nouveaux.'],en:['Reserve wines','Wines from previous years, kept to be blended with the new ones.']},
+ 'liqueur de tirage':{fr:['Liqueur de tirage','Le mélange de vin, de sucre (environ 24 g/L) et de levures ajouté au tirage.'],en:['Liqueur de tirage','The mix of wine, sugar (about 24 g/L) and yeast added at tirage.']},
+ tirage:{fr:['Tirage','La mise en bouteille du vin de base avec la liqueur de tirage, avant la prise de mousse.'],en:['Tirage','Bottling the base wine with the liqueur de tirage, before the second fermentation.']},
+ 'prise de mousse':{fr:['Prise de mousse','La seconde fermentation qui crée les bulles.'],en:['Prise de mousse','The second fermentation that creates the bubbles.']},
+ lies:{fr:['Lies','Les levures mortes qui se déposent après la fermentation.'],en:['Lees','The spent yeast that settles after fermentation.']},
+ remuage:{fr:['Remuage','Tourner et incliner les bouteilles pour amener le dépôt dans le col.'],en:['Remuage — riddling','Turning and tilting the bottles to bring the deposit into the neck.']},
+ 'dégorgement':{fr:['Dégorgement','L’expulsion du dépôt rassemblé dans le col.'],en:['Dégorgement — disgorgement','Ejecting the deposit gathered in the neck.']},
+ 'liqueur d’expédition':{fr:['Liqueur d’expédition','Le mélange de vin et de sucre ajouté après le dégorgement : le dosage.'],en:['Liqueur d’expédition','The mix of wine and sugar added after disgorgement: the dosage.']},
+ dosage:{fr:['Dosage','La quantité de sucre ajoutée avant le bouchage ; elle fixe la mention brut, sec, demi-sec…'],en:['Dosage','The sugar added before corking; it sets the term brut, sec, demi-sec…']},
+ muselet:{fr:['Muselet','La petite cage de fil de fer qui retient le bouchon.'],en:['Muselet','The little wire cage that holds the cork in.']},
+ 'cuve close':{fr:['Cuve close — méthode Charmat','Seconde fermentation dans une cuve fermée résistant à la pression, puis mise en bouteille isobare. Aussi appelée méthode Martinotti.'],en:['Tank method — Charmat','Second fermentation in a sealed, pressure-proof tank, then isobaric bottling. Also called the Martinotti method.']}
+};
 
-/* ---------- STEP DATA ---------- */
-const S = {
- champagne:{ label:"Champagne", cls:"champagne", steps:[
-  {t:"Harvest", fr:"Vendange", sub:"Hand-picked, whole bunches", ph:"Step 1", ic:"grape",
-   html:"<p>Champagne is <b>hand-harvested</b> by law, in whole bunches, from Chardonnay, Pinot Noir and Meunier. Grapes are picked <b>early</b>, while acidity is high and sugar modest — exactly what a sparkling base wine needs.</p>",
-   why:"<b>Why it matters:</b> high acidity and low alcohol are the backbone of a wine that must survive a second fermentation and long ageing."},
-  {t:"Whole-bunch Pressing", fr:"Pressurage", sub:"Gentle — pale juice from black grapes", ph:"Step 2", ic:"press",
-   html:"<p>Whole bunches are pressed gently in a wide <span class='g'>coquard</span> press. Even the black Pinots give nearly colourless juice; yields are strictly capped, and only the finest early fraction (the <i>cuvée</i>) goes into the top wines.</p>",
-   why:"<b>Why it matters:</b> gentle pressing keeps the juice white and free of harsh tannin — essential for an elegant sparkling wine."},
-  {t:"First Fermentation", fr:"Fermentation alcoolique", sub:"Makes the still base wine", ph:"Step 3", ic:"ferment",
-   html:"<p>The juice ferments into a dry, sharp, still <span class='g'>base wine</span> (<i>vin clair</i>) of only 10–11% alcohol. Each grape, village and plot is usually kept separate for now.</p>",
-   why:"<b>Why it matters:</b> this austere still wine is the blank canvas the whole method is built on."},
-  {t:"Assemblage", fr:"Assemblage", sub:"Blending the cuvée", ph:"Step 4", ic:"blend",
-   html:"<p>The cellar master blends dozens of base wines — grapes, villages, and often older <span class='g'>reserve wines</span> — into the final <span class='g'>assemblage</span>. This is where a house's signature is created, and how non-vintage Champagne tastes consistent every year.</p>",
-   why:"<b>Why it matters:</b> blending, not a single vineyard, is the art at the heart of Champagne."},
-  {t:"Tirage", fr:"Mise en tirage", sub:"Bottled with yeast + sugar", ph:"Step 5", ic:"tirage",
-   html:"<p>The blend is bottled with a <span class='g'>liqueur de tirage</span> (wine, sugar and yeast) and sealed under a crown cap. This is the <span class='g'>tirage</span> — the trigger for the magic to come.</p>",
-   why:"<b>Why it matters:</b> from here the bubbles are made <i>inside this very bottle</i> — the defining idea of the method."},
-  {t:"Second Fermentation in Bottle", fr:"Prise de mousse", sub:"The bubbles are born", ph:"Step 6", ic:"mousse",
-   html:"<p>Laid on their sides, the bottles undergo a slow second fermentation — the <span class='g'>prise de mousse</span>. The CO₂ cannot escape the sealed bottle, so it dissolves into the wine as fine bubbles, building around 6 bar of pressure.</p>",
-   why:"<b>Why it matters:</b> this in-bottle fermentation is what separates <span class='g'>méthode traditionnelle</span> from every quicker method."},
-  {t:"Ageing on the Lees", fr:"Élevage sur lie", sub:"Min. 15 months — often far more", ph:"Step 7", ic:"lees",
-   html:"<p>The wine then rests <span class='g'>sur lie</span> — on the dead yeast <span class='g'>lees</span>. Slow <span class='g'>autolysis</span> gives Champagne its toast, brioche and biscuit. The legal minimum is 15 months (3 years for vintage); great houses age far longer.</p>",
-   why:"<b>Why it matters:</b> lees ageing is where fizzy wine becomes <i>Champagne</i> — complex, creamy and deep."},
-  {t:"Riddling", fr:"Remuage", sub:"Working the lees into the neck", ph:"Step 8", ic:"remuage",
-   html:"<p>Each bottle is slowly tilted neck-down and twisted — <span class='g'>remuage</span> — until all the <span class='g'>lees</span> collect against the cap. Once done by hand on wooden <i>pupitres</i>, now usually by a <span class='g'>gyropalette</span>.</p>",
-   why:"<b>Why it matters:</b> gathering the lees in the neck makes it possible to remove them cleanly next."},
-  {t:"Disgorgement", fr:"Dégorgement", sub:"Ejecting the lees", ph:"Step 9", ic:"disgorge",
-   html:"<p>The neck is dipped in freezing brine to trap the lees in a little ice plug; the cap is removed and the bottle's own pressure fires the frozen pellet out — <span class='g'>dégorgement</span> — leaving perfectly clear wine.</p>",
-   why:"<b>Why it matters:</b> it removes the sediment without losing the precious bubbles."},
-  {t:"Dosage & Corking", fr:"Dosage", sub:"Sets the sweetness", ph:"Step 10", ic:"dosage",
-   html:"<p>The tiny gap is topped up with the <span class='g'>liqueur d'expédition</span> — the <span class='g'>dosage</span> — which fixes the style from bone-dry <span class='g'>brut</span> Nature to sweet Doux. Then the mushroom cork, wire <span class='g'>muselet</span> and foil go on.</p>",
-   why:"<b>Why it matters:</b> a few grams of sugar here decide whether the wine tastes racy or rounded."},
-  {t:"Ageing & Release", fr:"Repos & expédition", sub:"A final rest, then to market", ph:"Step 11", ic:"sparkbottle",
-   html:"<p>The finished bottles rest a few more months for the dosage to marry in, then they are labelled and released — ready to open with a soft ‘sigh’ (never a violent pop, which wastes the mousse).</p>",
-   why:"<b>Why it matters:</b> a short final rest lets everything integrate so the first sip sings."}
+/* ================= CHART LAYOUT =================
+   {id} = main step; {fork:[…], label} = branches that rejoin;
+   {acts:[…]} on a step = small action chips inside its card                  */
+const PH = {
+  vigne:{fr:'À la vigne', en:'In the vineyard'},
+  chaiA:{fr:'Au chai — une fermentation freinée', en:'In the cellar — a held-back fermentation'},
+  base:{fr:'Au chai — le vin de base', en:'In the cellar — the base wine'},
+  still:{fr:'Au chai — un vin tranquille', en:'In the cellar — a still wine'},
+  bottle:{fr:'En bouteille — la prise de mousse', en:'In bottle — the second fermentation'},
+  champ:{fr:'En bouteille — la méthode champenoise', en:'In bottle — the méthode champenoise'},
+  trad:{fr:'En bouteille — la méthode traditionnelle', en:'In bottle — the traditional method'},
+  anc:{fr:'En bouteille — une seule fermentation', en:'In bottle — a single fermentation'},
+  tank:{fr:'En cuve close — la prise de mousse', en:'In a sealed tank — the second fermentation'},
+  gas:{fr:'La gazéification', en:'Carbonation'},
+  finish:{fr:'Les finitions', en:'Finishing'},
+  mise:{fr:'La mise', en:'Bottling'}
+};
+const NOTES = {
+ champenoise:{fr:'<b>« Méthode champenoise »</b> — le nom historique de cette façon de faire les bulles. Depuis 1994, il est réservé au champagne : les autres vins élaborés de la même manière (crémants, blanquette, cava…) doivent dire « méthode traditionnelle » ou « méthode classique ».',
+  en:'<b>‘Méthode champenoise’</b> — the historic name for this way of making bubbles. Since 1994 it has been reserved for Champagne: other wines made the same way (crémants, Blanquette, Cava…) must say ‘traditional method’ or ‘classic method’.'},
+ cremant:{fr:'<b>Même méthode que le champagne</b>, mais elle s’appelle ici « méthode traditionnelle ».',
+  en:'<b>Same method as Champagne</b>, but here it is called the ‘traditional method’.'}
+};
+const EITHER = n => ({fr:(n?n+' · ':'')+'au choix', en:(n?n+' · ':'')+'either'});
+const H1 = {fr:'Comment se fait <em>le champagne</em>', en:'How <em>Champagne</em> is made'};
+const WINES = {
+ champ:{short:{fr:'Champagne',en:'Champagne'}, label:{fr:'Méthode champenoise',en:'Méthode champenoise'}, hash:'champagne', h1:H1,
+  intro:{fr:'La <b>méthode champenoise</b> : la seconde fermentation, celle qui crée les bulles, se fait <b>dans la bouteille même</b>. Hors de Champagne, on dit « méthode traditionnelle ».',
+         en:'The <b>méthode champenoise</b>: the second fermentation, the one that makes the bubbles, happens <b>in the very bottle</b>. Outside Champagne it is called the « traditional method ».'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'c_harvest', n:1}]},
+   {phase:PH.base, items:[{id:'c_press', n:2}, {fork:['c_cuvee','c_taille'], label:{fr:'deux fractions',en:'two fractions'}}, {id:'c_settle', n:3}, {id:'c_ferment', n:4},
+     {fork:['c_maloyes','c_malono'], label:{fr:'au choix de la maison',en:'the house’s choice'}}, {id:'c_blend', n:5, acts:['c_grapes','c_reserve']},
+     {fork:['c_blanc','c_roseass','c_rosesai'], label:{fr:'blanc ou rosé ?',en:'white or rosé?'}}]},
+   {phase:PH.champ, items:[{note:'champenoise'}, {id:'c_tirage', n:6}, {id:'c_mousse', n:7}, {id:'c_lees', n:8}]},
+   {phase:PH.finish, items:[{id:'c_remuage', n:9}, {fork:['c_hand','c_gyro'], label:EITHER()}, {id:'c_disgorge', n:10}, {fork:['c_glace','c_volee'], label:EITHER()},
+     {id:'c_dosage', n:11}, {id:'c_cork', n:12}, {id:'c_release', n:13}]}
  ]},
- cremant:{ label:"Crémant", cls:"cremant", steps:[
-  {t:"Harvest", fr:"Vendange", sub:"Hand-picked, whole bunches", ph:"Step 1", ic:"grape",
-   html:"<p>Crémant is made by the <span class='g'>méthode traditionnelle</span> <b>outside</b> Champagne — in Alsace, the Loire, Burgundy, Limoux, Bordeaux, Die, Jura and Savoie. Like Champagne it must be <b>hand-harvested in whole bunches</b>, from each region's own grapes (Chenin, Chardonnay, Pinot, Riesling, Mauzac…).</p>",
-   why:"<b>Why it matters:</b> the hand-harvest and whole-bunch rule lets Crémant claim the same quality method as Champagne."},
-  {t:"Whole-bunch Pressing", fr:"Pressurage", sub:"Gentle, capped yields", ph:"Step 2", ic:"press",
-   html:"<p>As in Champagne, whole bunches are pressed gently, with limited juice yields, to give clean, pale base juice.</p>",
-   why:"<b>Why it matters:</b> the same gentle pressing keeps Crémant fresh and fine rather than coarse."},
-  {t:"First Fermentation", fr:"Fermentation alcoolique", sub:"The still base wine", ph:"Step 3", ic:"ferment",
-   html:"<p>The juice ferments into a dry, high-acid <span class='g'>base wine</span>, just as for Champagne.</p>",
-   why:"<b>Why it matters:</b> a crisp base wine is the foundation for lively bubbles."},
-  {t:"Assemblage", fr:"Assemblage", sub:"Blending the cuvée", ph:"Step 4", ic:"blend",
-   html:"<p>Base wines are blended into the cuvée — often expressing one region's grapes rather than the many-village blends of Champagne.</p>",
-   why:"<b>Why it matters:</b> blending balances the wine and sets each producer's style."},
-  {t:"Tirage", fr:"Mise en tirage", sub:"Yeast + sugar, then sealed", ph:"Step 5", ic:"tirage",
-   html:"<p>Bottled with the <span class='g'>liqueur de tirage</span> and crown-capped to start the second fermentation — identical to Champagne's <span class='g'>tirage</span>.</p>",
-   why:"<b>Why it matters:</b> the in-bottle fermentation is exactly what makes it a ‘traditional method’ wine."},
-  {t:"Second Fermentation in Bottle", fr:"Prise de mousse", sub:"Bubbles made in the bottle", ph:"Step 6", ic:"mousse",
-   html:"<p>The <span class='g'>prise de mousse</span> takes place in each sealed bottle, trapping the CO₂ as fine bubbles.</p>",
-   why:"<b>Why it matters:</b> same physics as Champagne — real, fine, long-lasting mousse."},
-  {t:"Ageing on the Lees", fr:"Élevage sur lie", sub:"Min. 9 months", ph:"Step 7", ic:"lees",
-   html:"<p>Crémant must rest <span class='g'>sur lie</span> for at least <b>9 months</b> (versus 15 for Champagne) — one of the few real differences. Many producers age well beyond that for extra <span class='g'>autolysis</span> character.</p>",
-   why:"<b>Why it matters:</b> the shorter minimum is part of why good Crémant offers the Champagne method at a friendlier price."},
-  {t:"Riddling", fr:"Remuage", sub:"Lees to the neck", ph:"Step 8", ic:"remuage",
-   html:"<p>Bottles are riddled — <span class='g'>remuage</span> — by hand or <span class='g'>gyropalette</span> to gather the lees in the neck.</p>",
-   why:"<b>Why it matters:</b> the same clarity-preparation step as Champagne."},
-  {t:"Disgorgement", fr:"Dégorgement", sub:"Lees ejected", ph:"Step 9", ic:"disgorge",
-   html:"<p>The frozen lees plug is disgorged — <span class='g'>dégorgement</span> — under pressure, leaving clear wine.</p>",
-   why:"<b>Why it matters:</b> removes sediment while keeping the sparkle."},
-  {t:"Dosage & Corking", fr:"Dosage", sub:"Sweetness set, then corked", ph:"Step 10", ic:"dosage",
-   html:"<p>A <span class='g'>dosage</span> sets the style, then the cork, <span class='g'>muselet</span> and foil are fitted.</p>",
-   why:"<b>Why it matters:</b> the finishing touch that balances the wine."},
-  {t:"Release", fr:"Expédition", sub:"Ready to enjoy", ph:"Step 11", ic:"sparkbottle",
-   html:"<p>After a short rest the Crémant is labelled and released — often superb value for a genuine bottle-fermented sparkler.</p>",
-   why:"<b>Why it matters:</b> proof that the Champagne method travels well across France."}
+ cremant:{short:{fr:'Crémant',en:'Crémant'}, label:{fr:'Crémant — méthode traditionnelle',en:'Crémant — traditional method'}, hash:'cremant', h1:H1,
+  intro:{fr:'Les crémants suivent <b>la même méthode que le champagne</b> — seconde fermentation en bouteille — dans huit autres régions françaises, avec leurs propres cépages.',
+         en:'The crémants follow <b>the same method as Champagne</b> — second fermentation in bottle — in eight other French regions, with their own grapes.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'k_harvest', n:1}]},
+   {phase:PH.base, items:[{id:'k_press', n:2}, {id:'c_settle', n:3}, {id:'k_ferment', n:4}, {id:'k_blend', n:5, acts:['k_regions']}]},
+   {phase:PH.trad, items:[{note:'cremant'}, {id:'k_tirage', n:6}, {id:'k_mousse', n:7}, {id:'k_lees', n:8}]},
+   {phase:PH.finish, items:[{id:'c_remuage', n:9}, {fork:['c_hand','c_gyro'], label:EITHER()}, {id:'c_disgorge', n:10}, {id:'c_dosage', n:11}, {id:'c_cork', n:12}, {id:'k_release', n:13}]}
  ]},
- ancestrale:{ label:"Méthode Ancestrale", cls:"ancestrale", steps:[
-  {t:"Harvest", fr:"Vendange", sub:"Ripe, healthy fruit", ph:"Step 1", ic:"grape",
-   html:"<p>The oldest sparkling method of all — older than Champagne. Grapes such as Mauzac (Limoux), Gamay (Bugey-Cerdon) or Muscat are picked with enough natural sugar to carry a single, unfinished fermentation.</p>",
-   why:"<b>Why it matters:</b> everything depends on the grape's own sugar — nothing is added later."},
-  {t:"Pressing", fr:"Pressurage", sub:"Juice to tank", ph:"Step 2", ic:"press",
-   html:"<p>The grapes are pressed and the juice run to tank to begin a single fermentation.</p>",
-   why:"<b>Why it matters:</b> a clean start to the one and only fermentation this wine will get."},
-  {t:"Single Fermentation begins", fr:"Fermentation unique", sub:"Started — but not finished", ph:"Step 3", ic:"ferment",
-   html:"<p>Fermentation starts in tank, often cool and slow. Crucially it is <b>not allowed to finish</b> — the winemaker watches the sugar fall to just the right point.</p>",
-   why:"<b>Why it matters:</b> timing is everything: too soon and the wine is sweet and gassy, too late and it is flat."},
-  {t:"Early Bottling", fr:"Mise en bouteille", sub:"Bottled mid-ferment — no additions", ph:"Step 4", ic:"tirage",
-   html:"<p>While it is still fermenting, the wine is bottled and sealed — usually under a crown cap. <b>No yeast and no sugar are added</b>; the remaining natural sugar is all it needs.</p>",
-   why:"<b>Why it matters:</b> this single, uninterrupted fermentation is what defines <span class='g'>méthode ancestrale</span>."},
-  {t:"Fermentation Finishes in Bottle", fr:"Prise de mousse", sub:"Gentle, natural fizz", ph:"Step 5", ic:"mousse",
-   html:"<p>The last of the fermentation happens in the sealed bottle, trapping CO₂ as a soft, natural sparkle. Pressure is usually lower than Champagne's, and the wine is often cloudy and gently sweet.</p>",
-   why:"<b>Why it matters:</b> the charm of a <span class='g'>pétillant naturel</span> is exactly this rustic, lightly-fizzy freshness."},
-  {t:"Disgorge or Leave Cloudy", fr:"Dégorgement (facultatif)", sub:"Optional — no dosage", ph:"Step 6", opt:true, ic:"disgorge",
-   html:"<p>Some producers disgorge the lees for a clearer wine; many leave them in for a hazy, characterful ‘pét-nat’. Either way there is <b>no dosage</b> — the wine is bottled as nature left it.</p>",
-   why:"<b>Why it matters:</b> it is a stylistic choice, not a rule — clarity versus rustic authenticity."},
-  {t:"Release", fr:"Expédition", sub:"Drink young and fresh", ph:"Step 7", ic:"sparkbottle",
-   html:"<p>Ancestral-method wines — Limoux's Blanquette ancestrale, Bugey-Cerdon, Gaillac, Clairette de Die — are best enjoyed young, lightly chilled.</p>",
-   why:"<b>Why it matters:</b> freshness and immediacy, not long ageing, are the point."}
+ anc:{short:{fr:'Ancestrale',en:'Ancestral'}, label:{fr:'Méthode ancestrale',en:'Ancestral method'}, hash:'ancestrale', h1:H1,
+  intro:{fr:'<b>Une seule fermentation</b>, commencée en cuve et terminée en bouteille, sans sucre ni levures ajoutés. La plus ancienne méthode : Limoux, Gaillac, Clairette de Die, Cerdon du Bugey, pétillants naturels.',
+         en:'<b>A single fermentation</b>, begun in tank and finished in bottle, with no added sugar or yeast. The oldest method: Limoux, Gaillac, Clairette de Die, Bugey Cerdon, pétillants naturels.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'a_harvest', n:1}]},
+   {phase:PH.chaiA, items:[{id:'a_press', n:2}, {id:'a_ferment', n:3}]},
+   {phase:PH.anc, items:[{id:'a_bottle', n:4}, {id:'a_mousse', n:5}]},
+   {phase:PH.finish, items:[{fork:['a_transfer','a_disgorge','a_natural'], label:{fr:'6 · et le dépôt ?',en:'6 · what about the deposit?'}}, {id:'a_release', n:7}]}
  ]},
- charmat:{ label:"Méthode Charmat", cls:"charmat", steps:[
-  {t:"Harvest", fr:"Vendange", sub:"Aromatic grapes", ph:"Step 1", ic:"grape",
-   html:"<p>The tank method suits <b>aromatic</b> grapes whose fresh, floral scent you want to keep — Glera (for Prosecco), Muscat (for Asti) and many fruity styles.</p>",
-   why:"<b>Why it matters:</b> the whole method is designed to preserve primary fruit and flower aromas."},
-  {t:"Base Wine", fr:"Vin de base", sub:"Pressed & first-fermented", ph:"Step 2", ic:"ferment",
-   html:"<p>The grapes are pressed and fermented into a fresh, fruity still <span class='g'>base wine</span>, as usual.</p>",
-   why:"<b>Why it matters:</b> a clean, aromatic base is what the tank method aims to keep intact."},
-  {t:"Second Fermentation in Tank", fr:"Cuve close", sub:"Bubbles made in a pressurised tank", ph:"Step 3", ic:"autoclave",
-   html:"<p>Here is the big difference: the second fermentation happens in a large sealed, pressurised steel tank (<i>autoclave</i>) — the <span class='g'>méthode charmat</span> (or <i>cuve close</i>). The whole batch bubbles together, in weeks rather than years.</p>",
-   why:"<b>Why it matters:</b> fast, cool tank fermentation locks in fresh grapey aromas that long lees-ageing would mask."},
-  {t:"Brief Lees Contact", fr:"Sur lie (court)", sub:"Optional — usually short", ph:"Step 4", opt:true, ic:"lees",
-   html:"<p>Most Charmat wines get little or no <span class='g'>lees</span> ageing, to stay bright and fruity — though a ‘Charmat lungo’ style rests longer for a touch more complexity.</p>",
-   why:"<b>Why it matters:</b> keeping lees contact short is deliberate — it preserves the fresh, primary character."},
-  {t:"Filter under Pressure", fr:"Filtration isobare", sub:"Chilled & clarified", ph:"Step 5", ic:"clarify",
-   html:"<p>The sparkling wine is chilled and filtered <b>under pressure</b> so it stays clear and keeps its fizz.</p>",
-   why:"<b>Why it matters:</b> filtering under pressure removes the yeast without letting the bubbles escape."},
-  {t:"Bottling & Dosage", fr:"Tirage isobare", sub:"Bottled under pressure", ph:"Step 6", ic:"dosage",
-   html:"<p>Using a counter-pressure filler, the wine is bottled under pressure and given its <span class='g'>dosage</span> to set the sweetness (Prosecco is often Extra Dry; Asti sweeter).</p>",
-   why:"<b>Why it matters:</b> isobaric bottling is the trick that gets the fizz safely from tank to bottle."},
-  {t:"Release", fr:"Expédition", sub:"Drink fresh & young", ph:"Step 7", ic:"sparkbottle",
-   html:"<p>Charmat sparklers are made to be drunk young, when their fresh fruit and flowers are at their most vivid.</p>",
-   why:"<b>Why it matters:</b> these wines are about immediate, joyful freshness — not cellar age."}
+ charmat:{short:{fr:'Cuve close',en:'Tank method'}, label:{fr:'Cuve close — méthode Charmat',en:'Tank method — Charmat'}, hash:'cuve-close', h1:H1,
+  intro:{fr:'La seconde fermentation se fait dans une <b>grande cuve close</b>, puis le vin est mis en bouteille sous pression. <b>Méthode Charmat</b> et <b>cuve close</b> désignent un seul et même procédé, appelé méthode Martinotti en Italie.',
+         en:'The second fermentation takes place in a <b>large sealed tank</b>, then the wine is bottled under pressure. The <b>Charmat method</b> and the <b>tank method</b> (cuve close) are one and the same process, called the Martinotti method in Italy.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'m_harvest', n:1}]},
+   {phase:PH.base, items:[{id:'m_base', n:2}]},
+   {phase:PH.tank, items:[{id:'m_tank', n:3}, {id:'m_mousse', n:4}, {fork:['m_short','m_long'], label:{fr:'durée sur lies : au choix',en:'time on lees: either'}}]},
+   {phase:PH.mise, items:[{id:'m_filter', n:5}, {id:'m_bottle', n:6}, {id:'m_release', n:7}]}
+ ]},
+ gaz:{short:{fr:'Gazéification',en:'Carbonation'}, label:{fr:'Gazéification',en:'Carbonation'}, hash:'gazeification', h1:H1,
+  intro:{fr:'Pas de seconde fermentation : le gaz carbonique est <b>ajouté</b> à un vin tranquille, comme pour une boisson gazeuse. La méthode la plus simple — et la moins noble.',
+         en:'No second fermentation: carbon dioxide is <b>added</b> to a still wine, as for a soft drink. The simplest method — and the least noble.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'g_harvest', n:1}]},
+   {phase:PH.still, items:[{id:'g_wine', n:2}, {id:'g_chill', n:3}]},
+   {phase:PH.gas, items:[{id:'g_co2', n:4}, {fork:['g_mousseux','g_petillant'], label:{fr:'selon la pression',en:'depending on pressure'}}]},
+   {phase:PH.mise, items:[{id:'g_bottle', n:5}, {id:'g_label', n:6}]}
  ]}
 };
+const ORDER = ['champ','cremant','anc','charmat','gaz'];
 
-/* ---------- FRENCH DATA (2026-10-19) — same keys; `fr` holds the English name in this set ---------- */
-const GLOSS_FR = {
- "base wine": [
-  "Vin de base — <i>vin clair</i>",
-  "Un vin tranquille sec, acide et peu alcoolisé : la matière première de tout vin effervescent, avant l’arrivée des bulles."
- ],
- "méthode traditionnelle": [
-  "Méthode traditionnelle — <i>champenoise</i>",
-  "La méthode classique où les bulles naissent d’une <b>seconde fermentation en bouteille</b>. Celle du champagne, des crémants, du cava et d’autres."
- ],
- "assemblage": [
-  "Assemblage — <i>blending</i>",
-  "Marier différents cépages, villages et années — souvent avec des vins de réserve plus anciens — pour créer un style de maison constant avant la mise en bouteille."
- ],
- "reserve wines": [
-  "Vins de réserve — <i>reserve wines</i>",
-  "Des vins tranquilles des récoltes précédentes, gardés de côté et ajoutés à l’assemblage pour qu’une cuvée non millésimée garde le même goût d’une année sur l’autre."
- ],
- "tirage": [
-  "Tirage",
-  "La mise en bouteille du vin assemblé avec la liqueur de tirage, fermée par une capsule, pour déclencher la seconde fermentation."
- ],
- "liqueur de tirage": [
-  "Liqueur de tirage",
-  "Une dose de vin, de sucre et de levures ajoutée à la mise en bouteille : le carburant de la seconde fermentation, qui fait les bulles."
- ],
- "prise de mousse": [
-  "Prise de mousse",
-  "La seconde fermentation dans la bouteille fermée : son CO₂ ne peut pas s’échapper et se dissout dans le vin en bulles fines."
- ],
- "sur lie": [
-  "Sur lie — <i>on the lees</i>",
-  "Élever le vin au contact des levures mortes ; c’est de là que viennent les notes de pain grillé, de brioche et de biscuit du champagne."
- ],
- "lees": [
-  "Lies — <i>lees</i>",
-  "Les levures mortes qui restent après la fermentation. Un long contact avec elles (autolyse) apporte une complexité crémeuse, panaire."
- ],
- "autolysis": [
-  "Autolyse — <i>autolysis</i>",
-  "La lente décomposition des levures mortes pendant l’élevage sur lies, qui libère les arômes grillés et briochés recherchés dans les vins de méthode traditionnelle."
- ],
- "remuage": [
-  "Remuage — <i>riddling</i>",
-  "Incliner et tourner peu à peu chaque bouteille, col vers le bas, pour que les lies glissent dans le goulot. À la main sur des <i>pupitres</i>, ou à la machine (gyropalette)."
- ],
- "gyropalette": [
-  "Gyropalette",
-  "Une cage pilotée par ordinateur qui remue des centaines de bouteilles à la fois — quelques jours là où le remuage à la main prenait des semaines."
- ],
- "dégorgement": [
-  "Dégorgement — <i>disgorgement</i>",
-  "Retirer le dépôt de lies : le col est congelé, la capsule ôtée, et le glaçon de lies est expulsé par la pression de la bouteille."
- ],
- "dosage": [
-  "Dosage",
-  "La touche finale de vin et de sucre ajoutée après le dégorgement, qui fixe le niveau de sucre du vin."
- ],
- "liqueur d'expédition": [
-  "Liqueur d’expédition",
-  "Le mélange de vin et de sucre utilisé pour le dosage ; sa teneur en sucre décide si le vin sera brut, extra-brut, etc."
- ],
- "brut": [
-  "Le brut & l’échelle de sucre",
-  "Le dosage fixe le style : <b>brut nature</b> (0–3 g/L, rien d’ajouté), <b>extra-brut</b>, <b>brut</b> (&lt; 12 g/L), <b>extra-dry</b>, <b>sec</b>, <b>demi-sec</b>, <b>doux</b> (le plus sucré)."
- ],
- "muselet": [
-  "Muselet",
-  "La cage en fil de fer qui retient le bouchon champignon contre la pression de la bouteille — environ 6 bars, trois fois un pneu de voiture."
- ],
- "méthode ancestrale": [
-  "Méthode ancestrale",
-  "La plus ancienne façon de faire un vin effervescent : une <b>seule</b> fermentation, mise en bouteille avant la fin pour que le dernier CO₂ reste piégé. Ni levures ni sucre ajoutés."
- ],
- "pétillant naturel": [
-  "Pétillant naturel — « pét-nat »",
-  "Le nom moderne des vins de méthode ancestrale : légèrement pétillants, souvent troubles et un peu sucrés, fermés par une capsule."
- ],
- "méthode charmat": [
-  "Méthode Charmat — <i>cuve close</i>",
-  "La méthode en cuve : la seconde fermentation se fait dans une grande <b>cuve sous pression</b>, et non en bouteille. Rapide et axée sur le fruit — c’est ainsi que se font le prosecco et l’asti."
- ],
- "coquard": [
-  "Pressoir Coquard",
-  "Le pressoir champenois traditionnel, large et peu profond, qui presse doucement les grappes entières et garde le jus pâle, même avec des raisins noirs."
- ]
-};
-const S_FR = {
- "champagne": {
-  "label": "Champagne",
-  "cls": "champagne",
-  "steps": [
-   {
-    "t": "Vendange",
-    "fr": "Harvest",
-    "sub": "À la main, en grappes entières",
-    "ph": "Étape 1",
-    "ic": "grape",
-    "html": "<p>Le champagne est <b>vendangé à la main</b>, par obligation, en grappes entières, à partir du chardonnay, du pinot noir et du meunier. Les raisins sont cueillis <b>tôt</b>, quand l’acidité est élevée et le sucre modéré — exactement ce qu’il faut à un vin de base effervescent.</p>",
-    "why": "<b>Pourquoi c’est important :</b> une acidité élevée et un degré bas sont la colonne vertébrale d’un vin qui doit supporter une seconde fermentation et un long vieillissement."
-   },
-   {
-    "t": "Pressurage en grappes entières",
-    "fr": "Whole-bunch Pressing",
-    "sub": "Doux — un jus pâle même de raisins noirs",
-    "ph": "Étape 2",
-    "ic": "press",
-    "html": "<p>Les grappes entières sont pressées doucement dans un large pressoir <span class=\"g\" data-g=\"coquard\">Coquard</span>. Même les pinots noirs donnent un jus presque incolore ; les rendements sont strictement plafonnés, et seule la première fraction, la plus fine (la <i>cuvée</i>), va dans les meilleurs vins.</p>",
-    "why": "<b>Pourquoi c’est important :</b> un pressurage doux garde le jus blanc et sans tanins durs — indispensable pour un effervescent élégant."
-   },
-   {
-    "t": "Fermentation alcoolique",
-    "fr": "First Fermentation",
-    "sub": "Elle donne le vin de base, tranquille",
-    "ph": "Étape 3",
-    "ic": "ferment",
-    "html": "<p>Le jus fermente en un <span class=\"g\" data-g=\"base wine\">vin de base</span> (<i>vin clair</i>) sec, vif et tranquille, de seulement 10–11 % vol. Chaque cépage, village et parcelle est en général gardé à part pour l’instant.</p>",
-    "why": "<b>Pourquoi c’est important :</b> ce vin tranquille austère est la toile vierge sur laquelle toute la méthode est construite."
-   },
-   {
-    "t": "Assemblage",
-    "fr": "Assemblage",
-    "sub": "Assembler la cuvée",
-    "ph": "Étape 4",
-    "ic": "blend",
-    "html": "<p>Le chef de cave assemble des dizaines de vins de base — cépages, villages et souvent des <span class=\"g\" data-g=\"reserve wines\">vins de réserve</span> plus anciens — dans l’<span class=\"g\" data-g=\"assemblage\">assemblage</span> final. C’est là que naît la signature d’une maison, et c’est ainsi qu’un champagne non millésimé garde le même goût chaque année.</p>",
-    "why": "<b>Pourquoi c’est important :</b> l’assemblage, et non un vignoble unique, est l’art au cœur du champagne."
-   },
-   {
-    "t": "Mise en tirage",
-    "fr": "Tirage",
-    "sub": "En bouteille avec levures + sucre",
-    "ph": "Étape 5",
-    "ic": "tirage",
-    "html": "<p>L’assemblage est mis en bouteille avec une <span class=\"g\" data-g=\"liqueur de tirage\">liqueur de tirage</span> (vin, sucre et levures) et fermé par une capsule. C’est le <span class=\"g\" data-g=\"tirage\">tirage</span> — le point de départ de la magie à venir.</p>",
-    "why": "<b>Pourquoi c’est important :</b> à partir d’ici, les bulles se font <i>dans cette bouteille même</i> — l’idée qui définit la méthode."
-   },
-   {
-    "t": "Prise de mousse",
-    "fr": "Second Fermentation in Bottle",
-    "sub": "Les bulles naissent",
-    "ph": "Étape 6",
-    "ic": "mousse",
-    "html": "<p>Couchées, les bouteilles font une lente seconde fermentation — la <span class=\"g\" data-g=\"prise de mousse\">prise de mousse</span>. Le CO₂ ne peut pas sortir de la bouteille fermée : il se dissout dans le vin en bulles fines, et la pression monte à environ 6 bars.</p>",
-    "why": "<b>Pourquoi c’est important :</b> cette fermentation en bouteille sépare la <span class=\"g\" data-g=\"méthode traditionnelle\">méthode traditionnelle</span> de toutes les méthodes plus rapides."
-   },
-   {
-    "t": "Élevage sur lie",
-    "fr": "Ageing on the Lees",
-    "sub": "Au moins 15 mois — souvent bien plus",
-    "ph": "Étape 7",
-    "ic": "lees",
-    "html": "<p>Le vin repose ensuite <span class=\"g\" data-g=\"sur lie\">sur lie</span> — sur les <span class=\"g\" data-g=\"lees\">lies</span> de levures mortes. Une lente <span class=\"g\" data-g=\"autolysis\">autolyse</span> donne au champagne ses notes de pain grillé, de brioche et de biscuit. Le minimum légal est de 15 mois (3 ans pour un millésimé) ; les grandes maisons vont bien au-delà.</p>",
-    "why": "<b>Pourquoi c’est important :</b> c’est pendant l’élevage sur lies qu’un vin pétillant devient <i>du champagne</i> — complexe, crémeux et profond."
-   },
-   {
-    "t": "Remuage",
-    "fr": "Riddling",
-    "sub": "Amener les lies dans le col",
-    "ph": "Étape 8",
-    "ic": "remuage",
-    "html": "<p>Chaque bouteille est peu à peu inclinée col en bas et tournée — le <span class=\"g\" data-g=\"remuage\">remuage</span> — jusqu’à ce que toutes les <span class=\"g\" data-g=\"lees\">lies</span> se rassemblent contre la capsule. Autrefois à la main sur des <i>pupitres</i> en bois, aujourd’hui le plus souvent en <span class=\"g\" data-g=\"gyropalette\">gyropalette</span>.</p>",
-    "why": "<b>Pourquoi c’est important :</b> rassembler les lies dans le col permet de les retirer proprement à l’étape suivante."
-   },
-   {
-    "t": "Dégorgement",
-    "fr": "Disgorgement",
-    "sub": "Expulser les lies",
-    "ph": "Étape 9",
-    "ic": "disgorge",
-    "html": "<p>Le col est plongé dans une saumure glacée pour emprisonner les lies dans un petit glaçon ; on ôte la capsule et la pression de la bouteille expulse le glaçon — le <span class=\"g\" data-g=\"dégorgement\">dégorgement</span> — laissant un vin parfaitement limpide.</p>",
-    "why": "<b>Pourquoi c’est important :</b> on retire le dépôt sans perdre les précieuses bulles."
-   },
-   {
-    "t": "Dosage & bouchage",
-    "fr": "Dosage & Corking",
-    "sub": "Il fixe le niveau de sucre",
-    "ph": "Étape 10",
-    "ic": "dosage",
-    "html": "<p>Le petit vide est complété avec la <span class=\"g\" data-g=\"liqueur d'expédition\">liqueur d’expédition</span> — le <span class=\"g\" data-g=\"dosage\">dosage</span> — qui fixe le style, du <span class=\"g\" data-g=\"brut\">brut</span> nature, très sec, au doux. Puis viennent le bouchon champignon, le <span class=\"g\" data-g=\"muselet\">muselet</span> et la coiffe.</p>",
-    "why": "<b>Pourquoi c’est important :</b> quelques grammes de sucre décident ici si le vin sera tendu ou rond."
-   },
-   {
-    "t": "Repos & expédition",
-    "fr": "Ageing & Release",
-    "sub": "Un dernier repos, puis la vente",
-    "ph": "Étape 11",
-    "ic": "sparkbottle",
-    "html": "<p>Les bouteilles terminées reposent encore quelques mois pour que le dosage se fonde, puis elles sont étiquetées et mises en vente — prêtes à s’ouvrir dans un doux « soupir » (jamais une détonation, qui gâche la mousse).</p>",
-    "why": "<b>Pourquoi c’est important :</b> un court repos final laisse tout s’harmoniser pour que la première gorgée chante."
-   }
-  ]
- },
- "cremant": {
-  "label": "Crémant",
-  "cls": "cremant",
-  "steps": [
-   {
-    "t": "Vendange",
-    "fr": "Harvest",
-    "sub": "À la main, en grappes entières",
-    "ph": "Étape 1",
-    "ic": "grape",
-    "html": "<p>Le crémant est élaboré selon la <span class=\"g\" data-g=\"méthode traditionnelle\">méthode traditionnelle</span> <b>hors</b> de la Champagne — en Alsace, dans la Loire, en Bourgogne, à Limoux, à Bordeaux, à Die, dans le Jura et en Savoie. Comme le champagne, il doit être <b>vendangé à la main en grappes entières</b>, avec les cépages propres à chaque région (chenin, chardonnay, pinot, riesling, mauzac…).</p>",
-    "why": "<b>Pourquoi c’est important :</b> la règle de la vendange manuelle en grappes entières permet au crémant de revendiquer la même méthode de qualité que le champagne."
-   },
-   {
-    "t": "Pressurage en grappes entières",
-    "fr": "Whole-bunch Pressing",
-    "sub": "Doux, rendements plafonnés",
-    "ph": "Étape 2",
-    "ic": "press",
-    "html": "<p>Comme en Champagne, les grappes entières sont pressées doucement, avec des rendements en jus limités, pour obtenir un jus de base net et pâle.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le même pressurage doux garde le crémant frais et fin plutôt que grossier."
-   },
-   {
-    "t": "Fermentation alcoolique",
-    "fr": "First Fermentation",
-    "sub": "Le vin de base, tranquille",
-    "ph": "Étape 3",
-    "ic": "ferment",
-    "html": "<p>Le jus fermente en un <span class=\"g\" data-g=\"base wine\">vin de base</span> sec et très acide, exactement comme pour le champagne.</p>",
-    "why": "<b>Pourquoi c’est important :</b> un vin de base vif est le fondement de bulles vives."
-   },
-   {
-    "t": "Assemblage",
-    "fr": "Assemblage",
-    "sub": "Assembler la cuvée",
-    "ph": "Étape 4",
-    "ic": "blend",
-    "html": "<p>Les vins de base sont assemblés en une cuvée — exprimant souvent les cépages d’une seule région plutôt que les assemblages de nombreux villages de la Champagne.</p>",
-    "why": "<b>Pourquoi c’est important :</b> l’assemblage équilibre le vin et fixe le style de chaque producteur."
-   },
-   {
-    "t": "Mise en tirage",
-    "fr": "Tirage",
-    "sub": "Levures + sucre, puis capsule",
-    "ph": "Étape 5",
-    "ic": "tirage",
-    "html": "<p>Mis en bouteille avec la <span class=\"g\" data-g=\"liqueur de tirage\">liqueur de tirage</span> et capsulé pour lancer la seconde fermentation — exactement le même <span class=\"g\" data-g=\"tirage\">tirage</span> qu’en Champagne.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la fermentation en bouteille est précisément ce qui en fait un vin de « méthode traditionnelle »."
-   },
-   {
-    "t": "Prise de mousse",
-    "fr": "Second Fermentation in Bottle",
-    "sub": "Les bulles naissent en bouteille",
-    "ph": "Étape 6",
-    "ic": "mousse",
-    "html": "<p>La <span class=\"g\" data-g=\"prise de mousse\">prise de mousse</span> a lieu dans chaque bouteille fermée et emprisonne le CO₂ en bulles fines.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la même physique qu’en Champagne — une mousse réelle, fine et persistante."
-   },
-   {
-    "t": "Élevage sur lie",
-    "fr": "Ageing on the Lees",
-    "sub": "Au moins 9 mois",
-    "ph": "Étape 7",
-    "ic": "lees",
-    "html": "<p>Le crémant doit reposer <span class=\"g\" data-g=\"sur lie\">sur lie</span> au moins <b>9 mois</b> (contre 15 pour le champagne) — l’une des rares vraies différences. Beaucoup de producteurs vont bien au-delà pour gagner en caractère d’<span class=\"g\" data-g=\"autolysis\">autolyse</span>.</p>",
-    "why": "<b>Pourquoi c’est important :</b> ce minimum plus court explique en partie pourquoi un bon crémant offre la méthode champenoise à un prix plus doux."
-   },
-   {
-    "t": "Remuage",
-    "fr": "Riddling",
-    "sub": "Les lies vers le col",
-    "ph": "Étape 8",
-    "ic": "remuage",
-    "html": "<p>Les bouteilles sont remuées — le <span class=\"g\" data-g=\"remuage\">remuage</span> — à la main ou en <span class=\"g\" data-g=\"gyropalette\">gyropalette</span> pour rassembler les lies dans le col.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la même étape de préparation à la limpidité qu’en Champagne."
-   },
-   {
-    "t": "Dégorgement",
-    "fr": "Disgorgement",
-    "sub": "Les lies expulsées",
-    "ph": "Étape 9",
-    "ic": "disgorge",
-    "html": "<p>Le glaçon de lies est expulsé sous pression — le <span class=\"g\" data-g=\"dégorgement\">dégorgement</span> —, laissant un vin limpide.</p>",
-    "why": "<b>Pourquoi c’est important :</b> on retire le dépôt en gardant les bulles."
-   },
-   {
-    "t": "Dosage & bouchage",
-    "fr": "Dosage & Corking",
-    "sub": "Le sucre fixé, puis le bouchon",
-    "ph": "Étape 10",
-    "ic": "dosage",
-    "html": "<p>Un <span class=\"g\" data-g=\"dosage\">dosage</span> fixe le style, puis on pose le bouchon, le <span class=\"g\" data-g=\"muselet\">muselet</span> et la coiffe.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la touche finale qui équilibre le vin."
-   },
-   {
-    "t": "Expédition",
-    "fr": "Release",
-    "sub": "Prêt à déguster",
-    "ph": "Étape 11",
-    "ic": "sparkbottle",
-    "html": "<p>Après un court repos, le crémant est étiqueté et mis en vente — souvent d’un superbe rapport qualité-prix pour un vrai effervescent fermenté en bouteille.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la preuve que la méthode champenoise voyage bien à travers la France."
-   }
-  ]
- },
- "ancestrale": {
-  "label": "Méthode ancestrale",
-  "cls": "ancestrale",
-  "steps": [
-   {
-    "t": "Vendange",
-    "fr": "Harvest",
-    "sub": "Des raisins mûrs et sains",
-    "ph": "Étape 1",
-    "ic": "grape",
-    "html": "<p>La plus ancienne de toutes les méthodes effervescentes — plus ancienne que le champagne. Des cépages comme le mauzac (Limoux), le gamay (Bugey-Cerdon) ou le muscat sont cueillis avec assez de sucre naturel pour porter une fermentation unique, inachevée.</p>",
-    "why": "<b>Pourquoi c’est important :</b> tout dépend du sucre du raisin lui-même — rien n’est ajouté ensuite."
-   },
-   {
-    "t": "Pressurage",
-    "fr": "Pressing",
-    "sub": "Le jus en cuve",
-    "ph": "Étape 2",
-    "ic": "press",
-    "html": "<p>Les raisins sont pressés et le jus envoyé en cuve pour commencer une fermentation unique.</p>",
-    "why": "<b>Pourquoi c’est important :</b> un départ net pour la seule et unique fermentation de ce vin."
-   },
-   {
-    "t": "La fermentation unique commence",
-    "fr": "Single Fermentation begins",
-    "sub": "Commencée — mais pas achevée",
-    "ph": "Étape 3",
-    "ic": "ferment",
-    "html": "<p>La fermentation démarre en cuve, souvent fraîche et lente. Surtout, on <b>ne la laisse pas finir</b> : le vigneron surveille la baisse du sucre jusqu’au point exact.</p>",
-    "why": "<b>Pourquoi c’est important :</b> tout est affaire de moment : trop tôt, le vin est sucré et trop gazeux ; trop tard, il est plat."
-   },
-   {
-    "t": "Mise en bouteille précoce",
-    "fr": "Early Bottling",
-    "sub": "En bouteille en pleine fermentation — sans ajout",
-    "ph": "Étape 4",
-    "ic": "tirage",
-    "html": "<p>Alors qu’il fermente encore, le vin est mis en bouteille et fermé — le plus souvent par une capsule. <b>Ni levures ni sucre ne sont ajoutés</b> : le sucre naturel restant suffit.</p>",
-    "why": "<b>Pourquoi c’est important :</b> cette fermentation unique, ininterrompue, est ce qui définit la <span class=\"g\" data-g=\"méthode ancestrale\">méthode ancestrale</span>."
-   },
-   {
-    "t": "La fermentation s’achève en bouteille",
-    "fr": "Fermentation Finishes in Bottle",
-    "sub": "Une bulle douce et naturelle",
-    "ph": "Étape 5",
-    "ic": "mousse",
-    "html": "<p>La fin de la fermentation se fait dans la bouteille fermée et emprisonne le CO₂ en une effervescence douce et naturelle. La pression est en général plus basse qu’en Champagne, et le vin est souvent trouble et légèrement sucré.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le charme d’un <span class=\"g\" data-g=\"pétillant naturel\">pétillant naturel</span> tient justement à cette fraîcheur rustique, légèrement pétillante."
-   },
-   {
-    "t": "Dégorger ou laisser trouble",
-    "fr": "Disgorge or Leave Cloudy",
-    "sub": "Facultatif — sans dosage",
-    "ph": "Étape 6",
-    "ic": "disgorge",
-    "html": "<p>Certains producteurs dégorgent les lies pour un vin plus limpide ; beaucoup les laissent pour un « pét-nat » trouble et plein de caractère. Dans les deux cas, <b>pas de <span class=\"g\" data-g=\"dosage\">dosage</span></b> : le vin est mis en bouteille tel que la nature l’a laissé.</p>",
-    "why": "<b>Pourquoi c’est important :</b> c’est un choix de style, pas une règle — la limpidité ou l’authenticité rustique.",
-    "opt": true
-   },
-   {
-    "t": "Expédition",
-    "fr": "Release",
-    "sub": "À boire jeune et frais",
-    "ph": "Étape 7",
-    "ic": "sparkbottle",
-    "html": "<p>Les vins de méthode ancestrale — la blanquette de Limoux méthode ancestrale, le bugey-cerdon, le gaillac, la clairette de Die — se boivent jeunes, légèrement rafraîchis.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la fraîcheur et l’immédiateté comptent ici, pas un long vieillissement."
-   }
-  ]
- },
- "charmat": {
-  "label": "Méthode Charmat",
-  "cls": "charmat",
-  "steps": [
-   {
-    "t": "Vendange",
-    "fr": "Harvest",
-    "sub": "Des cépages aromatiques",
-    "ph": "Étape 1",
-    "ic": "grape",
-    "html": "<p>La méthode en cuve convient aux cépages <b>aromatiques</b> dont on veut garder le parfum frais et floral — le glera (pour le prosecco), le muscat (pour l’asti) et bien des styles fruités.</p>",
-    "why": "<b>Pourquoi c’est important :</b> toute la méthode est conçue pour préserver les arômes primaires de fruits et de fleurs."
-   },
-   {
-    "t": "Vin de base",
-    "fr": "Base Wine",
-    "sub": "Pressé et fermenté une première fois",
-    "ph": "Étape 2",
-    "ic": "ferment",
-    "html": "<p>Les raisins sont pressés et fermentés en un <span class=\"g\" data-g=\"base wine\">vin de base</span> tranquille, frais et fruité, comme d’habitude.</p>",
-    "why": "<b>Pourquoi c’est important :</b> un vin de base net et aromatique est justement ce que la méthode en cuve veut garder intact."
-   },
-   {
-    "t": "Cuve close",
-    "fr": "Second Fermentation in Tank",
-    "sub": "Les bulles naissent en cuve sous pression",
-    "ph": "Étape 3",
-    "ic": "autoclave",
-    "html": "<p>Voici la grande différence : la seconde fermentation se fait dans une grande cuve en acier fermée et sous pression (<i>autoclave</i>) — la <span class=\"g\" data-g=\"méthode charmat\">méthode Charmat</span> (ou <i>cuve close</i>). Tout le lot prend mousse ensemble, en quelques semaines plutôt qu’en quelques années.</p>",
-    "why": "<b>Pourquoi c’est important :</b> une fermentation en cuve rapide et fraîche enferme les arômes frais de raisin qu’un long élevage sur lies masquerait."
-   },
-   {
-    "t": "Sur lie (court)",
-    "fr": "Brief Lees Contact",
-    "sub": "Facultatif — en général court",
-    "ph": "Étape 4",
-    "ic": "lees",
-    "html": "<p>La plupart des vins Charmat ne passent que peu ou pas de temps sur <span class=\"g\" data-g=\"lees\">lies</span>, pour rester éclatants et fruités — même si un style « Charmat lungo » repose plus longtemps pour un peu plus de complexité.</p>",
-    "why": "<b>Pourquoi c’est important :</b> garder un contact court avec les lies est voulu — cela préserve le caractère frais et primaire.",
-    "opt": true
-   },
-   {
-    "t": "Filtration isobare",
-    "fr": "Filter under Pressure",
-    "sub": "Refroidi et clarifié",
-    "ph": "Étape 5",
-    "ic": "clarify",
-    "html": "<p>Le vin effervescent est refroidi et filtré <b>sous pression</b> pour rester limpide et garder ses bulles.</p>",
-    "why": "<b>Pourquoi c’est important :</b> filtrer sous pression retire les levures sans laisser échapper les bulles."
-   },
-   {
-    "t": "Tirage isobare",
-    "fr": "Bottling & Dosage",
-    "sub": "Mis en bouteille sous pression",
-    "ph": "Étape 6",
-    "ic": "dosage",
-    "html": "<p>Avec une tireuse à contre-pression, le vin est mis en bouteille sous pression et reçoit son <span class=\"g\" data-g=\"dosage\">dosage</span>, qui fixe le niveau de sucre (le prosecco est souvent extra-dry ; l’asti plus sucré).</p>",
-    "why": "<b>Pourquoi c’est important :</b> la mise en bouteille isobare est l’astuce qui amène les bulles de la cuve à la bouteille sans les perdre."
-   },
-   {
-    "t": "Expédition",
-    "fr": "Release",
-    "sub": "À boire frais et jeune",
-    "ph": "Étape 7",
-    "ic": "sparkbottle",
-    "html": "<p>Les effervescents Charmat sont faits pour être bus jeunes, quand leurs arômes frais de fruits et de fleurs sont les plus vifs.</p>",
-    "why": "<b>Pourquoi c’est important :</b> ces vins sont faits pour une fraîcheur immédiate et joyeuse — pas pour la cave."
-   }
-  ]
- }
-};
-
-/* ---------- LANGUAGE (2026-10-19): French by default, English via the site menu ---------- */
 const isEN = () => document.documentElement.lang === 'en';
-const SS = () => (isEN() ? S : S_FR);
-const GG = () => (isEN() ? GLOSS : GLOSS_FR);
-const UI = k => ({optional: isEN() ? 'optional' : 'facultatif'})[k];
+const L = o => isEN() ? o.en : o.fr;
+const OPT = () => isEN() ? 'optional' : 'facultatif';
+const chart = document.getElementById('chart');
+let wine = 'champ', selected = null;
 
-/* ---------- STEP PICTURES ---------- */
-/* one picture per step, keyed by flow (index matches S[key].steps).
-   "" = no picture for that step (Assemblage / Tirage / Ancestrale early-bottling have none). */
-const PICS = {
-  champagne: { dir:"Images/Champagne/", files:[
-    "Harvesting.png",                     // 0 Harvest
-    "Pressing White.png",                 // 1 Whole-bunch Pressing
-    "Maceration :. Fermentation White.png", // 2 First Fermentation
-    "Assemblage.png",                     // 3 Assemblage
-    "Tirage.png",                         // 4 Tirage
-    "Second Fermentation in Bottle.png",  // 5 Second Fermentation in Bottle
-    "Ageing on lees.png",                 // 6 Ageing on the Lees
-    "Riddling.png",                       // 7 Riddling
-    "Disgorgement.png",                   // 8 Disgorgement
-    "Dosage : Corking.png",               // 9 Dosage & Corking
-    "Ageing and Release.png"              // 10 Ageing & Release
-  ]},
-  cremant: { dir:"Images/Champagne/", files:[
-    "Harvesting.png",                     // 0 Harvest
-    "Pressing White.png",                 // 1 Whole-bunch Pressing
-    "Maceration :. Fermentation White.png", // 2 First Fermentation
-    "Assemblage.png",                     // 3 Assemblage
-    "Tirage.png",                         // 4 Tirage
-    "Second Fermentation in Bottle.png",  // 5 Second Fermentation in Bottle
-    "Ageing on lees.png",                 // 6 Ageing on the Lees
-    "Riddling.png",                       // 7 Riddling
-    "Disgorgement.png",                   // 8 Disgorgement
-    "Dosage : Corking.png",               // 9 Dosage & Corking
-    "Ageing and Release.png"              // 10 Release
-  ]},
-  ancestrale: { dir:"Images/Champagne/", files:[
-    "Harvesting.png",                          // 0 Harvest
-    "Pressing White.png",                      // 1 Pressing
-    "Maceration :. Fermentation White.png",    // 2 Single Fermentation begins
-    "Early Bottling.png",                      // 3 Early Bottling
-    "Methode Ancestrale : Prise de Mousse.png",// 4 Fermentation Finishes in Bottle
-    "Disgorgement.png",                        // 5 Disgorge or Leave Cloudy
-    "Ageing and Release.png"                   // 6 Release
-  ]},
-  charmat: { dir:"Images/Champagne/", files:[
-    "Harvesting.png",                       // 0 Harvest
-    "Maceration :. Fermentation White.png", // 1 Base Wine
-    "Methode Charmat.png",                  // 2 Second Fermentation in Tank
-    "Ageing on lees.png",                   // 3 Brief Lees Contact
-    "Fining : Filtering White.png",         // 4 Filter under Pressure
-    "Dosage : Corking.png",                 // 5 Bottling & Dosage
-    "Ageing and Release.png"                // 6 Release
-  ]}
-};
-
-function wireHoverPic(){
-  const pic=document.getElementById('hoverpic');
-  const thumb=pic&&pic.querySelector('img');
-  const cap=pic&&pic.querySelector('figcaption');
-  if(!pic||!thumb) return;
-  pic.style.display='none';
-  document.querySelectorAll('.flow .node').forEach(node=>{
-    const key=node.dataset.key, i=+node.dataset.idx;
-    const set=PICS[key]; if(!set) return;
-    const name=set.files[i]; if(!name) return;
-    node.addEventListener('mouseenter',()=>{
-      const st=SS()[key].steps[i];
-      thumb.src=set.dir+name;          // browser encodes spaces/colons
-      thumb.alt=st.t;
-      if(cap) cap.innerHTML=st.t+' — <i>'+st.fr+'</i>';
-      pic.style.display='block';
+function medal(id){ return '<div class="medal">'+ICO[T[id].ico]+'</div>'; }
+function mainNode(it){
+  const s=T[it.id], x=L(s);
+  let h='<div class="node'+(s.opt?' opt':'')+'" data-id="'+it.id+'">'+(it.n?'<span class="num">'+it.n+'</span>':'')+medal(it.id)+
+    '<div><div class="n-t">'+x.t+(s.opt?' <span class="badge">'+OPT()+'</span>':'')+'</div><div class="n-alt">'+x.alt+'</div><div class="n-sub">'+x.sub+'</div>';
+  if(it.acts){ h+='<div class="acts">'+it.acts.map(a=>'<span class="act" data-id="'+a+'"><i>'+ICO[T[a].ico]+'</i>'+L(T[a]).t+'</span>').join('')+'</div>'; }
+  return h+'</div></div>';
+}
+function fork(it){
+  return '<div class="fork"><span class="fork-lbl">'+L(it.label)+'</span><div class="kids">'+
+    it.fork.map(id=>{const s=T[id],x=L(s); return '<div class="kid'+(s.opt?' opt':'')+'"><div class="ct"></div>'+
+      '<div class="kcard" data-id="'+id+'">'+medal(id)+'<div class="n-t">'+x.t+'</div><div class="n-sub">'+x.sub+'</div>'+(s.opt?'<span class="badge">'+OPT()+'</span>':'')+'</div>'+
+      '<div class="cb"></div></div>';}).join('')+'</div></div>';
+}
+function render(){
+  const W=WINES[wine];
+  document.documentElement.dataset.wine=wine;
+  document.getElementById('h1').innerHTML = L(W.h1);
+  document.title = isEN() ? 'How Champagne Is Made — Flow chart' : 'Comment se fait le champagne — organigramme';
+  document.getElementById('intro').innerHTML = L(W.intro);
+  document.querySelectorAll('#wines button').forEach(b=>{ const on=b.dataset.w===wine; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=L(WINES[b.dataset.w].short); });
+  let h='';
+  W.flow.forEach((ph,pi)=>{
+    if(pi>0) h+='<div class="vl gap arrow"></div>';
+    h+='<section class="phase"><div class="phase-lbl"><span class="rn">'+['I','II','III','IV'][pi]+'</span>'+L(ph.phase)+'</div>';
+    ph.items.forEach((it,i)=>{
+      if(i>0 && !ph.items[i-1].note) h+='<div class="vl'+(it.fork?' short':' arrow')+'"></div>';
+      h+= it.note ? '<div class="note"><span class="ni">i</span><div>'+L(NOTES[it.note])+'</div></div>' : it.fork ? fork(it) : mainNode(it);
     });
+    h+='</section>';
   });
+  chart.innerHTML=h;
+  chart.querySelectorAll('[data-id]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation(); select(el.dataset.id);}));
+  if(selected && chart.querySelector('[data-id="'+selected+'"]')) select(selected,true);
+  else { selected=null; detail.style.display='none'; empty.style.display=''; panel.classList.remove('open'); }
 }
 
-function wireBigPic(){
-  const thumb=document.querySelector('#hoverpic img');
-  const big=document.getElementById('bigpic');
-  const bigImg=big&&big.querySelector('img');
-  const closeBtn=document.getElementById('bigpic-close');
-  if(!thumb||!big||!bigImg) return;
-  const hide=()=>big.classList.remove('show');
-  thumb.addEventListener('mouseenter',()=>{
-    bigImg.src=thumb.src;
-    bigImg.alt=thumb.alt;
-    big.setAttribute('aria-label',thumb.alt||'Sparkling wine step');
-    big.classList.add('show');
-  });
-  if(closeBtn) closeBtn.addEventListener('click',hide);
-  big.addEventListener('click',e=>{ if(e.target===big) hide(); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') hide(); });
+/* ---------- wine toggle ---------- */
+function setWine(w, push){
+  if(!WINES[w] || w===wine && chart.innerHTML) return;
+  wine=w; selected=null;
+  chart.classList.remove('swap'); void chart.offsetWidth; chart.classList.add('swap');
+  render();
+  if(push){ try{ history.replaceState(null,'','#'+WINES[w].hash); }catch(e){} }
 }
-
-/* ---------- RENDER ---------- */
-const flowsEl = document.getElementById('flows');
-const detailEl = document.getElementById('detail');
-const emptyEl = document.getElementById('empty');
-let selected = null; // {key, idx}
-
-function buildFlow(key){
-  const d = SS()[key];
-  const f = document.createElement('div');
-  f.className = 'flow '+d.cls;
-  f.innerHTML = '<h2>'+d.label+'</h2>';
-  d.steps.forEach((st,i)=>{
-    if(i>0){ const a=document.createElement('div'); a.className='arrow'; a.textContent='▼'; f.appendChild(a); }
-    const n=document.createElement('div');
-    n.className='node'; n.dataset.key=key; n.dataset.idx=i;
-    n.innerHTML='<div class="icon">'+stepIcon(st)+'</div>'+
-                '<div class="n-body">'+
-                  '<div class="n-title">'+st.t+(st.opt?' <span class="badge">'+UI('optional')+'</span>':'')+'</div>'+
-                  '<div class="n-fr">'+st.fr+'</div>'+
-                  (st.sub?'<div class="n-sub">'+st.sub+'</div>':'')+
-                '</div>';
-    n.addEventListener('click',()=>select(key,i));
-    f.appendChild(n);
-  });
-  return f;
-}
-
-function select(key,i){
-  document.querySelectorAll('.node.active').forEach(n=>n.classList.remove('active'));
-  const node=document.querySelector('.node[data-key="'+key+'"][data-idx="'+i+'"]');
-  if(node) node.classList.add('active');
-  const st=SS()[key].steps[i];
-  emptyEl.style.display='none'; detailEl.style.display='block';
-  const col={champagne:'var(--cg)',cremant:'var(--cm)',ancestrale:'var(--an)',charmat:'var(--ch)'}[key]||'var(--cg)';
-  detailEl.innerHTML =
-    '<div class="d-head">'+
-      '<div class="hero" style="color:'+col+'">'+stepIcon(st)+'</div>'+
-      '<div><div class="ph">'+SS()[key].label+' · '+st.ph+(st.opt?' · '+UI('optional'):'')+'</div>'+
-      '<h3>'+st.t+'</h3><p class="fr">'+st.fr+'</p></div>'+
-    '</div>'+
-    st.html+
-    '<div class="why">'+st.why+'</div>';
-  wireGloss(detailEl);
-  if(window.innerWidth<=900 && node) document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-
-/* tabs */
-const shown = new Set(['champagne','cremant']);
-function renderTabs(){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',shown.has(t.dataset.k)));
-}
-function renderFlows(){
-  flowsEl.innerHTML='';
-  ['champagne','cremant','ancestrale','charmat'].forEach(k=>{ if(shown.has(k)) flowsEl.appendChild(buildFlow(k)); });
-  wireGloss(flowsEl);
-  wireHoverPic();
-  // keep selection valid
-  if(selected && shown.has(selected.key)) select(selected.key,selected.idx);
-  else { detailEl.style.display='none'; emptyEl.style.display='block'; }
-}
-document.getElementById('tabs').addEventListener('click',e=>{
-  const t=e.target.closest('.tab'); if(!t) return;
-  const k=t.dataset.k;
-  if(shown.has(k)){ if(shown.size>1) shown.delete(k); }
-  else shown.add(k);
-  renderTabs(); renderFlows();
+document.getElementById('wines').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setWine(b.dataset.w,true); });
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea') || !(e.key==='ArrowLeft'||e.key==='ArrowRight') || !e.target.closest('#wines')) return;
+  const i=ORDER.indexOf(wine), j=(i+(e.key==='ArrowRight'?1:ORDER.length-1))%ORDER.length;
+  setWine(ORDER[j],true); document.querySelector('#wines button[data-w="'+ORDER[j]+'"]').focus();
 });
-// track selection
-const _select=select;
-select=function(key,i){ selected={key,idx:i}; _select(key,i); };
+function fromHash(){ const h=decodeURIComponent(location.hash.slice(1)).toLowerCase(); return ORDER.find(k=>WINES[k].hash===h||k===h); }
+window.addEventListener('hashchange',()=>{ const w=fromHash(); if(w) setWine(w); });
 
-/* ---------- GLOSSARY LIST ---------- */
-const gEl=document.getElementById('glossary');
-function renderGloss(){
-  const G=GG(); gEl.innerHTML='';
-  Object.keys(G).sort((a,b)=>G[a][0].localeCompare(G[b][0],isEN()?'en':'fr')).forEach(k=>{
-    const d=document.createElement('div'); d.className='glitem';
-    d.innerHTML='<dt>'+G[k][0]+'</dt><dd>'+G[k][1]+'</dd>';
-    gEl.appendChild(d);
-  });
+/* ---------- detail panel ---------- */
+const panel=document.getElementById('panel'), detail=document.getElementById('detail'), empty=document.getElementById('empty');
+function select(id,quiet){
+  selected=id;
+  chart.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));
+  const el=chart.querySelector('[data-id="'+id+'"]');
+  if(el){ (el.classList.contains('kcard')?el.parentNode:el).classList.add('active'); }
+  const s=T[id], x=L(s);
+  empty.style.display='none'; detail.style.display='block';
+  detail.innerHTML='<div class="head">'+medal(id)+'<div><div class="ph">'+L(WINES[wine].label)+(s.opt?' · '+OPT():'')+'</div><h3>'+x.t+'</h3><div class="alt">'+x.alt+'</div></div></div>'+x.html+'<div class="why">'+x.why+'</div>';
+  wireGloss(detail);
+  if(!quiet) panel.classList.add('open');
 }
-renderGloss();
+document.getElementById('close').addEventListener('click',()=>panel.classList.remove('open'));
 
-/* ---------- TOOLTIPS on .g terms ---------- */
+/* ---------- glossary tooltips ---------- */
 const tip=document.getElementById('tip');
-function lookup(text){
-  const G=GG();
-  const key=text.toLowerCase().trim().replace(/[.,;:]$/,'');
-  if(G[key]) return G[key];
-  for(const k in G){ if(k.toLowerCase()===key) return G[k]; }
-  // partials
-  if(key.includes('malolactic')) return GLOSS['malolactic fermentation'];
-  if(key.includes('botrytis')) return GLOSS['Botrytis cinerea'];
-  if(key.includes('foudre')) return GLOSS['foudres'];
-  if(key.includes('macerat')) return GLOSS['macerated'];
-  if(key.includes('grand vin')) return GLOSS['grand vin'];
-  return null;
-}
 function wireGloss(scope){
   scope.querySelectorAll('.g').forEach(el=>{
-    if(el.dataset.wired) return; el.dataset.wired='1';
-    el.addEventListener('mouseenter',ev=>{
-      const g=lookup(el.dataset.g||el.textContent); if(!g) return;
-      tip.innerHTML='<b>'+g[0]+'</b><br>'+g[1];
-      tip.style.opacity='1'; moveTip(ev);
-    });
-    el.addEventListener('mousemove',moveTip);
-    el.addEventListener('mouseleave',()=>{tip.style.opacity='0';});
-    el.addEventListener('click',()=>{ // jump to glossary on tap (mobile)
-      document.getElementById('glossary').scrollIntoView({behavior:'smooth'});
-    });
+    const show=ev=>{ const g=GL[el.dataset.g]; if(!g) return; const v=L(g); tip.innerHTML='<b>'+v[0]+'</b><br>'+v[1]; tip.style.opacity='1'; move(ev); };
+    el.addEventListener('mouseenter',show); el.addEventListener('mousemove',move);
+    el.addEventListener('mouseleave',()=>tip.style.opacity='0');
+    el.addEventListener('click',ev=>{ show(ev); setTimeout(()=>tip.style.opacity='0',3500); });
   });
 }
-function moveTip(ev){
-  let x=ev.clientX+14, y=ev.clientY+16;
-  if(x+270>window.innerWidth) x=window.innerWidth-274;
-  if(y+120>window.innerHeight) y=ev.clientY-120;
-  tip.style.left=x+'px'; tip.style.top=y+'px';
-}
+function move(ev){ let x=ev.clientX+14, y=ev.clientY+16; if(x+270>innerWidth) x=innerWidth-274; if(y+120>innerHeight) y=ev.clientY-120; tip.style.left=x+'px'; tip.style.top=y+'px'; }
 
-/* init */
-document.getElementById('deco1').innerHTML=ICONS.grape;
-document.getElementById('deco2').innerHTML=ICONS.grape;
-wireBigPic();
-renderTabs(); renderFlows();
-
-/* redraw the script-built parts when the site menu switches FR/EN (it also swaps the static text) */
-new MutationObserver(() => { renderFlows(); renderGloss(); setTimeout(() => wireGloss(document), 0); })
-  .observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
-
-</script><!--fw-theme:start--><style id="fw-theme-css">
-html[data-theme="dark"] body{color:#ccb4a3;background:#280a11;background-image:radial-gradient(circle at 20% 10%,rgba(58,17,27,0.35),rgba(0,0,0,0) 60%),
-                     radial-gradient(circle at 85% 90%,rgba(180,140,60,0.10),rgba(0,0,0,0) 55%)}
-html[data-theme="dark"] header.top{background:linear-gradient(#3a111b,#280a11)}
-html[data-theme="dark"] .tdeco{color:#e4c68b}
-html[data-theme="dark"] header.top h1{color:#ccb4a3}
-html[data-theme="dark"] header.top p{color:#f1e8d8}
-html[data-theme="dark"] .tab{border:1px solid rgba(217,179,107,0.40);background:#3a111b;color:#f1e8d8}
-html[data-theme="dark"] .tab:hover{box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] .hint{color:#f1e8d8}
-html[data-theme="dark"] .flow.champagne h2{background:linear-gradient(#3f3618,#bd9a2a)}
-html[data-theme="dark"] .node{background:#3a111b;border:1.5px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] .node .icon{color:#d59abc}
-html[data-theme="dark"] .node .n-fr{color:#f1e8d8}
-html[data-theme="dark"] .node .n-sub{color:#f1e8d8}
-html[data-theme="dark"] .badge{background:#280a11;color:#f1e8d8;border:1px solid rgba(217,179,107,0.40)}
-html[data-theme="dark"] .arrow{color:#d59abc}
-html[data-theme="dark"] .panel{background:#3a111b;border:1.5px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] .panel .ph{color:#e4c68b}
-html[data-theme="dark"] .panel .fr{color:#f1e8d8}
-html[data-theme="dark"] .panel .why{background:#280a11}
-html[data-theme="dark"] .panel .why b{color:#ed8391}
-html[data-theme="dark"] .panel .empty{color:#f1e8d8}
-html[data-theme="dark"] .g,html[data-theme="dark"] .gdemo{color:#ed8391}
-html[data-theme="dark"] #hoverpic{background:#3a111b;border:1.5px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] #hoverpic figcaption{color:#f1e8d8}
-html[data-theme="dark"] .bigpic-inner img{border:3px solid rgba(217,179,107,0.40);box-shadow:0 10px 40px rgba(0,0,0,0.70)}
-html[data-theme="dark"] #bigpic-close{border:2px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] #bigpic-close:hover{background:#3f3618}
-html[data-theme="dark"] details.acc{background:#3a111b;border:1px solid rgba(217,179,107,0.40)}
-html[data-theme="dark"] details.acc>summary::after{color:#e4c68b}
-html[data-theme="dark"] details.acc .body{color:#ccb4a3}
-html[data-theme="dark"] .glitem dt{color:#ed8391}
-html[data-theme="dark"] .glitem dd{color:#ccb4a3}
-html[data-theme="dark"] .glitem dd .en{color:#f1e8d8}
-html[data-theme="dark"] footer{color:#f1e8d8}
-html[data-theme="dark"] #tip{box-shadow:0 4px 14px rgba(0,0,0,0.56)}
-html[data-theme="dark"] #tip b{color:#e7ce88}
-
-</style><!--fw-theme:end-->
-
+wine = fromHash() || 'champ';
+render();
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+</script>
+</body>
+</html>

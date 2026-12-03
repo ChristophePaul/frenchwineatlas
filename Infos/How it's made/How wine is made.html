@@ -1,958 +1,904 @@
+<!doctype html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-fr="Comment se fait le vin — interactif" data-en="How Wine Is Made — Interactive">Comment se fait le vin — interactif</title>
-<style>
-  :root{
-    --parch:#f4ecd8; --parch2:#efe4c8; --ink:#2b2018; --ink-soft:#5c4a38;
-    --red:#7a1220; --red-lt:#a83247; --red-bg:#f6e2e2;
-    --white:#6f8b1e; --white-lt:#9bb43f; --white-bg:#eef2dd;
-    --sweet:#b8860b; --sweet-lt:#d4a72c; --sweet-bg:#f7eccf;
-    --rose:#c25b6e; --rose-lt:#dd8595; --rose-bg:#fbe6ea;
-    --gold:#b8892b; --line:#c9b98f; --card:#fbf6e9;
-    --shadow:0 2px 6px rgba(60,40,20,.18);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    color:var(--ink); background:var(--parch);
-    background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 60%),
-                     radial-gradient(circle at 85% 90%,rgba(180,140,60,.10),transparent 55%);
-    line-height:1.5; -webkit-font-smoothing:antialiased;
-  }
-  header.top{
-    text-align:center; padding:26px 16px 10px;
-    border-bottom:3px double var(--gold);
-    background:linear-gradient(#fbf6e9,#f4ecd8);
-  }
-  header.top h1{
-    margin:0; font-size:clamp(28px,5vw,46px); font-style:italic; letter-spacing:.5px;
-    font-variant:small-caps; color:var(--ink);
-  }
-  header.top p{margin:6px auto 0; max-width:640px; color:var(--ink-soft); font-size:15px}
-  .wrap{max-width:1180px; margin:0 auto; padding:16px}
-
-  /* toggle bar */
-  .tabs{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:18px 0 6px}
-  .tab{
-    cursor:pointer; border:1px solid var(--line); background:var(--card);
-    padding:9px 18px; border-radius:24px; font-size:15px; font-variant:small-caps;
-    letter-spacing:.4px; color:var(--ink-soft); transition:.15s; user-select:none;
-    font-weight:600;
-  }
-  .tab:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
-  .tab[data-k="red"].on{background:var(--red); color:#fff; border-color:var(--red)}
-  .tab[data-k="white"].on{background:var(--white); color:#fff; border-color:var(--white)}
-  .tab[data-k="sweet"].on{background:var(--sweet); color:#fff; border-color:var(--sweet)}
-  .tab[data-k="rose"].on{background:var(--rose); color:#fff; border-color:var(--rose)}
-  .hint{text-align:center; font-size:13px; color:var(--ink-soft); font-style:italic; margin:2px 0 14px}
-
-  /* layout: flows + detail panel */
-  .stage{display:grid; grid-template-columns:1fr 380px; gap:22px; align-items:start}
-  @media(max-width:900px){ .stage{grid-template-columns:1fr} }
-
-  .flows{display:flex; gap:26px; justify-content:center; flex-wrap:wrap}
-  .flow{flex:1 1 300px; min-width:270px; max-width:440px}
-  .flow h2{
-    text-align:center; font-variant:small-caps; letter-spacing:1px; margin:0 0 14px;
-    font-size:22px; padding:8px; border-radius:8px; color:#fff;
-  }
-  .flow.red h2{background:linear-gradient(var(--red-lt),var(--red))}
-  .flow.white h2{background:linear-gradient(var(--white-lt),var(--white))}
-  .flow.sweet h2{background:linear-gradient(var(--sweet-lt),var(--sweet))}
-  .flow.rose h2{background:linear-gradient(var(--rose-lt),var(--rose))}
-
-  .node{
-    position:relative; background:var(--card); border:1.5px solid var(--line);
-    border-left:6px solid var(--nc,#999); border-radius:10px; padding:11px 14px;
-    margin:0 auto; cursor:pointer; box-shadow:var(--shadow); transition:.15s; max-width:360px;
-  }
-  .node:hover{transform:translateX(3px); border-color:var(--nc)}
-  .node.active{outline:3px solid var(--nc); outline-offset:2px}
-  .node .n-title{font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px}
-  .node .n-fr{font-style:italic; color:var(--ink-soft); font-size:13px; margin-top:1px}
-  .node .n-sub{font-size:12.5px; color:var(--ink-soft); margin-top:4px}
-  .badge{
-    font-size:10px; font-variant:small-caps; letter-spacing:.5px; font-weight:700;
-    padding:1px 7px; border-radius:10px; background:var(--parch2); color:var(--ink-soft);
-    border:1px solid var(--line); white-space:nowrap;
-  }
-  .arrow{display:flex; justify-content:center; color:var(--nc,#bbb); font-size:22px; line-height:1; margin:2px 0}
-  .flow.red{--nc:var(--red)} .flow.white{--nc:var(--white)}
-  .flow.sweet{--nc:var(--sweet)} .flow.rose{--nc:var(--rose)}
-
-  /* detail panel */
-  .panel{
-    position:sticky; top:14px; background:var(--card); border:1.5px solid var(--line);
-    border-top:5px solid var(--gold); border-radius:12px; padding:20px; box-shadow:var(--shadow);
-    min-height:220px;
-  }
-  @media(max-width:900px){ .panel{position:static} }
-  .panel .ph{font-variant:small-caps; letter-spacing:.5px; color:var(--gold); font-size:13px; font-weight:700}
-  .panel h3{margin:2px 0 2px; font-size:24px}
-  .panel .fr{font-style:italic; color:var(--ink-soft); margin:0 0 12px; font-size:15px}
-  .panel p{margin:0 0 11px; font-size:15px}
-  .panel .why{background:var(--parch2); border-radius:8px; padding:10px 12px; font-size:14px; margin:0 0 11px}
-  .panel .why b{color:var(--red)}
-  .panel .meta{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px}
-  .panel .empty{color:var(--ink-soft); font-style:italic; text-align:center; padding:40px 10px}
-  .g,.gdemo{color:var(--red); border-bottom:1px dotted var(--red); cursor:help; font-weight:600}
-  .gdemo{cursor:default}
-
-  /* prose + glossary */
-  section.prose{margin-top:40px; border-top:3px double var(--gold); padding-top:20px}
-  section.prose h2{font-variant:small-caps; letter-spacing:.5px; text-align:center; font-size:26px; margin:0 0 6px}
-  details.acc{background:var(--card); border:1px solid var(--line); border-radius:9px; margin:8px 0; overflow:hidden}
-  details.acc>summary{cursor:pointer; padding:12px 16px; font-weight:700; font-size:17px; list-style:none; display:flex; justify-content:space-between; align-items:center}
-  details.acc>summary::-webkit-details-marker{display:none}
-  details.acc>summary::after{content:"+"; color:var(--gold); font-size:22px; font-weight:400}
-  details.acc[open]>summary::after{content:"–"}
-  details.acc .body{padding:0 16px 14px; font-size:15px; color:var(--ink)}
-  details.acc.red>summary{border-left:6px solid var(--red)}
-  details.acc.white>summary{border-left:6px solid var(--white)}
-  details.acc.sweet>summary{border-left:6px solid var(--sweet)}
-
-  .glist{columns:2; column-gap:26px}
-  @media(max-width:640px){ .glist{columns:1} }
-  .glitem{break-inside:avoid; margin:0 0 12px; padding:0 0 0 2px}
-  .glitem dt{font-weight:700; color:var(--red)}
-  .glitem dd{margin:1px 0 0; font-size:14px; color:var(--ink)}
-  .glitem dd .en{color:var(--ink-soft); font-style:italic}
-
-  footer{text-align:center; color:var(--ink-soft); font-size:13px; padding:26px 16px 40px}
-
-  /* tooltip */
-  #tip{position:fixed; z-index:50; max-width:260px; background:#2b2018; color:#f4ecd8;
-    font-size:13px; padding:8px 11px; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.35);
-    pointer-events:none; opacity:0; transition:opacity .12s; line-height:1.4}
-  #tip b{color:var(--sweet-lt)}
-</style>
-
-<header class="top">
+<title>Comment se fait le vin — organigramme</title>
 <!--fw-theme:start--><script src="../../assets/theme.js"></script><!--fw-theme:end-->
 <!--fw-favicon:start--><link rel="icon" href="../../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="../../assets/favicon.png" sizes="192x192"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><!--fw-favicon:end-->
-  <h1 data-fr="Comment se fait &lt;em&gt;le vin&lt;/em&gt;" data-en="How Wine Is Made">Comment se fait <em>le vin</em></h1>
-  <p data-fr="De la vigne à la bouteille : le chemin du vigneron pour chaque style de vin. Touchez une étape pour en lire le détail, survolez les &lt;span class=&quot;gdemo&quot;&gt;termes soulignés&lt;/span&gt; pour une définition rapide." data-en="From vine to bottle — the winemaker&#x27;s road for each style of wine.
-     Tap any step to open the details, hover the &lt;span class=&quot;gdemo&quot;&gt;underlined terms&lt;/span&gt; for a quick definition.">De la vigne à la bouteille : le chemin du vigneron pour chaque style de vin. Touchez une étape pour en lire le détail, survolez les <span class="gdemo">termes soulignés</span> pour une définition rapide.</p>
+<style>
+  :root{
+    --parch:#f4ecd8; --parch2:#efe4c8; --card:#fbf6e9; --ink:#2b2018; --ink-soft:#5c4a38;
+    --gold:#b8892b; --line:#c9b98f;
+    --medal-ink:#fbf2e0; --shadow:0 2px 6px rgba(60,40,20,.18);
+    --nc:var(--w);
+  }
+  html[data-theme="dark"]{
+    --parch:#280a11; --parch2:#1f070d; --card:#3a111b; --ink:#f1e8d8; --ink-soft:#ccb4a3;
+    --gold:#e4c68b; --line:rgba(217,179,107,.40);
+    --shadow:0 2px 6px rgba(0,0,0,.35);
+  }
+
+  /* per-wine palettes */
+  :root{--w:#7a1220; --w-lt:#a83247; --w-bg:#f6e2e2}
+  :root[data-wine="white"]{--w:#5f7a16; --w-lt:#8ea83a; --w-bg:#eaf0d6}
+  :root[data-wine="sweet"]{--w:#a8740a; --w-lt:#d4a72c; --w-bg:#f7ebcb}
+  :root[data-wine="rose"]{--w:#b44a60; --w-lt:#dd8595; --w-bg:#fbe3e8}
+  html[data-theme="dark"]{--w:#b8394d; --w-lt:#d4596c; --w-bg:#4a1622}
+  html[data-theme="dark"][data-wine="white"]{--w:#8fa94a; --w-lt:#b3c96a; --w-bg:#2f3418}
+  html[data-theme="dark"][data-wine="sweet"]{--w:#c99a2e; --w-lt:#e3bd5a; --w-bg:#3e2e10}
+  html[data-theme="dark"][data-wine="rose"]{--w:#d26a80; --w-lt:#e895a5; --w-bg:#4a1d2a}
+  :root{--phase:color-mix(in srgb, var(--w) 5%, transparent); --phase-bd:color-mix(in srgb, var(--w) 25%, transparent)}
+
+  /* wine toggle */
+  .wines{position:sticky; top:0; z-index:30; display:flex; justify-content:center; padding:10px 8px; margin:0 -16px 6px;
+    background:color-mix(in srgb, var(--parch) 88%, transparent); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+  .wines .seg{display:inline-flex; gap:4px; padding:4px; border-radius:30px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); max-width:100%}
+  .wines button{font:inherit; display:inline-flex; align-items:center; gap:7px; border:0; background:none; cursor:pointer;
+    padding:7px 15px 7px 9px; border-radius:24px; font-size:15px; font-weight:700; font-variant:small-caps; letter-spacing:.4px;
+    color:var(--ink-soft); transition:background .2s, color .2s; white-space:nowrap}
+  .wines button:hover{background:var(--parch2)}
+  .wines button .dot{width:18px; height:18px; flex:none}
+  .wines button.on{color:#fff; background:var(--c)}
+  .wines button.on .dot path{stroke:#fff}
+  .wines button:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  .wines button[data-w="red"]{--c:#7a1220} .wines button[data-w="white"]{--c:#5f7a16}
+  .wines button[data-w="sweet"]{--c:#a8740a} .wines button[data-w="rose"]{--c:#b44a60}
+  @media(max-width:560px){ .wines button{padding:6px 9px 6px 6px; font-size:13px; gap:4px} .wines button .dot{width:15px;height:15px} }
+  @media(max-width:380px){ .wines button span{font-size:12px} }
+  .intro{text-align:center; max-width:640px; margin:2px auto 12px; color:var(--ink); font-size:15.5px}
+  .chart.swap{animation:swap .35s ease}
+  @keyframes swap{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  /* the gold bracket and dashed panels follow the wine colour */
+  .phase-lbl{color:var(--w)}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; color:var(--ink);
+    background:var(--parch); line-height:1.5; -webkit-font-smoothing:antialiased}
+  header.top{text-align:center; padding:26px 16px 12px; border-bottom:3px double var(--gold)}
+  header.top h1{margin:0; font-size:clamp(28px,5vw,44px); font-style:italic; font-variant:small-caps; letter-spacing:.5px}
+  header.top p{margin:6px auto 0; max-width:660px; color:var(--ink-soft); font-size:15px}
+  .tryout{display:inline-block; margin-top:8px; font-size:12px; letter-spacing:.6px; font-variant:small-caps;
+    color:var(--gold); border:1px solid var(--gold); border-radius:12px; padding:1px 10px}
+  .wrap{max-width:1180px; margin:0 auto; padding:16px}
+
+  /* legend */
+  .legend{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; font-size:13px; color:var(--ink-soft); margin:6px 0 18px}
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .lg-box{width:26px; height:16px; border-radius:4px; background:var(--card); border:1.5px solid var(--w)}
+  .lg-box.opt{border-style:dashed}
+  .lg-fork{width:32px; height:20px; flex:none; color:var(--w)}
+
+  .stage{display:grid; grid-template-columns:1fr 360px; gap:24px; align-items:start}
+  @media(max-width:900px){ .stage{grid-template-columns:1fr} }
+
+  /* ---------- chart ---------- */
+  .chart{display:flex; flex-direction:column; align-items:center; min-width:0}
+  .phase{position:relative; width:100%; max-width:720px; background:var(--phase); border:1.5px dashed var(--phase-bd);
+    border-radius:16px; padding:34px 10px 18px; display:flex; flex-direction:column; align-items:center}
+  .phase-lbl{position:absolute; top:-13px; left:18px; background:var(--parch); padding:0 10px;
+    font-variant:small-caps; letter-spacing:1px; font-weight:700; font-size:15px; color:var(--w); display:flex; align-items:center; gap:8px}
+  .phase-lbl .rn{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%;
+    background:var(--w); color:var(--medal-ink); font-size:12px; font-variant:normal; letter-spacing:0}
+  .vl{position:relative; width:2px; height:26px; background:var(--nc); flex:none}
+  .vl.arrow::after{content:""; position:absolute; bottom:-1px; left:50%; transform:translateX(-50%);
+    border:6px solid transparent; border-top:7px solid var(--nc); border-bottom:0}
+  .vl.short{height:16px}
+  .vl.gap{height:30px}
+
+  /* main card */
+  .node{position:relative; display:flex; gap:14px; align-items:center; width:100%; max-width:430px;
+    background:var(--card); border:1.6px solid var(--nc); border-radius:14px; padding:12px 16px 12px 12px;
+    box-shadow:var(--shadow); cursor:pointer; transition:transform .15s, box-shadow .15s; text-align:left}
+  .node:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(60,40,20,.22)}
+  .node.opt{border-style:dashed}
+  .node.active, .kid.active .kcard, .act.active{outline:3px solid var(--gold); outline-offset:2px}
+  .num{position:absolute; top:-10px; left:-10px; width:24px; height:24px; border-radius:50%; background:var(--gold);
+    color:#fff; font-size:12.5px; font-weight:700; display:grid; place-items:center; box-shadow:var(--shadow); font-family:Georgia,serif}
+  .medal{flex:none; width:60px; height:60px; border-radius:50%; display:grid; place-items:center; color:var(--medal-ink);
+    background:radial-gradient(circle at 35% 30%, var(--w-lt), var(--w) 70%);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.18), inset 0 0 0 5px var(--w), 0 1px 3px rgba(0,0,0,.25)}
+  .medal svg{width:66%; height:66%}
+  .n-t{font-weight:700; font-size:17px; line-height:1.2; display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+  .n-alt{font-style:italic; color:var(--ink-soft); font-size:13px}
+  .n-sub{font-size:13px; color:var(--ink-soft); margin-top:2px}
+  .badge{font-size:10px; font-variant:small-caps; letter-spacing:.5px; font-weight:700; padding:0 7px; border-radius:10px;
+    background:var(--parch2); color:var(--ink-soft); border:1px solid var(--line); white-space:nowrap}
+  /* sub-actions inside a card */
+  .acts{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .act{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; padding:3px 10px 3px 3px; border-radius:16px;
+    background:var(--w-bg); color:var(--ink); border:1px solid var(--line); cursor:pointer}
+  .act:hover{border-color:var(--nc)}
+  .act i{width:22px; height:22px; border-radius:50%; background:var(--w); color:var(--medal-ink); display:grid; place-items:center}
+  .act i svg{width:16px; height:16px}
+
+  /* forks (org-chart branches) */
+  .fork{width:100%; max-width:700px; display:flex; flex-direction:column; align-items:center}
+  .fork-lbl{font-size:12px; font-variant:small-caps; letter-spacing:.6px; color:var(--ink-soft); background:var(--parch);
+    border:1px solid var(--line); border-radius:12px; padding:0 10px; margin:0 0 -1px; position:relative; z-index:1; font-weight:700}
+  html[data-theme="dark"] .fork-lbl{background:var(--card)}
+  .kids{display:flex; width:100%; justify-content:center}
+  .kid{flex:1 1 0; min-width:0; max-width:230px; display:flex; flex-direction:column; align-items:center; position:relative; padding:0 5px}
+  .kid .ct, .kid .cb{position:relative; width:100%; height:20px; flex:none}
+  .kid .cb{flex:1 1 auto; min-height:20px}
+  .kid .ct::before, .kid .cb::after{content:""; position:absolute; left:0; right:0; border-top:2px solid var(--nc)}
+  .kid .ct::before{top:0} .kid .cb::after{bottom:0}
+  .kid:first-child .ct::before, .kid:first-child .cb::after{left:50%}
+  .kid:last-child .ct::before, .kid:last-child .cb::after{right:50%}
+  .kid .ct::after, .kid .cb::before{content:""; position:absolute; left:50%; width:2px; margin-left:-1px; background:var(--nc); top:0; bottom:0}
+  .kid .ct::after{bottom:0}
+  .kcard{width:100%; background:var(--card); border:1.6px solid var(--nc); border-radius:12px; padding:12px 8px 10px;
+    box-shadow:var(--shadow); cursor:pointer; text-align:center; transition:transform .15s; display:flex; flex-direction:column; align-items:center}
+  .kcard:hover{transform:translateY(-2px)}
+  .kid.opt .kcard{border-style:dashed}
+  .kcard .medal{width:48px; height:48px; margin-bottom:6px}
+  .kcard .n-t{font-size:15px; justify-content:center}
+  .kcard .n-sub{font-size:12px}
+  .kid.result .kcard{background:var(--w-bg)}
+
+  @media(max-width:560px){
+    .phase{padding:38px 4px 14px; border-radius:12px}
+    .phase-lbl{font-size:12.5px; letter-spacing:.4px; left:10px; right:10px; gap:6px; line-height:1.25}
+    .phase-lbl .rn{width:20px; height:20px; font-size:10.5px; flex:none}
+    .node{gap:10px; padding:10px 12px 10px 10px}
+    .medal{width:50px; height:50px}
+    .n-t{font-size:15.5px}
+    .kid{padding:0 3px}
+    .kcard{padding:9px 4px 8px}
+    .kcard .medal{width:40px; height:40px}
+    .kcard .n-t{font-size:13px}
+    .kcard .n-sub{display:none}
+  }
+
+  /* ---------- detail panel ---------- */
+  .panel{position:sticky; top:14px; background:var(--card); border:1.5px solid var(--line); border-top:5px solid var(--gold);
+    border-radius:12px; padding:20px; box-shadow:var(--shadow); min-height:220px}
+  .panel .head{display:flex; gap:12px; align-items:center; margin-bottom:8px}
+  .panel .ph{font-variant:small-caps; letter-spacing:.5px; color:var(--gold); font-size:13px; font-weight:700}
+  .panel h3{margin:0; font-size:23px; line-height:1.15}
+  .panel .alt{font-style:italic; color:var(--ink-soft); font-size:14.5px}
+  .panel p{margin:0 0 11px; font-size:15px}
+  .panel .why{background:var(--parch2); border-radius:8px; padding:10px 12px; font-size:14px}
+  .panel .why b{color:var(--w)}
+  .panel .empty{color:var(--ink-soft); font-style:italic; text-align:center; padding:30px 10px}
+  .panel .close{display:none}
+  @media(max-width:900px){
+    .panel{position:fixed; left:0; right:0; bottom:0; top:auto; z-index:40; max-height:62vh; overflow:auto; border-radius:16px 16px 0 0;
+      transform:translateY(105%); transition:transform .25s; min-height:0; padding:18px 18px 26px}
+    .panel.open{transform:none}
+    .panel .close{display:block; position:absolute; top:8px; right:12px; background:none; border:0; font-size:26px; color:var(--ink-soft); cursor:pointer}
+    .panel .empty{display:none}
+  }
+  .g{color:var(--w); border-bottom:1px dotted var(--w); cursor:help; font-weight:600}
+  #tip{position:fixed; z-index:60; max-width:260px; background:#2b2018; color:#f4ecd8; font-size:13px; padding:8px 11px;
+    border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.35); pointer-events:none; opacity:0; transition:opacity .12s; line-height:1.4}
+  #tip b{color:#d4a72c}
+  footer{text-align:center; color:var(--ink-soft); font-size:14px; padding:30px 16px 40px}
+  footer a{color:var(--w); font-weight:700; text-decoration:none; border-bottom:1px solid currentColor}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="h1">Comment se fait <em>le vin rouge</em></h1>
+  <p data-fr="Le chemin du raisin à la bouteille, en organigramme. Quand la route se divise, c’est au vigneron de choisir. Touchez un bloc pour en lire le détail."
+     data-en="The road from grape to bottle, as a flow chart. Where the road forks, the winemaker chooses. Tap any block to read the details.">Le chemin du raisin à la bouteille, en organigramme. Quand la route se divise, c’est au vigneron de choisir. Touchez un bloc pour en lire le détail.</p>
 </header>
 
 <div class="wrap">
-  <div class="tabs" id="tabs">
-    <div class="tab" data-k="red" data-fr="Rouge" data-en="Red">Rouge</div>
-    <div class="tab" data-k="white" data-fr="Blanc" data-en="White">Blanc</div>
-    <div class="tab" data-k="sweet" data-fr="Liquoreux &amp;amp; tardifs" data-en="Sweet &amp;amp; Late-Harvest">Liquoreux &amp; tardifs</div>
-    <div class="tab" data-k="rose" data-fr="Rosé" data-en="Rosé">Rosé</div>
+  <div class="wines" id="wines"><div class="seg" role="group" aria-label="Vin">
+    <button data-w="red"><svg class="dot" viewBox="0 0 24 24"><path d="M6 3h12l-1 7a5 5 0 0 1-10 0z" fill="#7a1220" stroke="#7a1220" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 15v5M8 21h8" fill="none" stroke="#7a1220" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rouge</span></button>
+    <button data-w="white"><svg class="dot" viewBox="0 0 24 24"><path d="M6 3h12l-1 7a5 5 0 0 1-10 0z" fill="#c9c25a" stroke="#c9c25a" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 15v5M8 21h8" fill="none" stroke="#c9c25a" stroke-width="1.8" stroke-linecap="round"/></svg><span>Blanc</span></button>
+    <button data-w="sweet"><svg class="dot" viewBox="0 0 24 24"><path d="M6 3h12l-1 7a5 5 0 0 1-10 0z" fill="#d4a72c" stroke="#d4a72c" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 15v5M8 21h8" fill="none" stroke="#d4a72c" stroke-width="1.8" stroke-linecap="round"/></svg><span>Liquoreux</span></button>
+    <button data-w="rose"><svg class="dot" viewBox="0 0 24 24"><path d="M6 3h12l-1 7a5 5 0 0 1-10 0z" fill="#e8a0ad" stroke="#e8a0ad" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 15v5M8 21h8" fill="none" stroke="#e8a0ad" stroke-width="1.8" stroke-linecap="round"/></svg><span>Rosé</span></button>
+  </div></div>
+  <p class="intro" id="intro"></p>
+  <div class="legend">
+    <span><i class="lg-box"></i><b data-fr="Étape essentielle" data-en="Essential step">Étape essentielle</b></span>
+    <span><i class="lg-box opt"></i><b data-fr="Étape facultative" data-en="Optional step">Étape facultative</b></span>
+    <span><svg class="lg-fork" viewBox="0 0 32 20" aria-hidden="true"><path d="M16 0v5M6 5h20M6 5v4M26 5v4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="9" width="10" height="9" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><rect x="21" y="9" width="10" height="9" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/></svg><b data-fr="Choix du vigneron" data-en="Winemaker’s choice">Choix du vigneron</b></span>
   </div>
-  <div class="hint" data-fr="Affichage : sélectionnez &lt;b&gt;Rouge&lt;/b&gt; et &lt;b&gt;Blanc&lt;/b&gt; ensemble pour la comparaison classique, ou passez aux liquoreux / au rosé." data-en="Showing: click &lt;b&gt;Red&lt;/b&gt; and &lt;b&gt;White&lt;/b&gt; together for the classic side-by-side, or switch to Sweet / Rosé.">Affichage : sélectionnez <b>Rouge</b> et <b>Blanc</b> ensemble pour la comparaison classique, ou passez aux liquoreux / au rosé.</div>
-
   <div class="stage">
-    <div class="flows" id="flows"></div>
+    <div class="chart" id="chart"></div>
     <aside class="panel" id="panel">
-      <div class="empty" id="empty" data-fr="Choisissez une étape pour lire ce qui s’y passe, pourquoi c’est important,&lt;br&gt;et son nom en anglais." data-en="Select a step in the flow to read what happens, why it matters,&lt;br&gt;and its French name.">Choisissez une étape pour lire ce qui s’y passe, pourquoi c’est important,<br>et son nom en anglais.</div>
+      <button class="close" id="close" aria-label="Fermer">×</button>
+      <div class="empty" id="empty" data-fr="Choisissez un bloc de l’organigramme pour lire ce qui s’y passe et pourquoi c’est important." data-en="Pick a block in the chart to read what happens there and why it matters.">Choisissez un bloc de l’organigramme pour lire ce qui s’y passe et pourquoi c’est important.</div>
       <div id="detail" style="display:none"></div>
     </aside>
   </div>
-
-  <!-- PROSE -->
-  <section class="prose">
-    <h2 data-fr="Les mots du vigneron" data-en="In the winemaker&#x27;s words">Les mots du vigneron</h2>
-    <details class="acc red"><summary data-fr="Le vin rouge" data-en="Making Red Wine">Le vin rouge</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;Après la vendange, les raisins sont égrappés et triés — à la main ou à la machine — pour écarter les fruits
-        indésirables et les débris. Les baies sont ensuite foulées et le plus souvent éraflées. On peut alors ajouter
-        un peu de &lt;span class=&#x27;g&#x27; data-g=&#x27;sulphur&#x27;&gt;soufre&lt;/span&gt; pour éviter que le &lt;span class=&#x27;g&#x27; data-g=&#x27;must&#x27;&gt;moût&lt;/span&gt; ne s’oxyde trop tôt ; celui-ci est
-        ensuite pompé dans des cuves en inox ou des cuves en bois (&lt;span class=&#x27;g&#x27; data-g=&#x27;foudres&#x27;&gt;foudres&lt;/span&gt;).&lt;/p&gt;
-        &lt;p&gt;Pour le vin rouge, macération et fermentation alcoolique se font &lt;b&gt;ensemble&lt;/b&gt;, dans la même cuve : c’est
-        la &lt;span class=&#x27;g&#x27; data-g=&#x27;cuvaison&#x27;&gt;cuvaison&lt;/span&gt;. Pendant quelques jours à quelques semaines, le chapeau de marc reste au contact du
-        jus, par &lt;span class=&#x27;g&#x27; data-g=&#x27;pigeage&#x27;&gt;pigeage&lt;/span&gt; ou par &lt;span class=&#x27;g&#x27; data-g=&#x27;remontage&#x27;&gt;remontage&lt;/span&gt;, pour extraire couleur et tanins. À la fin de
-        la fermentation, le &lt;span class=&#x27;g&#x27; data-g=&#x27;vin de goutte&#x27;&gt;vin de goutte&lt;/span&gt; est écoulé et le &lt;span class=&#x27;g&#x27; data-g=&#x27;marc&#x27;&gt;marc&lt;/span&gt; restant est pressé pour
-        donner le &lt;span class=&#x27;g&#x27; data-g=&#x27;vin de presse&#x27;&gt;vin de presse&lt;/span&gt;, réassemblé ou non.&lt;/p&gt;
-        &lt;p&gt;Le vin repose ensuite pendant que la &lt;span class=&#x27;g&#x27; data-g=&#x27;malolactic fermentation&#x27;&gt;fermentation malolactique&lt;/span&gt; assouplit son
-        acidité. Un &lt;span class=&#x27;g&#x27; data-g=&#x27;vin de garde&#x27;&gt;vin de garde&lt;/span&gt; peut être élevé en barrique (&lt;span class=&#x27;g&#x27; data-g=&#x27;élevage&#x27;&gt;élevage&lt;/span&gt;) jusqu’à environ
-        24 mois avant d’être collé — souvent au blanc d’œuf (&lt;span class=&#x27;g&#x27; data-g=&#x27;collage&#x27;&gt;collage&lt;/span&gt;) — et/ou filtré, puis mis en bouteille.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;After the harvest, the grapes are separated from the stalks and sorted — manually or mechanically — to
-        remove unwanted fruit and other material. The fruit is then crushed and usually destemmed. At that point a
-        little &lt;span class=&quot;g&quot;&gt;sulphur&lt;/span&gt; may be added to prevent early oxidation of the &lt;span class=&quot;g&quot;&gt;must&lt;/span&gt;,
-        which is then pumped into stainless-steel tanks or wooden vats (&lt;span class=&quot;g&quot;&gt;foudres&lt;/span&gt;).&lt;/p&gt;
-        &lt;p&gt;For red wine, skin contact and alcoholic fermentation happen &lt;b&gt;together&lt;/b&gt; in the same vat — a stage the
-        French call &lt;span class=&quot;g&quot;&gt;cuvaison&lt;/span&gt;. Over several days to a few weeks the cap of skins is kept in
-        contact with the juice, by &lt;span class=&quot;g&quot;&gt;pigeage&lt;/span&gt; (punching down) or &lt;span class=&quot;g&quot;&gt;remontage&lt;/span&gt;
-        (pumping over), to draw out colour and tannin. When fermentation finishes, the free-run
-        &lt;span class=&quot;g&quot;&gt;vin de goutte&lt;/span&gt; is run off and the leftover &lt;span class=&quot;g&quot;&gt;marc&lt;/span&gt; is pressed to yield
-        &lt;span class=&quot;g&quot;&gt;vin de presse&lt;/span&gt;, which may or may not be blended back.&lt;/p&gt;
-        &lt;p&gt;The wine then rests while &lt;span class=&quot;g&quot;&gt;malolactic fermentation&lt;/span&gt; softens its acidity. A
-        &lt;span class=&quot;g&quot;&gt;vin de garde&lt;/span&gt; may be barrel-aged (&lt;span class=&quot;g&quot;&gt;élevage&lt;/span&gt;) for up to about 24 months
-        before it is fined — often with egg white (&lt;span class=&quot;g&quot;&gt;collage&lt;/span&gt;) — and/or filtered, then bottled.&lt;/p&gt;
-      ">
-        <p>Après la vendange, les raisins sont égrappés et triés — à la main ou à la machine — pour écarter les fruits
-        indésirables et les débris. Les baies sont ensuite foulées et le plus souvent éraflées. On peut alors ajouter
-        un peu de <span class='g' data-g='sulphur'>soufre</span> pour éviter que le <span class='g' data-g='must'>moût</span> ne s’oxyde trop tôt ; celui-ci est
-        ensuite pompé dans des cuves en inox ou des cuves en bois (<span class='g' data-g='foudres'>foudres</span>).</p>
-        <p>Pour le vin rouge, macération et fermentation alcoolique se font <b>ensemble</b>, dans la même cuve : c’est
-        la <span class='g' data-g='cuvaison'>cuvaison</span>. Pendant quelques jours à quelques semaines, le chapeau de marc reste au contact du
-        jus, par <span class='g' data-g='pigeage'>pigeage</span> ou par <span class='g' data-g='remontage'>remontage</span>, pour extraire couleur et tanins. À la fin de
-        la fermentation, le <span class='g' data-g='vin de goutte'>vin de goutte</span> est écoulé et le <span class='g' data-g='marc'>marc</span> restant est pressé pour
-        donner le <span class='g' data-g='vin de presse'>vin de presse</span>, réassemblé ou non.</p>
-        <p>Le vin repose ensuite pendant que la <span class='g' data-g='malolactic fermentation'>fermentation malolactique</span> assouplit son
-        acidité. Un <span class='g' data-g='vin de garde'>vin de garde</span> peut être élevé en barrique (<span class='g' data-g='élevage'>élevage</span>) jusqu’à environ
-        24 mois avant d’être collé — souvent au blanc d’œuf (<span class='g' data-g='collage'>collage</span>) — et/ou filtré, puis mis en bouteille.</p>
-      </div>
-    </details>
-    <details class="acc white"><summary data-fr="Le vin blanc" data-en="Making White Wine">Le vin blanc</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;L’immense variété des vins blancs reflète autant de vinifications, chacune adaptée à un vin. La vinification
-        en blanc diffère du rouge à plusieurs étapes — avant tout, les pellicules sont rarement
-        &lt;span class=&#x27;g&#x27; data-g=&#x27;macerated&#x27;&gt;mises à macérer&lt;/span&gt; avec le jus. Les raisins sont en général pressés tout de suite et seul le jus
-        est mis à fermenter.&lt;/p&gt;
-        &lt;p&gt;Après le pressurage, le jus trouble est laissé au repos pour que les matières solides se déposent — c’est
-        le &lt;span class=&#x27;g&#x27; data-g=&#x27;débourbage&#x27;&gt;débourbage&lt;/span&gt;. La fermentation se fait ensuite plus au frais que pour le rouge, pour protéger
-        les arômes délicats. La plupart des blancs ne sont pas élevés en barrique, sauf certains grands vins — les grands
-        crus de Bourgogne, les crus classés de Bordeaux. La &lt;span class=&#x27;g&#x27; data-g=&#x27;malolactic fermentation&#x27;&gt;fermentation malolactique&lt;/span&gt; n’est
-        pas automatique pour les blancs, mais elle est de plus en plus pratiquée pour les grands vins. Un dernier collage
-        (souvent à la &lt;span class=&#x27;g&#x27; data-g=&#x27;bentonite&#x27;&gt;bentonite&lt;/span&gt;) et une clarification précèdent la mise en bouteille.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;The huge variety of white wines reflects many different vinifications, each adapted to a particular wine.
-        White winemaking differs from red at several stages — above all, the skins are rarely
-        &lt;span class=&quot;g&quot;&gt;macerated&lt;/span&gt; with the juice. Instead the grapes are usually pressed straight away and only
-        the juice is fermented.&lt;/p&gt;
-        &lt;p&gt;After pressing, the cloudy juice is left to settle so the solids drop out — a clarification step called
-        &lt;span class=&quot;g&quot;&gt;débourbage&lt;/span&gt;. Fermentation then runs cooler than for red, to protect delicate aromas.
-        Most whites are not barrel-aged, though some Grands Vins — the grands crus of Burgundy, the classified wines of
-        Bordeaux — are raised in oak. &lt;span class=&quot;g&quot;&gt;Malolactic fermentation&lt;/span&gt; is not automatic for white wine but
-        is increasingly used for the Grands Vins. A final fining (often with &lt;span class=&quot;g&quot;&gt;bentonite&lt;/span&gt;) and
-        clarification precede bottling.&lt;/p&gt;
-      ">
-        <p>L’immense variété des vins blancs reflète autant de vinifications, chacune adaptée à un vin. La vinification
-        en blanc diffère du rouge à plusieurs étapes — avant tout, les pellicules sont rarement
-        <span class='g' data-g='macerated'>mises à macérer</span> avec le jus. Les raisins sont en général pressés tout de suite et seul le jus
-        est mis à fermenter.</p>
-        <p>Après le pressurage, le jus trouble est laissé au repos pour que les matières solides se déposent — c’est
-        le <span class='g' data-g='débourbage'>débourbage</span>. La fermentation se fait ensuite plus au frais que pour le rouge, pour protéger
-        les arômes délicats. La plupart des blancs ne sont pas élevés en barrique, sauf certains grands vins — les grands
-        crus de Bourgogne, les crus classés de Bordeaux. La <span class='g' data-g='malolactic fermentation'>fermentation malolactique</span> n’est
-        pas automatique pour les blancs, mais elle est de plus en plus pratiquée pour les grands vins. Un dernier collage
-        (souvent à la <span class='g' data-g='bentonite'>bentonite</span>) et une clarification précèdent la mise en bouteille.</p>
-      </div>
-    </details>
-    <details class="acc sweet"><summary data-fr="Les liquoreux &amp; vendanges tardives" data-en="Making Sweet &amp;amp; Late-Harvest Wine">Les liquoreux & vendanges tardives</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;Les vins doux gardent du sucre dans le vin fini : on part de raisins bien plus mûrs et concentrés, puis on
-        arrête la fermentation avant que les levures n’aient consommé tout le sucre. La concentration peut venir du
-        &lt;span class=&#x27;g&#x27; data-g=&#x27;Botrytis cinerea&#x27;&gt;Botrytis cinerea&lt;/span&gt; (pourriture noble), qui flétrit les baies — comme à Sauternes, en
-        Quarts-de-Chaume dans la Loire, en sélection de grains nobles d’Alsace ou à Tokaj —, du séchage sur la souche
-        (&lt;span class=&#x27;g&#x27; data-g=&#x27;passerillage&#x27;&gt;passerillage&lt;/span&gt;) ou du gel (vin de glace, &lt;i&gt;Eiswein&lt;/i&gt;).&lt;/p&gt;
-        &lt;p&gt;La fermentation est arrêtée par le froid, par l’ajout de &lt;span class=&#x27;g&#x27; data-g=&#x27;sulphur&#x27;&gt;dioxyde de soufre&lt;/span&gt; et en éliminant les
-        levures par centrifugation, pasteurisation ou soutirage. Les vins obtenus sont très riches — environ 50 à
-        150 g/L de sucre résiduel. (Une famille voisine, les &lt;i&gt;vins doux naturels&lt;/i&gt; comme le muscat de
-        Beaumes-de-Venise, arrête au contraire la fermentation en ajoutant de l’alcool de raisin : c’est le
-        &lt;span class=&#x27;g&#x27; data-g=&#x27;mutage&#x27;&gt;mutage&lt;/span&gt;.)&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;Sweet wines keep sugar in the finished wine by starting with far riper, more concentrated grapes and then
-        stopping fermentation before the yeast has eaten all the sugar. Concentration can come from
-        &lt;span class=&quot;g&quot;&gt;Botrytis cinerea&lt;/span&gt; (Noble Rot), which shrivels the berries — as in Sauternes, the Loire&#x27;s
-        Quarts-de-Chaume, Alsace Sélection de Grains Nobles, or Tokaji — from drying on the vine
-        (&lt;span class=&quot;g&quot;&gt;passerillage&lt;/span&gt;), or from freezing (ice wine / Eiswein).&lt;/p&gt;
-        &lt;p&gt;Fermentation is halted by chilling, by adding &lt;span class=&quot;g&quot;&gt;sulphur&lt;/span&gt; dioxide, and by removing the
-        yeast through centrifugation, pasteurisation or racking. The resulting wines are extremely rich — roughly
-        50–150 g/L of residual sugar. (A related family, the &lt;i&gt;vins doux naturels&lt;/i&gt; such as Muscat de Beaumes-de-Venise,
-        instead stop fermentation by adding grape spirit — a step called &lt;span class=&quot;g&quot;&gt;mutage&lt;/span&gt;.)&lt;/p&gt;
-      ">
-        <p>Les vins doux gardent du sucre dans le vin fini : on part de raisins bien plus mûrs et concentrés, puis on
-        arrête la fermentation avant que les levures n’aient consommé tout le sucre. La concentration peut venir du
-        <span class='g' data-g='Botrytis cinerea'>Botrytis cinerea</span> (pourriture noble), qui flétrit les baies — comme à Sauternes, en
-        Quarts-de-Chaume dans la Loire, en sélection de grains nobles d’Alsace ou à Tokaj —, du séchage sur la souche
-        (<span class='g' data-g='passerillage'>passerillage</span>) ou du gel (vin de glace, <i>Eiswein</i>).</p>
-        <p>La fermentation est arrêtée par le froid, par l’ajout de <span class='g' data-g='sulphur'>dioxyde de soufre</span> et en éliminant les
-        levures par centrifugation, pasteurisation ou soutirage. Les vins obtenus sont très riches — environ 50 à
-        150 g/L de sucre résiduel. (Une famille voisine, les <i>vins doux naturels</i> comme le muscat de
-        Beaumes-de-Venise, arrête au contraire la fermentation en ajoutant de l’alcool de raisin : c’est le
-        <span class='g' data-g='mutage'>mutage</span>.)</p>
-      </div>
-    </details>
-    <details class="acc rose"><summary data-fr="Le rosé" data-en="Making Rosé">Le rosé</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;Le rosé tient sa couleur d’une courte macération sur les pellicules, et non d’un mélange de rouge et de blanc
-        (interdit pour les vins tranquilles dans l’Union européenne, le champagne étant l’exception notable). Deux
-        méthodes principales : le &lt;b&gt;pressurage direct&lt;/b&gt;, où les raisins noirs sont pressés presque comme des blancs pour
-        une couleur très pâle (le style provençal) ; et la &lt;b&gt;saignée&lt;/b&gt;, où l’on tire un peu de jus rose d’une cuve de
-        rouge après quelques heures de macération, ce qui donne une couleur plus soutenue — et concentre au passage le
-        vin rouge restant. La fermentation et la suite suivent la route du vin blanc.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;Rosé takes its colour from brief skin contact, not from blending red and white (forbidden for still wine in
-        the EU, with Champagne the notable exception). Two main methods: &lt;b&gt;direct press&lt;/b&gt;, where red grapes are
-        pressed almost like whites for a very pale colour (the Provence style); and &lt;b&gt;saignée&lt;/b&gt; (&quot;bleeding&quot;), where a
-        little pink juice is run off a red-wine vat after a few hours of maceration, giving a deeper colour — and
-        incidentally concentrating the red wine left behind. Fermentation and the rest follow the white-wine road.&lt;/p&gt;
-      ">
-        <p>Le rosé tient sa couleur d’une courte macération sur les pellicules, et non d’un mélange de rouge et de blanc
-        (interdit pour les vins tranquilles dans l’Union européenne, le champagne étant l’exception notable). Deux
-        méthodes principales : le <b>pressurage direct</b>, où les raisins noirs sont pressés presque comme des blancs pour
-        une couleur très pâle (le style provençal) ; et la <b>saignée</b>, où l’on tire un peu de jus rose d’une cuve de
-        rouge après quelques heures de macération, ce qui donne une couleur plus soutenue — et concentre au passage le
-        vin rouge restant. La fermentation et la suite suivent la route du vin blanc.</p>
-      </div>
-    </details>
-  </section>
-
-  <!-- GLOSSARY -->
-  <section class="prose">
-    <h2 data-fr="Glossaire" data-en="Glossary">Glossaire</h2>
-    <dl class="glist" id="glossary"></dl>
-  </section>
-
-  <footer data-fr="
-    Édition interactive de &lt;i&gt;« Comment se fait le vin »&lt;/i&gt; · A Quick Glance at French Wine · Christophe A. Paul.&lt;br&gt;
-    Fonctionne entièrement hors ligne — un seul fichier autonome.
-  " data-en="
-    Interactive edition of &lt;i&gt;“How Wine Is Made”&lt;/i&gt; · A Quick Glance at French Wine · Chris Paul.&lt;br&gt;
-    Works fully offline — a single self-contained file.
-  ">
-    Édition interactive de <i>« Comment se fait le vin »</i> · A Quick Glance at French Wine · Christophe A. Paul.<br>
-    Fonctionne entièrement hors ligne — un seul fichier autonome.
-  </footer>
+  <footer><a href="How%20sparkling%20wine%20is%20made.html" data-fr="Champagne &amp; effervescents →" data-en="Champagne &amp; sparkling wines →">Champagne &amp; effervescents →</a></footer>
 </div>
-
 <div id="tip"></div>
 
 <script>
-/* ---------- GLOSSARY DATA ---------- */
-const GLOSS = {
-  "sulphur":["Sulphur (SO₂)","Sulphur dioxide, the winemaker's main antioxidant and antiseptic. A little protects juice and wine from oxidation and stray microbes; ‘natural’ wines aim to use as little as possible."],
-  "must":["Must — <i>moût</i>","Freshly crushed or pressed grape juice, with (for reds) the skins, pulp and pips, before and during fermentation."],
-  "foudres":["Foudre","A large wooden vat (much bigger than a barrel), used for fermenting or ageing without adding much oak flavour."],
-  "cuvaison":["Cuvaison","The red-wine period when juice, skins and pips macerate together <b>while alcoholic fermentation is happening</b> — this is where colour and tannin are extracted."],
-  "pigeage":["Pigeage","‘Punching down’ — pushing the floating cap of skins back into the juice by hand or paddle to keep colour and tannin extracting."],
-  "remontage":["Remontage","‘Pumping over’ — drawing juice from the bottom of the vat and spraying it over the cap of skins; the mechanical equivalent of pigeage."],
-  "vin de goutte":["Vin de goutte","The ‘free-run’ wine that flows out of the vat under its own weight, before pressing. Usually the finest fraction."],
-  "vin de presse":["Vin de presse","The wine squeezed from the leftover skins (the marc) after the free-run has drained. Darker and more tannic; blended back in part, or kept separate."],
-  "marc":["Marc","The solid cake of skins, pips and pulp left after pressing (the ‘pomace’). Can be distilled into the spirit also called <i>marc</i>."],
-  "malolactic fermentation":["Malolactic fermentation — <i>FML</i>","A second, bacterial fermentation that converts sharp malic acid into softer lactic acid. Standard for reds; optional for whites, where it adds a rounder, ‘buttery’ note."],
-  "malolactique":["Malolactic fermentation","See <i>malolactic fermentation</i>: bacteria convert sharp malic acid into softer lactic acid, rounding the wine."],
-  "macerated":["Maceration","Steeping the juice on the grape skins to extract colour, tannin and flavour. Long for reds, brief or skipped for whites, short for rosés."],
-  "débourbage":["Débourbage","Settling freshly pressed white juice so the coarse solids (‘bourbes’) drop out and clean juice can be racked off before fermentation."],
-  "élevage":["Élevage","Literally ‘raising’ — the ageing/maturation of the wine after fermentation, in barrel, foudre or tank, until it is ready to bottle."],
-  "collage":["Collage — fining","Adding a fining agent (egg white, bentonite clay, gelatine…) that binds to haze and harsh particles and drags them to the bottom, clarifying and softening the wine."],
-  "bentonite":["Bentonite","A natural clay used to fine white wines: it grabs unstable proteins that would otherwise cloud the wine, then settles out."],
-  "vin de garde":["Vin de garde","A wine built to age — with the structure (tannin, acidity, concentration) to improve over years in bottle, as opposed to an early-drinking wine."],
-  "Botrytis cinerea":["Botrytis cinerea — Noble Rot","A benign fungus that, in the right damp-then-dry autumn, shrivels grapes and concentrates their sugar and flavour — the secret of Sauternes, Tokaji and the great sweet wines."],
-  "passerillage":["Passerillage","Drying the grapes to concentrate sugar — left on the vine past ripeness, or on straw mats — without Noble Rot. The basis of many <i>vins de paille</i>."],
-  "mutage":["Mutage","Stopping fermentation by adding neutral grape spirit; it kills the yeast while sugar remains, making fortified <i>vins doux naturels</i> and Port-style wines."],
-  "grand vin":["Grand Vin","A producer's top wine — given the ripest fruit and the most careful (and slowest) élevage."]
+/* ================= SYMBOLS (48×48, single colour = currentColor) ================= */
+const SW = 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+const ICO = {
+  // secateurs cutting a bunch
+  harvest:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 15V9c0-3 4-5 9-4" stroke-width="2.2"/>
+    <g fill="currentColor"><circle cx="9" cy="20" r="3.8"/><circle cx="17" cy="20" r="3.8"/><circle cx="5.5" cy="27.5" r="3.6" opacity=".8"/><circle cx="13" cy="27.5" r="3.8"/><circle cx="21" cy="27.5" r="3.6" opacity=".8"/><circle cx="9" cy="35" r="3.8"/><circle cx="17" cy="35" r="3.8"/><circle cx="13" cy="42" r="3.6"/></g>
+    <path ${SW} d="M33 22C30 15 30 9 34 4" stroke-width="3"/><path ${SW} d="M33 22c3-5 7-8 12-8" stroke-width="3"/>
+    <path ${SW} d="M33 22l-6 21M33 22l9 20" stroke-width="3.6"/><path ${SW} d="M30 33l3 2 3-2 3 2" stroke-width="1.8" opacity=".7"/><circle cx="33" cy="22" r="2" fill="currentColor"/></svg>`,
+  // harvest basket with bunches
+  hand:`<svg viewBox="0 0 48 48"><g fill="currentColor" opacity=".75"><circle cx="17" cy="15" r="4"/><circle cx="25" cy="12" r="4"/><circle cx="32" cy="16" r="4"/><circle cx="21" cy="19" r="3.5"/><circle cx="29" cy="20" r="3.5"/></g>
+    <path ${SW} d="M7 22h34l-4 19a4 4 0 0 1-4 3H15a4 4 0 0 1-4-3z"/><path ${SW} d="M9 22c3-12 27-12 30 0" opacity=".9"/><path ${SW} d="M17 29l1 10M24 29v10M31 29l-1 10" stroke-width="2" opacity=".6"/></svg>`,
+  // straddle harvester over a vine row
+  machine:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 41V22q0-6 6-6h22q6 0 6 6v19" stroke-width="3"/><path ${SW} d="M27 16V7h11v9"/><path ${SW} d="M30 10h5" stroke-width="2"/>
+    <circle cx="7" cy="41" r="3.6" fill="currentColor"/><circle cx="41" cy="41" r="3.6" fill="currentColor"/>
+    <path ${SW} d="M24 44V25" stroke-width="2.2"/><path d="M24 29c-4-3-7-1-7 2 4 1 6 0 7-2zM24 34c4-3 7-1 7 2-4 1-6 0-7-2z" fill="currentColor" opacity=".75"/>
+    <path ${SW} d="M14 26q-2 4 0 8M34 26q2 4 0 8" stroke-width="2" opacity=".7"/></svg>`,
+  // sorting table: berries on a belt, one rejected
+  sort:`<svg viewBox="0 0 48 48"><rect x="4" y="26" width="32" height="7" rx="3.5" ${SW}/><circle cx="8" cy="29.5" r="1.4" fill="currentColor"/><circle cx="32" cy="29.5" r="1.4" fill="currentColor"/>
+    <g fill="currentColor"><circle cx="11" cy="21" r="3.4"/><circle cx="19" cy="21" r="3.4"/><circle cx="27" cy="21" r="3.4"/></g>
+    <path ${SW} d="M13 11l4 4 8-8" stroke-width="2.8"/><circle cx="42" cy="40" r="3.4" fill="currentColor" opacity=".5"/><path ${SW} d="M37 25q5 3 5 10" stroke-width="2" stroke-dasharray="2 3"/>
+    <path ${SW} d="M10 33l-2 11M30 33l2 11" stroke-width="2"/></svg>`,
+  // destemming: stalk with berries dropping off
+  destem:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4v18M24 10l-9 7M24 10l9 7M24 16l-6 6M24 16l6 6"/>
+    <g fill="currentColor"><circle cx="13" cy="31" r="3.6"/><circle cx="23" cy="34" r="3.6"/><circle cx="34" cy="31" r="3.6"/><circle cx="18" cy="42" r="3.6"/><circle cx="29" cy="42" r="3.6"/></g>
+    <path ${SW} d="M13 22v3M34 22v3M23 26v3" stroke-width="2" opacity=".6"/></svg>`,
+  // whole bunch with intact stalk and leaf
+  whole:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4v9"/><path d="M24 8c5-5 13-4 16 0-5 3-11 4-16 0z" fill="currentColor" opacity=".55"/>
+    <g fill="currentColor"><circle cx="17" cy="17" r="4.2"/><circle cx="26" cy="16" r="4.2"/><circle cx="34" cy="18" r="4.2" opacity=".8"/><circle cx="13" cy="25.5" r="4.2"/><circle cx="22" cy="25" r="4.2"/><circle cx="31" cy="26" r="4.2"/><circle cx="17" cy="34" r="4.2"/><circle cx="26" cy="34" r="4.2"/><circle cx="21.5" cy="42" r="4.2"/></g></svg>`,
+  // vat: cap on top, bubbles, circulation
+  vat:`<svg viewBox="0 0 48 48"><path ${SW} d="M9 12h30v26a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z"/>
+    <path d="M9 14h30v7c-5 2-10-1-15 1s-10 0-15-1z" fill="currentColor" opacity=".6"/>
+    <g fill="currentColor" opacity=".8"><circle cx="17" cy="37" r="2"/><circle cx="25" cy="31" r="1.7"/><circle cx="31" cy="38" r="2.2"/><circle cx="21" cy="27" r="1.3"/></g>
+    <path ${SW} d="M14 6c6-3 14-3 20 0" stroke-width="2"/><path ${SW} d="M31 3l3 3-4 2" stroke-width="2"/></svg>`,
+  // pigeage: plunger pushing the cap down
+  pigeage:`<svg viewBox="0 0 48 48"><path ${SW} d="M9 20h30v18a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z"/><path d="M9 22h30v6c-5 1-10-1-15 0s-10 1-15 0z" fill="currentColor" opacity=".55"/>
+    <path ${SW} d="M24 3v22" stroke-width="3"/><path ${SW} d="M16 25h16" stroke-width="3.4"/><path ${SW} d="M33 6v9M30 12l3 3 3-3" stroke-width="2"/></svg>`,
+  // remontage: juice drawn from bottom and sprayed on top
+  remontage:`<svg viewBox="0 0 48 48"><path ${SW} d="M6 20h26v18a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/><path d="M6 22h26v6c-4 1-9-1-13 0s-9 1-13 0z" fill="currentColor" opacity=".55"/>
+    <path ${SW} d="M32 40h8V9H21v6"/><path ${SW} d="M37 22l3-3 3 3" stroke-width="2"/>
+    <g fill="currentColor"><circle cx="17" cy="18" r="1.4"/><circle cx="21" cy="19" r="1.4"/><circle cx="25" cy="18" r="1.4"/></g></svg>`,
+  // thermometer
+  thermo:`<svg viewBox="0 0 48 48"><path ${SW} d="M19 9a5 5 0 0 1 10 0v19a9 9 0 1 1-10 0z"/><circle cx="24" cy="35" r="5" fill="currentColor"/><rect x="22" y="15" width="4" height="18" rx="2" fill="currentColor"/>
+    <path ${SW} d="M33 13h5M33 20h4M33 27h5" stroke-width="2" opacity=".7"/></svg>`,
+  // running off: vat tap pouring
+  ecoulage:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 5h24v24a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z"/><path d="M8 12h24v15a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="currentColor" opacity=".45"/>
+    <path ${SW} d="M32 25h7v4"/><path ${SW} d="M37 22h4" stroke-width="2.2"/><path d="M39 32c2 3 2.6 5 2.6 6.3a2.6 2.6 0 0 1-5.2 0c0-1.3.6-3.3 2.6-6.3z" fill="currentColor"/>
+    <path ${SW} d="M30 44h16" stroke-width="2"/></svg>`,
+  // a single drop: free-run wine (« goutte »)
+  goutte:`<svg viewBox="0 0 48 48"><path d="M24 5c8 11 13 19 13 25a13 13 0 0 1-26 0c0-6 5-14 13-25z" fill="currentColor"/>
+    <path d="M18 31a6 6 0 0 0 5 6" fill="none" stroke="var(--w)" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>`,
+  // basket press
+  press:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 3v10"/><path ${SW} d="M17 4h14" stroke-width="3"/><rect x="12" y="13" width="24" height="5" rx="2" fill="currentColor"/>
+    <rect x="10" y="20" width="28" height="20" rx="2" ${SW}/><path ${SW} d="M16 22v16M22 22v16M28 22v16M34 22v16" stroke-width="2"/><path ${SW} d="M6 44h36"/></svg>`,
+  // blending: two streams into one glass
+  blend:`<svg viewBox="0 0 48 48"><path d="M9 3c3 4 4.5 6.5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5 1.5-4 4.5-8zM39 3c3 4 4.5 6.5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5 1.5-4 4.5-8z" fill="currentColor"/>
+    <path ${SW} d="M12 18q4 4 9 5M36 18q-4 4-9 5" stroke-width="2.2" stroke-dasharray="2.5 3"/>
+    <path ${SW} d="M14 24h20l-2 7a8 8 0 0 1-16 0z"/><path d="M15 26.5h18l-1.2 4.5a7 7 0 0 1-15.6 0z" fill="currentColor" opacity=".55"/><path ${SW} d="M24 39v5M17 44h14"/></svg>`,
+  // malolactic: flask with bacteria
+  malo:`<svg viewBox="0 0 48 48"><path ${SW} d="M19 4h10M20 4v12L9 37a5 5 0 0 0 4.5 7h21A5 5 0 0 0 39 37L28 16V4"/>
+    <path d="M14.5 30h19l4 7.3A3 3 0 0 1 34.8 42H13.2a3 3 0 0 1-2.7-4.7z" fill="currentColor" opacity=".45"/>
+    <g fill="currentColor"><rect x="16" y="33" width="7" height="3" rx="1.5" transform="rotate(-20 19.5 34.5)"/><rect x="26" y="36" width="7" height="3" rx="1.5" transform="rotate(25 29.5 37.5)"/><rect x="21" y="25" width="6" height="2.6" rx="1.3"/></g></svg>`,
+  // hourglass: time / élevage
+  hourglass:`<svg viewBox="0 0 48 48"><path ${SW} d="M12 4h24M12 44h24"/><path ${SW} d="M15 4c0 12 18 12 18 20S15 32 15 44M33 4c0 12-18 12-18 20s18 8 18 20"/>
+    <path d="M19 11h10c-1 4-4 6-5 7-1-1-4-3-5-7zM17 42c1-5 5-8 7-9 2 1 6 4 7 9z" fill="currentColor" opacity=".7"/></svg>`,
+  // barrique lying on its stand
+  barrique:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 13q17-5 34 0 4 11 0 22-17 5-34 0-4-11 0-22z"/><path ${SW} d="M14 11.5q-2.5 12.5 0 25M34 11.5q2.5 12.5 0 25" stroke-width="2.2"/>
+    <path ${SW} d="M6 20q18 3 36 0M6 28q18 3 36 0" stroke-width="1.6" opacity=".45"/><circle cx="24" cy="12" r="1.8" fill="currentColor"/>
+    <path ${SW} d="M12 37l-3 7M36 37l3 7M8 44h32" stroke-width="2.2"/></svg>`,
+  // foudre: big cask seen from the front
+  foudre:`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="22" rx="17" ry="16" ${SW}/><ellipse cx="24" cy="22" rx="12.5" ry="11.5" ${SW} stroke-width="1.6" opacity=".5"/>
+    <path ${SW} d="M13 22h22M24 11v22" stroke-width="1.4" opacity=".35"/><rect x="19" y="24" width="10" height="8" rx="2" fill="currentColor" opacity=".75"/>
+    <path ${SW} d="M24 38v2M10 44h28M14 38l-2 6M34 38l2 6" stroke-width="2.2"/></svg>`,
+  // stainless / concrete tank
+  cuve:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 12l11-8 11 8v26H13z"/><path ${SW} d="M13 12h22"/><rect x="19" y="20" width="10" height="8" rx="4" ${SW} stroke-width="2"/>
+    <path ${SW} d="M17 15v20" stroke-width="1.6" opacity=".5"/><path ${SW} d="M15 38l-2 6M33 38l2 6M24 38v4"/><path ${SW} d="M35 33h4" stroke-width="2.2"/></svg>`,
+  // clarity: glass, clear top, deposit at bottom
+  clarify:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 5h22l-2 15a9 9 0 0 1-18 0z"/><path d="M14.6 14h18.8l-.8 6a8.6 8.6 0 0 1-17.2 0z" fill="currentColor" opacity=".55"/>
+    <path ${SW} d="M24 29v12M16 43h16"/><path d="M33 3l1.4 3 3 1.2-3 1.3L33 11l-1.3-2.5-3-1.3 3-1.2z" fill="currentColor"/></svg>`,
+  // fining: egg white into the wine
+  egg:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4c7 0 12 9 12 16a12 12 0 0 1-24 0c0-7 5-16 12-16z"/><path ${SW} d="M17 18l4 3 3-4 3 4 4-3" stroke-width="2"/>
+    <g fill="currentColor"><circle cx="18" cy="38" r="1.8"/><circle cx="24" cy="41" r="2"/><circle cx="30" cy="38" r="1.8"/><circle cx="24" cy="45" r="1.4" opacity=".6"/></g></svg>`,
+  // filter funnel
+  filter:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 7h34L28 24v14l-8 4V24z"/><path ${SW} d="M12 13h24" stroke-width="2" opacity=".55"/><path d="M24 40c2.4 3.2 2.4 6 0 6s-2.4-2.8 0-6z" fill="currentColor"/></svg>`,
+  // bottle with cork going in
+  bottle:`<svg viewBox="0 0 48 48"><rect x="20" y="2" width="8" height="7" rx="1.5" fill="currentColor"/><path ${SW} d="M30 3l3-1M30 7l3 1" stroke-width="1.8" opacity=".7"/>
+    <path ${SW} d="M20 11h8v6c0 3 6 5 6 12v13a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V29c0-7 6-9 6-12z"/><rect x="15.5" y="29" width="17" height="10" rx="1" fill="currentColor" opacity=".55"/></svg>`,
+  // débourbage: juice settling, clear juice racked off
+  settle:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 6h24v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M9.3 33h21.4v7a2.7 2.7 0 0 1-2.7 2.7H12a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".7"/>
+    <g fill="currentColor" opacity=".6"><circle cx="15" cy="22" r="1.4"/><circle cx="24" cy="26" r="1.4"/><circle cx="19" cy="29" r="1.2"/></g>
+    <path ${SW} d="M32 18h9v14"/><path ${SW} d="M37.5 28l3.5 4 3.5-4" stroke-width="2.2"/><path ${SW} d="M11 12h18" stroke-width="1.6" opacity=".45"/></svg>`,
+  // fermentation in tank: rising bubbles
+  ferment:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 10h28v28a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M11.3 18h25.4v20a4.7 4.7 0 0 1-4.7 4.7H16a4.7 4.7 0 0 1-4.7-4.7z" fill="currentColor" opacity=".35"/>
+    <g fill="currentColor"><circle cx="18" cy="36" r="2.3"/><circle cx="28" cy="33" r="2"/><circle cx="22" cy="27" r="1.7"/><circle cx="31" cy="23" r="1.4"/><circle cx="17" cy="22" r="1.2"/></g>
+    <path ${SW} d="M18 6q2-3 0-5M24 6q2-3 0-5M30 6q2-3 0-5" stroke-width="2" opacity=".7"/></svg>`,
+  // malolactic blocked: flask struck through
+  malono:`<svg viewBox="0 0 48 48"><path ${SW} d="M19 4h10M20 4v12L9 37a5 5 0 0 0 4.5 7h21A5 5 0 0 0 39 37L28 16V4" opacity=".55"/>
+    <path d="M14.5 30h19l4 7.3A3 3 0 0 1 34.8 42H13.2a3 3 0 0 1-2.7-4.7z" fill="currentColor" opacity=".3"/><path ${SW} d="M7 41L41 7" stroke-width="3.6"/></svg>`,
+  // bâtonnage: stick stirring the lees in a barrel
+  baton:`<svg viewBox="0 0 48 48"><path ${SW} d="M6 20q16-5 32 0 4 10 0 20-16 5-32 0-4-10 0-20z"/><path ${SW} d="M12 18.5q-2.5 11.5 0 23M32 18.5q2.5 11.5 0 23" stroke-width="2" opacity=".6"/>
+    <path d="M7 34q15 4 30 0l-1 5q-14 4-28 0z" fill="currentColor" opacity=".6"/><path ${SW} d="M30 3L21 34" stroke-width="3.2"/><path ${SW} d="M16 30q5 5 11 1" stroke-width="2"/><path ${SW} d="M38 8q5 3 4 9" stroke-width="2"/><path ${SW} d="M40 15l2 2.5 2.5-2" stroke-width="2"/></svg>`,
+  // cold: snowflake
+  cold:`<svg viewBox="0 0 48 48"><g ${SW}><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 7l6 5 6-5M18 41l6-5 6 5M6 21l8-1-3-7M42 27l-8 1 3 7M6 27l8 1-3 7M42 21l-8-1 3-7" stroke-width="2.2"/></g></svg>`,
+  // bentonite: clay grabbing particles, settling
+  clay:`<svg viewBox="0 0 48 48"><path ${SW} d="M12 4h24M14 4v34a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V4"/><path d="M15.3 34h17.4v4a4.7 4.7 0 0 1-4.7 4.7h-8a4.7 4.7 0 0 1-4.7-4.7z" fill="currentColor" opacity=".7"/>
+    <g fill="currentColor"><circle cx="20" cy="13" r="1.6" opacity=".5"/><circle cx="28" cy="16" r="1.6" opacity=".5"/><circle cx="22" cy="21" r="2.2"/><circle cx="27" cy="26" r="2.2"/><circle cx="20" cy="29" r="1.8"/></g><path ${SW} d="M24 9v4M21 11l3 3 3-3" stroke-width="1.8" opacity=".7"/></svg>`,
+  // noble rot: shrivelled berries with spores
+  botrytis:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4v8" stroke-width="2.2"/><g fill="currentColor"><path d="M15 13q4-2 6 1t-1 6q-4 2-6-1t1-6z"/><path d="M27 12q5 0 6 4t-3 6q-5 1-6-3t3-7z"/><path d="M11 23q4-1 6 2t-1 6q-4 2-6-2t1-6z"/><path d="M22 23q5-1 6 3t-2 6q-5 1-6-3t2-6z" opacity=".8"/><path d="M32 23q4 0 5 4t-3 5q-4 1-5-3t3-6z"/><path d="M16 33q4-1 6 2t-2 6q-4 1-5-2t1-6z"/><path d="M27 33q4 0 5 3t-2 6q-4 1-5-3t2-6z"/></g>
+    <g fill="currentColor" opacity=".55"><circle cx="8" cy="15" r="1"/><circle cx="40" cy="14" r="1"/><circle cx="42" cy="30" r="1"/><circle cx="6" cy="34" r="1"/><circle cx="37" cy="40" r="1"/><circle cx="11" cy="42" r="1"/><circle cx="35" cy="8" r="1"/></g></svg>`,
+  // passerillage: sun over drying grapes
+  sun:`<svg viewBox="0 0 48 48"><circle cx="36" cy="12" r="5.5" fill="currentColor"/><g ${SW} stroke-width="2"><path d="M36 2v2.5M36 19.5V22M26 12h2.5M43.5 12H46M29 5l1.8 1.8M41.2 17.2L43 19M29 19l1.8-1.8M41.2 6.8L43 5"/></g>
+    <path ${SW} d="M17 12v6" stroke-width="2.2"/><g fill="currentColor"><path d="M12 19q4-2 6 1t-1 5q-4 2-6-1t1-5z"/><path d="M20 19q4-1 5 2t-2 5q-4 1-5-2t2-5z"/><path d="M8 27q4-1 5 2t-1 5q-4 2-5-2t1-5z"/><path d="M16 27q4-1 5 2t-1 5q-4 1-5-2t1-5z"/><path d="M24 27q4-1 5 2t-2 5q-4 1-5-2t2-5z" opacity=".8"/><path d="M12 35q4-1 5 2t-1 5q-4 1-5-2t1-5z"/><path d="M20 35q4-1 5 2t-2 5q-4 1-5-2t2-5z"/></g>
+    <path ${SW} d="M30 44h16M33 40h10" stroke-width="2" opacity=".55"/></svg>`,
+  // ice wine: frozen bunch
+  ice:`<svg viewBox="0 0 48 48"><path ${SW} d="M15 6v6" stroke-width="2.2"/><g fill="currentColor"><circle cx="10" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><circle cx="6" cy="24" r="3.6" opacity=".8"/><circle cx="14.5" cy="24" r="4"/><circle cx="23" cy="24" r="3.6" opacity=".8"/><circle cx="10" cy="32" r="4"/><circle cx="19" cy="32" r="4"/><circle cx="14.5" cy="40" r="3.8"/></g>
+    <g ${SW} stroke-width="2.2"><path d="M37 14v26M25.7 20.5l22.6 13M25.7 33.5l22.6-13"/><path d="M33.5 16.5l3.5 3 3.5-3M33.5 37.5l3.5-3 3.5 3"/></g></svg>`,
+  // successive pickings: bunch circled by repeat arrows
+  tries:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 18A16 16 0 0 1 38 14"/><path ${SW} d="M38 30A16 16 0 0 1 10 34"/><path ${SW} d="M33 9l5 5-6 3M15 39l-5-5 6-3" stroke-width="2.4"/>
+    <g fill="currentColor"><circle cx="20" cy="20" r="3.4"/><circle cx="28" cy="20" r="3.4"/><circle cx="16.5" cy="27" r="3.2" opacity=".75"/><circle cx="24" cy="27" r="3.4"/><circle cx="31.5" cy="27" r="3.2" opacity=".75"/><circle cx="20" cy="34" r="3.2"/><circle cx="28" cy="34" r="3.2"/></g></svg>`,
+  // mutage: spirit poured into the fermenting wine
+  mutage:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 22h24v18a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M9.3 28h21.4v12a2.7 2.7 0 0 1-2.7 2.7H12a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".45"/>
+    <g transform="rotate(35 36 12)"><rect x="32" y="2" width="8" height="5" rx="1" fill="currentColor"/><path ${SW} d="M33 7h6v4c0 2 4 3 4 8v6a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-6c0-5 4-6 4-8z"/></g>
+    <path d="M26 16c1.8 2.5 2.3 4 2.3 5a2.3 2.3 0 0 1-4.6 0c0-1 .5-2.5 2.3-5z" fill="currentColor"/><path ${SW} d="M14 33h0M20 36h0" stroke-width="3"/></svg>`,
+  // oxidative ageing: demijohn in the sun
+  oxy:`<svg viewBox="0 0 48 48"><circle cx="39" cy="9" r="4.5" fill="currentColor"/><g ${SW} stroke-width="1.8"><path d="M39 1v2M39 15v2M31 9h2M45 9h2M33.3 3.3l1.4 1.4M43.3 13.3l1.4 1.4M33.3 14.7l1.4-1.4"/></g>
+    <rect x="16" y="4" width="8" height="5" rx="1.5" fill="currentColor"/><path ${SW} d="M17 9h6v5c8 2 13 8 13 16 0 9-7 14-16 14S4 39 4 30c0-8 5-14 13-16z"/>
+    <path d="M6.5 28h27c.3 1 .5 1.8.5 2 0 7.5-6 12-14 12S6 37.5 6 30c0-.2.2-1 .5-2z" fill="currentColor" opacity=".55"/><path ${SW} d="M12 20q-4 4-4 8" stroke-width="1.8" opacity=".5"/></svg>`,
+  // short maceration: clock over skins
+  clock:`<svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="16" ${SW}/><path ${SW} d="M24 11v10l7 4"/><g fill="currentColor"><circle cx="24" cy="6.5" r="1.3"/><circle cx="38.5" cy="21" r="1.3"/><circle cx="9.5" cy="21" r="1.3"/></g>
+    <g fill="currentColor" opacity=".75"><circle cx="13" cy="42" r="3.2"/><circle cx="21" cy="43" r="3.2"/><circle cx="29" cy="43" r="3.2"/><circle cx="37" cy="42" r="3.2"/></g></svg>`,
+  // stopping by cold: tank with snowflake
+  stopcold:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 6h24v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><g ${SW} stroke-width="2"><path d="M20 15v20M11.3 20l17.4 10M11.3 30l17.4-10"/></g>
+    <path ${SW} d="M38 8v20" stroke-width="2.4"/><path ${SW} d="M34 24l4 5 4-5" stroke-width="2.2"/><path ${SW} d="M35 8h6" stroke-width="2.2"/></svg>`
 };
 
-/* ---------- STEP DATA ---------- */
-const S = {
-  red:{ label:"Red Wine", cls:"red", steps:[
-    {t:"Harvesting", fr:"Vendange", sub:"Hand- or machine-picked", ph:"Step 1",
-     html:"<p>Grapes are picked either <b>by hand</b> — gentler, and the only option on steep or terraced slopes — or <b>by machine</b>, which is faster and cheaper. Hand-picking allows a first selection of healthy bunches right in the vineyard.</p>",
-     why:"<b>Why it matters:</b> picking date and method set the sugar, acidity and health of the fruit — everything downstream depends on it."},
-    {t:"Sorting", fr:"Triage", sub:"Removing unripe or rotten fruit", ph:"Step 2",
-     html:"<p>On a <b>sorting table</b> (or optical sorter) unripe, raisined or rotten berries and leaves and other debris (MOG) are removed so only sound fruit continues.</p>",
-     why:"<b>Why it matters:</b> a single handful of rot or green fruit can taint a whole vat."},
-    {t:"Crushing & Destemming", fr:"Foulage & Éraflage", sub:"Optional — some keep whole bunches", ph:"Step 3", opt:true,
-     html:"<p>The <b>crusher/destemmer</b> splits the berries to release juice and, usually, strips them off the stalks. Some reds are fermented as <b>whole bunches</b> instead (carbonic maceration in Beaujolais, whole-cluster in the Rhône and Burgundy). A little <span class='g'>sulphur</span> may be added here.</p>",
-     why:"<b>Why it matters:</b> stems add grip and a peppery lift when ripe, but green tannin when not — hence ‘optional’."},
-    {t:"Maceration + Fermentation", fr:"Cuvaison", sub:"Skin contact and alcohol, together", ph:"Step 4",
-     html:"<p>This is the heart of red winemaking. In the vat, yeast turns sugar into alcohol <b>while</b> the juice steeps on the skins — the stage called <span class='g'>cuvaison</span>. The floating cap of skins is worked back in by <span class='g'>pigeage</span> (punching down) or <span class='g'>remontage</span> (pumping over) to extract colour and tannin. Temperature is controlled; it can run 5–21 days.</p>",
-     why:"<b>Why it matters:</b> almost all of a red wine's colour, tannin and structure is built here."},
-    {t:"Pressing", fr:"Pressurage", sub:"Free-run vs press wine", ph:"Step 5", opt:true,
-     html:"<p>The <span class='g'>vin de goutte</span> (free-run) drains off first; the leftover <span class='g'>marc</span> is then pressed to extract the darker, firmer <span class='g'>vin de presse</span>. The winemaker decides how much press wine, if any, to blend back.</p>",
-     why:"<b>Why it matters:</b> press wine adds colour and grip — a little can add depth, too much brings harshness."},
-    {t:"Malolactic Fermentation", fr:"Fermentation malolactique", sub:"Softening the acidity", ph:"Step 6",
-     html:"<p>A second, <b>bacterial</b> fermentation converts sharp malic acid into softer lactic acid. For reds this is essentially always done, and it also stabilises the wine.</p>",
-     why:"<b>Why it matters:</b> it rounds a tart young wine and prevents the change happening later, in bottle."},
-    {t:"Barrel Ageing", fr:"Élevage", sub:"Optional — up to ~24 months", ph:"Step 7", opt:true,
-     html:"<p>A <span class='g'>vin de garde</span> is matured (<span class='g'>élevage</span>) in oak <b>barriques</b> or larger <span class='g'>foudres</span>, sometimes for up to two years. New oak adds spice and tannin; older wood mainly lets the wine breathe and settle.</p>",
-     why:"<b>Why it matters:</b> oak and time knit the tannins together and add complexity — but everyday wines skip it to stay fresh and affordable."},
-    {t:"Fining & Filtering", fr:"Collage & Filtration", sub:"Optional — clarifying the wine", ph:"Step 8", opt:true,
-     html:"<p>To polish the wine before bottling it may be <b>fined</b> — classically with <b>egg white</b> (<span class='g'>collage</span>) — and/or <b>filtered</b>. Both remove haze and harsh particles. Some producers do neither, bottling ‘unfined and unfiltered’.</p>",
-     why:"<b>Why it matters:</b> it makes the wine bright and stable, though heavy filtering can strip a little texture."},
-    {t:"Bottling", fr:"Mise en bouteille", sub:"Ready to sell or cellar", ph:"Step 9",
-     html:"<p>The finished wine is bottled, corked or capped and labelled. Vins de garde may then rest months or years more before release.</p>",
-     why:"<b>Why it matters:</b> the journey from vine to glass is complete — the rest is patience."}
-  ]},
-  white:{ label:"White Wine", cls:"white", steps:[
-    {t:"Harvesting", fr:"Vendange", sub:"Often earlier, to keep acidity", ph:"Step 1",
-     html:"<p>As for red — hand or machine — but whites are frequently picked <b>earlier</b> and in the <b>cool of the morning/night</b> to preserve fresh acidity and aroma.</p>",
-     why:"<b>Why it matters:</b> a white's zip and perfume are easy to lose to over-ripeness or heat."},
-    {t:"Sorting", fr:"Triage", sub:"Removing unwanted fruit", ph:"Step 2",
-     html:"<p>Damaged and unripe berries and debris are removed before pressing.</p>",
-     why:"<b>Why it matters:</b> with no skin-contact to hide behind, faults show quickly in white wine."},
-    {t:"Crushing / Destemming", fr:"Foulage / Éraflage", sub:"Optional — many go straight to press", ph:"Step 3", opt:true,
-     html:"<p>Whites are often <b>whole-bunch pressed</b> with no crushing at all, for the cleanest juice. When crushing is used it is gentle, and skin contact is deliberately brief or skipped.</p>",
-     why:"<b>Why it matters:</b> long skin contact would add colour and phenolic bitterness that most whites don't want."},
-    {t:"Pressing", fr:"Pressurage", sub:"Juice extracted early", ph:"Step 4",
-     html:"<p>Unlike red, whites are <b>pressed before fermentation</b> — the skins are separated straight away and only the juice goes forward. Any leftover <b>residue</b> can be used for basic table wine.</p>",
-     why:"<b>Why it matters:</b> pressing before fermentation is <i>the</i> defining difference between white and red winemaking."},
-    {t:"Débourbage / Clarification", fr:"Débourbage", sub:"Letting the juice settle", ph:"Step 5",
-     html:"<p>The cloudy juice is chilled and left so the coarse solids (‘bourbes’) drop out; the clean juice is racked off the sediment before fermenting. A little <span class='g'>sulphur</span> protects it meanwhile.</p>",
-     why:"<b>Why it matters:</b> fermenting clean juice gives a purer, more precise wine."},
-    {t:"Fermentation", fr:"Fermentation alcoolique", sub:"Cooler than red", ph:"Step 6",
-     html:"<p>Yeast converts sugar to alcohol, usually at <b>cool temperatures</b> (12–18 °C) in tank — or, for the Grands Vins (white Burgundy, top Bordeaux), in oak barrel.</p>",
-     why:"<b>Why it matters:</b> cool, slow fermentation preserves the fragile floral and fruity aromas."},
-    {t:"Malolactic Fermentation", fr:"Fermentation malolactique", sub:"Optional for whites", ph:"Step 7", opt:true,
-     html:"<p>Not automatic for white wine. It is <b>encouraged</b> for richer, oaked styles (white Burgundy) to add a creamy roundness — and <b>blocked</b> for crisp, aromatic styles (Sauvignon, Riesling) to keep them zesty.</p>",
-     why:"<b>Why it matters:</b> the single biggest stylistic choice between a ‘buttery’ and a ‘crisp’ white."},
-    {t:"Fining & Clarification", fr:"Collage", sub:"Often with bentonite", ph:"Step 8", opt:true,
-     html:"<p>Whites are usually fined — commonly with <span class='g'>bentonite</span> clay to remove unstable proteins — and clarified/filtered so they stay bright and won't throw a haze.</p>",
-     why:"<b>Why it matters:</b> a white showing haze on the shelf looks faulty, even if it tastes fine."},
-    {t:"Bottling", fr:"Mise en bouteille", sub:"Usually released young", ph:"Step 9",
-     html:"<p>Most whites are bottled and released young to capture their freshness; a few age-worthy whites are held back.</p>",
-     why:"<b>Why it matters:</b> freshness is the currency of most white wine — speed to bottle protects it."}
-  ]},
-  sweet:{ label:"Sweet & Late-Harvest", cls:"sweet", steps:[
-    {t:"Concentrating the Grapes", fr:"Surmaturité", sub:"Botrytis · drying · freezing", ph:"Step 1",
-     html:"<p>Sweetness starts in the vineyard by super-concentrating the sugar: <span class='g'>Botrytis cinerea</span> (Noble Rot) shrivels the berries (Sauternes, Tokaji, Alsace SGN); <span class='g'>passerillage</span> dries them on the vine or on straw; or the grapes are left to <b>freeze</b> for ice wine.</p>",
-     why:"<b>Why it matters:</b> there is no way to fake this — great sweet wine is made from a fraction of the normal crop."},
-    {t:"Selective Harvest", fr:"Tries successives", sub:"Several passes, berry by berry", ph:"Step 2",
-     html:"<p>Botrytised grapes ripen unevenly, so pickers go through the vineyard <b>several times</b> (<i>tries</i>), taking only the shrivelled berries at their peak. Painstaking and tiny in yield.</p>",
-     why:"<b>Why it matters:</b> this hand labour is why the greatest sweet wines are so rare and costly."},
-    {t:"Pressing", fr:"Pressurage", sub:"Slow — the juice is like syrup", ph:"Step 3",
-     html:"<p>The dehydrated grapes give up very little juice, and slowly. What emerges is intensely sugary must.</p>",
-     why:"<b>Why it matters:</b> yields can be a quarter of a dry wine's — concentration comes at the cost of quantity."},
-    {t:"Fermentation (partial)", fr:"Fermentation partielle", sub:"Stops with sugar remaining", ph:"Step 4",
-     html:"<p>Yeast begins converting sugar to alcohol but <b>cannot finish</b> — the sheer sugar and rising alcohol exhaust it. Fermentation is deliberately <b>stopped</b> by chilling and adding <span class='g'>sulphur</span> while plenty of natural sweetness remains.</p>",
-     why:"<b>Why it matters:</b> the balance of alcohol, sugar and acidity here defines the whole wine."},
-    {t:"Stopping & Stabilising", fr:"Mutage / sulfitage", sub:"Removing the yeast", ph:"Step 5", opt:true,
-     html:"<p>The remaining yeast is removed by chilling, centrifugation, pasteurisation or racking so it can't restart. (For fortified <i>vins doux naturels</i>, fermentation is instead halted by adding grape spirit — <span class='g'>mutage</span>.) Residual sugar typically lands around <b>50–150 g/L</b>.</p>",
-     why:"<b>Why it matters:</b> a bottle that re-ferments would be spoiled — stability is essential for sweet wine."},
-    {t:"Ageing & Bottling", fr:"Élevage & mise", sub:"Often long-lived", ph:"Step 6",
-     html:"<p>Many sweet wines are <span class='g'>élevage</span>-aged (often in barrel) and are famously long-lived, evolving for decades in bottle.</p>",
-     why:"<b>Why it matters:</b> high sugar and acidity act as natural preservatives — these are among the most age-worthy wines of all."}
-  ]},
-  rose:{ label:"Rosé", cls:"rose", steps:[
-    {t:"Harvesting & Sorting", fr:"Vendange & Triage", sub:"Black grapes, picked fresh", ph:"Step 1",
-     html:"<p>Rosé is made from <b>black (red) grapes</b>, usually picked to keep bright acidity, then sorted as for any quality wine.</p>",
-     why:"<b>Why it matters:</b> rosé lives on freshness, so healthy, crisp fruit is key."},
-    {t:"Brief Skin Contact", fr:"Macération courte", sub:"Hours, not days", ph:"Step 2",
-     html:"<p>Colour comes from a <b>short</b> maceration on the skins — just a few hours. Two routes: <b>direct press</b> (pressed almost like a white, very pale — the Provence style) or <b>saignée</b>, where pink juice is ‘bled’ off a red-wine vat.</p>",
-     why:"<b>Why it matters:</b> the length of skin contact is exactly what sets a rosé's colour, from palest pink to vivid."},
-    {t:"Pressing / Running-off", fr:"Pressurage / Saignée", sub:"Separating juice from skins", ph:"Step 3",
-     html:"<p>The lightly-coloured juice is separated from the skins. In the <b>saignée</b> method the red wine left behind is concentrated as a by-product.</p>",
-     why:"<b>Why it matters:</b> note EU rules forbid blending red + white to make still rosé — the colour must come from the skins."},
-    {t:"Cool Fermentation", fr:"Fermentation", sub:"Like a white wine", ph:"Step 4",
-     html:"<p>From here rosé follows the <b>white-wine road</b>: the juice ferments cool in tank to keep its delicate red-fruit and floral aromas.</p>",
-     why:"<b>Why it matters:</b> temperature control protects the fresh, fruity character rosé is loved for."},
-    {t:"Fining & Bottling", fr:"Collage & Mise", sub:"Released young", ph:"Step 5", opt:true,
-     html:"<p>Lightly fined and clarified, then bottled early. The vast majority of rosé is made to be drunk within a year, chilled.</p>",
-     why:"<b>Why it matters:</b> rosé is at its best young and fresh — most isn't meant to age."}
-  ]}
+/* ================= TEXTS ================= */
+const T = {
+ harvest:{ico:'harvest', fr:{t:'Vendange', alt:'Harvesting', sub:'Choisir le jour, puis cueillir',
+   html:"<p>Le vigneron goûte les baies et mesure sucre et acidité pour fixer la date. Les raisins sont ensuite cueillis <b>à la main</b> ou <b>à la machine</b> : c’est le premier choix de la route.</p>",
+   why:"<b>Pourquoi c’est important :</b> la date et le mode de cueillette fixent le sucre, l’acidité et l’état sanitaire des raisins — tout le reste en dépend."},
+  en:{t:'Harvesting', alt:'Vendange', sub:'Pick the day, then pick the fruit',
+   html:"<p>The grower tastes the berries and measures sugar and acidity to set the date. The grapes are then picked <b>by hand</b> or <b>by machine</b> — the first fork in the road.</p>",
+   why:"<b>Why it matters:</b> picking date and method set the sugar, acidity and health of the fruit — everything downstream depends on it."}},
+ hand:{ico:'hand', fr:{t:'À la main', alt:'By hand', sub:'Sécateur et cagettes',
+   html:"<p>Les vendangeurs coupent les grappes au sécateur et les déposent dans des cagettes ou des hottes. Plus lent et plus coûteux, c’est la seule solution sur les coteaux raides ou en terrasses, et certaines appellations l’imposent (la Champagne, par exemple).</p>",
+   why:"<b>Pourquoi c’est important :</b> les grappes arrivent entières et peu abîmées, et un premier tri se fait déjà à la vigne."},
+  en:{t:'By hand', alt:'À la main', sub:'Secateurs and small crates',
+   html:"<p>Pickers cut the bunches with secateurs and lay them in small crates or baskets. Slower and costlier, it is the only option on steep or terraced slopes, and some appellations require it (Champagne, for example).</p>",
+   why:"<b>Why it matters:</b> the bunches arrive whole and undamaged, and a first selection already happens in the vineyard."}},
+ machine:{ico:'machine', fr:{t:'À la machine', alt:'By machine', sub:'Rapide, de jour comme de nuit',
+   html:"<p>La machine à vendanger enjambe le rang et secoue la vigne : les baies se détachent et tombent sur des tapis, tandis que la rafle reste en grande partie sur le cep.</p>",
+   why:"<b>Pourquoi c’est important :</b> rapide et économique, elle permet de vendanger à la fraîche, la nuit ; mais les baies arrivent égrappées et parfois éclatées."},
+  en:{t:'By machine', alt:'À la machine', sub:'Fast, day or night',
+   html:"<p>The harvester straddles the row and shakes the vine: the berries come loose and fall onto conveyors, while most of the stalks stay on the vine.</p>",
+   why:"<b>Why it matters:</b> fast and cheap, it can pick in the cool of the night — but the berries arrive destemmed and sometimes split."}},
+ sort:{ico:'sort', fr:{t:'Tri', alt:'Sorting', sub:'Écarter les fruits verts ou pourris',
+   html:"<p>Sur une <b>table de tri</b> (ou un trieur optique), on retire les baies vertes, passerillées ou pourries, les feuilles et autres débris, pour ne garder que des fruits sains.</p>",
+   why:"<b>Pourquoi c’est important :</b> une simple poignée de pourri ou de raisins verts peut gâter toute une cuve."},
+  en:{t:'Sorting', alt:'Triage', sub:'Removing unripe or rotten fruit',
+   html:"<p>On a <b>sorting table</b> (or optical sorter) unripe, raisined or rotten berries, leaves and other debris are removed so only sound fruit continues.</p>",
+   why:"<b>Why it matters:</b> a single handful of rot or green fruit can taint a whole vat."}},
+ destem:{ico:'destem', fr:{t:'Éraflage & foulage', alt:'Destemming & crushing', sub:'Baies sans rafle',
+   html:"<p>L’<b>érafloir</b> sépare les baies de la rafle ; le <b>fouloir</b> les fait éclater légèrement pour libérer le jus. On peut ajouter ici un peu de <span class='g' data-g='sulphur'>soufre</span>. C’est la voie la plus courante.</p>",
+   why:"<b>Pourquoi c’est important :</b> sans rafle, pas de risque de tanins verts ; le vin est plus souple et plus fruité."},
+  en:{t:'Destemming & crushing', alt:'Éraflage & foulage', sub:'Berries off the stalk',
+   html:"<p>The <b>destemmer</b> strips the berries off the stalks; the <b>crusher</b> splits them lightly to release the juice. A little <span class='g' data-g='sulphur'>sulphur</span> may be added here. This is the most common route.</p>",
+   why:"<b>Why it matters:</b> without stalks there is no risk of green tannin — the wine is softer and fruitier."}},
+ whole:{ico:'whole', fr:{t:'Grappes entières', alt:'Whole bunches', sub:'Avec la rafle, en tout ou en partie',
+   html:"<p>Les grappes vont en cuve avec leur rafle, en totalité ou en partie : vendange entière en Bourgogne et dans le Rhône, macération carbonique dans le Beaujolais. Cette voie suppose une vendange <b>à la main</b>.</p>",
+   why:"<b>Pourquoi c’est important :</b> mûres, les rafles apportent fraîcheur, tenue et une note poivrée ; vertes, des tanins durs."},
+  en:{t:'Whole bunches', alt:'Grappes entières', sub:'Stalks kept, in full or in part',
+   html:"<p>The bunches go into the vat with their stalks, wholly or partly: whole-cluster in Burgundy and the Rhône, carbonic maceration in Beaujolais. This route needs <b>hand-picked</b> fruit.</p>",
+   why:"<b>Why it matters:</b> ripe stalks add freshness, grip and a peppery lift; green ones bring harsh tannin."}},
+ cuvaison:{ico:'vat', fr:{t:'Cuvaison', alt:'Maceration + fermentation', sub:'Macération et fermentation, ensemble',
+   html:"<p>C’est le cœur de la vinification en rouge. Dans la cuve, les levures transforment le sucre en alcool <b>pendant</b> que le jus macère avec les pellicules : c’est la <span class='g' data-g='cuvaison'>cuvaison</span>. Le chapeau de marc qui flotte est réincorporé par <span class='g' data-g='pigeage'>pigeage</span> ou par <span class='g' data-g='remontage'>remontage</span>, et la température est surveillée. L’étape dure de quelques jours à plusieurs semaines.</p>",
+   why:"<b>Pourquoi c’est important :</b> presque toute la couleur, les tanins et la structure d’un vin rouge se construisent ici."},
+  en:{t:'Cuvaison', alt:'Maceration + fermentation', sub:'Skin contact and alcohol, together',
+   html:"<p>This is the heart of red winemaking. In the vat, yeast turns sugar into alcohol <b>while</b> the juice steeps on the skins — the stage called <span class='g' data-g='cuvaison'>cuvaison</span>. The floating cap of skins is worked back in by <span class='g' data-g='pigeage'>pigeage</span> or <span class='g' data-g='remontage'>remontage</span>, and the temperature is watched. It lasts from a few days to several weeks.</p>",
+   why:"<b>Why it matters:</b> almost all of a red wine's colour, tannin and structure is built here."}},
+ pigeage:{ico:'pigeage', fr:{t:'Pigeage', alt:'Punching down', sub:'Enfoncer le chapeau',
+   html:"<p>On enfonce le chapeau de marc dans le jus, à la main, au pigeou ou avec un vérin, une à plusieurs fois par jour.</p>",
+   why:"<b>Pourquoi c’est important :</b> le chapeau resté à l’air sècherait et s’acétifierait ; immergé, il continue de donner couleur et tanins."},
+  en:{t:'Pigeage', alt:'Punching down', sub:'Pushing the cap under',
+   html:"<p>The cap of skins is pushed back into the juice — by hand, with a paddle or a ram — once or several times a day.</p>",
+   why:"<b>Why it matters:</b> a cap left in the air dries out and can turn vinegary; kept wet, it keeps giving colour and tannin."}},
+ remontage:{ico:'remontage', fr:{t:'Remontage', alt:'Pumping over', sub:'Arroser le chapeau',
+   html:"<p>On tire le jus du bas de la cuve et on l’arrose sur le chapeau de marc : l’équivalent mécanique du pigeage, qui aère aussi le moût et aide les levures.</p>",
+   why:"<b>Pourquoi c’est important :</b> une extraction plus douce que le pigeage, et un apport d’oxygène utile en début de fermentation."},
+  en:{t:'Remontage', alt:'Pumping over', sub:'Spraying the cap',
+   html:"<p>Juice is drawn from the bottom of the vat and sprayed over the cap — the mechanical cousin of pigeage, which also airs the must and helps the yeast.</p>",
+   why:"<b>Why it matters:</b> a gentler extraction than punching down, plus a welcome dose of oxygen early in fermentation."}},
+ thermo:{ico:'thermo', fr:{t:'Températures', alt:'Temperature control', sub:'Ni trop chaud, ni trop froid',
+   html:"<p>En travaillant, les levures chauffent la cuve. On la rafraîchit ou on la réchauffe pour rester, le plus souvent, autour de 25 à 30 °C pour un rouge.</p>",
+   why:"<b>Pourquoi c’est important :</b> trop chaud, les levures meurent et les arômes s’envolent ; trop froid, la couleur s’extrait mal."},
+  en:{t:'Temperature', alt:'Maîtrise des températures', sub:'Not too hot, not too cold',
+   html:"<p>Working yeast warms the vat. It is cooled or warmed to stay, most often, around 25–30 °C for a red.</p>",
+   why:"<b>Why it matters:</b> too hot and the yeast dies and aromas are lost; too cold and colour is poorly extracted."}},
+ ecoulage:{ico:'ecoulage', fr:{t:'Écoulage', alt:'Running off', sub:'Séparer le vin du marc',
+   html:"<p>À la fin de la cuvaison, on ouvre la vanne : le vin s’écoule de la cuve par gravité. Il reste au fond un gâteau de pellicules et de pépins, le <span class='g' data-g='marc'>marc</span>. La route se divise en deux.</p>",
+   why:"<b>Pourquoi c’est important :</b> le moment de l’écoulage décide de la quantité de tanins extraits."},
+  en:{t:'Running off', alt:'Écoulage', sub:'Separating wine from skins',
+   html:"<p>When the cuvaison ends, the valve is opened and the wine runs out of the vat by gravity. Left behind is a cake of skins and pips, the <span class='g' data-g='marc'>marc</span>. The road splits in two.</p>",
+   why:"<b>Why it matters:</b> when to run off decides how much tannin is extracted."}},
+ goutte:{ico:'goutte', fr:{t:'Vin de goutte', alt:'Free-run wine', sub:'Coule tout seul',
+   html:"<p>Le <span class='g' data-g='vin de goutte'>vin de goutte</span> est celui qui s’écoule de la cuve par simple gravité, sans pression. Il représente la plus grande partie du volume.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est généralement la fraction la plus fine et la plus souple."},
+  en:{t:'Free-run wine', alt:'Vin de goutte', sub:'Flows on its own',
+   html:"<p>The <span class='g' data-g='vin de goutte'>vin de goutte</span> is the wine that runs out of the vat by gravity alone, without pressing. It makes up most of the volume.</p>",
+   why:"<b>Why it matters:</b> it is usually the finest, silkiest fraction."}},
+ press:{ico:'press', opt:true, fr:{t:'Pressurage', alt:'Pressing', sub:'Le marc donne le vin de presse',
+   html:"<p>Le <span class='g' data-g='marc'>marc</span> est pressé pour en tirer le <span class='g' data-g='vin de presse'>vin de presse</span>, plus sombre, plus ferme et plus tannique.</p>",
+   why:"<b>Pourquoi c’est important :</b> le vin de presse apporte couleur et mâche — un peu donne de la profondeur, trop rend le vin dur."},
+  en:{t:'Pressing', alt:'Pressurage', sub:'The marc gives press wine',
+   html:"<p>The <span class='g' data-g='marc'>marc</span> is pressed to extract the <span class='g' data-g='vin de presse'>vin de presse</span>, darker, firmer and more tannic.</p>",
+   why:"<b>Why it matters:</b> press wine adds colour and grip — a little adds depth, too much brings harshness."}},
+ blend:{ico:'blend', fr:{t:'Assemblage', alt:'Blending', sub:'Goûter, puis doser',
+   html:"<p>Le vigneron goûte et décide quelle part de vin de presse réincorporer au vin de goutte — parfois aucune, parfois tout. C’est aussi le moment où l’on peut assembler cuves, parcelles ou cépages.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est ici que se dessine le style du vin."},
+  en:{t:'Blending', alt:'Assemblage', sub:'Taste, then dose',
+   html:"<p>The winemaker tastes and decides how much press wine to add back to the free-run — sometimes none, sometimes all. Vats, plots or grape varieties can also be blended now.</p>",
+   why:"<b>Why it matters:</b> this is where the wine's style takes shape."}},
+ malo:{ico:'malo', fr:{t:'Fermentation malolactique', alt:'Malolactic fermentation', sub:'Assouplir l’acidité',
+   html:"<p>Une seconde fermentation, due à des <b>bactéries</b>, transforme l’acide malique, mordant, en acide lactique, plus doux. Pour les rouges, elle est pratiquement toujours faite, et elle stabilise aussi le vin.</p>",
+   why:"<b>Pourquoi c’est important :</b> elle arrondit un vin jeune et acide, et évite que la transformation se fasse plus tard, en bouteille."},
+  en:{t:'Malolactic fermentation', alt:'Fermentation malolactique', sub:'Softening the acidity',
+   html:"<p>A second, <b>bacterial</b> fermentation converts sharp malic acid into softer lactic acid. For reds it is essentially always done, and it also stabilises the wine.</p>",
+   why:"<b>Why it matters:</b> it rounds a tart young wine and stops the change happening later, in bottle."}},
+ elevage:{ico:'hourglass', fr:{t:'Élevage', alt:'Maturing', sub:'De quelques mois à deux ans ou plus',
+   html:"<p>Après les fermentations, le vin est « élevé » (<span class='g' data-g='élevage'>élevage</span>) : il se pose, s’assouplit et s’éclaircit, avec des soutirages qui le séparent de ses dépôts. Le contenant est un choix : <b>barrique</b>, <b>foudre</b> ou <b>cuve</b>.</p>",
+   why:"<b>Pourquoi c’est important :</b> le temps fond les tanins et ajoute de la complexité ; un <span class='g' data-g='vin de garde'>vin de garde</span> y passe bien plus longtemps qu’un vin à boire jeune."},
+  en:{t:'Élevage', alt:'Maturing', sub:'A few months to two years or more',
+   html:"<p>After fermentation the wine is ‘raised’ (<span class='g' data-g='élevage'>élevage</span>): it settles, softens and clears, and is racked off its deposits. The vessel is a choice: <b>barrique</b>, <b>foudre</b> or <b>tank</b>.</p>",
+   why:"<b>Why it matters:</b> time knits the tannins and adds complexity; a <span class='g' data-g='vin de garde'>vin de garde</span> spends far longer here than an early-drinking wine."}},
+ barrique:{ico:'barrique', fr:{t:'Barrique', alt:'Oak barrel', sub:'225 ou 228 litres',
+   html:"<p>Le petit fût de chêne : 225 litres à Bordeaux, 228 en Bourgogne. Le bois neuf apporte des notes vanillées et épicées et des tanins ; le bois plus ancien laisse surtout le vin respirer doucement.</p>",
+   why:"<b>Pourquoi c’est important :</b> l’oxygène qui passe à travers le bois assouplit les tanins ; la part de fûts neufs règle le boisé."},
+  en:{t:'Barrique', alt:'Oak barrel', sub:'225 or 228 litres',
+   html:"<p>The small oak cask: 225 litres in Bordeaux, 228 in Burgundy. New wood adds vanilla, spice and tannin; older wood mainly lets the wine breathe gently.</p>",
+   why:"<b>Why it matters:</b> oxygen seeping through the wood softens the tannins; the share of new barrels sets how oaky the wine tastes."}},
+ foudre:{ico:'foudre', fr:{t:'Foudre', alt:'Large cask', sub:'Le grand fût de bois',
+   html:"<p>Une grande cuve en bois, bien plus grande qu’une barrique (souvent plusieurs dizaines d’hectolitres). Courant en Alsace, dans le Rhône et le Beaujolais.</p>",
+   why:"<b>Pourquoi c’est important :</b> le vin respire lentement sans prendre beaucoup de goût boisé."},
+  en:{t:'Foudre', alt:'Large cask', sub:'The big wooden cask',
+   html:"<p>A large wooden vat, far bigger than a barrique (often several thousand litres). Common in Alsace, the Rhône and Beaujolais.</p>",
+   why:"<b>Why it matters:</b> the wine breathes slowly without picking up much oak flavour."}},
+ cuve:{ico:'cuve', fr:{t:'Cuve', alt:'Tank', sub:'Inox ou béton',
+   html:"<p>Cuve en inox ou en béton, neutre : le vin ne prend aucun goût de bois. C’est le choix le plus courant pour les vins à boire jeunes.</p>",
+   why:"<b>Pourquoi c’est important :</b> elle préserve le fruit et la fraîcheur, à moindre coût."},
+  en:{t:'Tank', alt:'Cuve', sub:'Stainless steel or concrete',
+   html:"<p>A neutral stainless-steel or concrete tank: the wine takes on no oak flavour. The usual choice for wines meant to be drunk young.</p>",
+   why:"<b>Why it matters:</b> it keeps the fruit and freshness, at lower cost."}},
+ clarify:{ico:'clarify', opt:true, fr:{t:'Collage & filtration', alt:'Fining & filtering', sub:'Rendre le vin limpide',
+   html:"<p>Pour polir le vin avant la mise en bouteille, on peut le <b>coller</b> et/ou le <b>filtrer</b>. Certains producteurs ne font ni l’un ni l’autre et mettent en bouteille « non collé, non filtré ».</p>",
+   why:"<b>Pourquoi c’est important :</b> le vin devient limpide et stable, même si une filtration poussée peut lui enlever un peu de texture."},
+  en:{t:'Fining & filtering', alt:'Collage & filtration', sub:'Making the wine bright',
+   html:"<p>To polish the wine before bottling it may be <b>fined</b> and/or <b>filtered</b>. Some producers do neither, bottling ‘unfined and unfiltered’.</p>",
+   why:"<b>Why it matters:</b> it makes the wine bright and stable, though heavy filtering can strip a little texture."}},
+ egg:{ico:'egg', fr:{t:'Collage', alt:'Fining', sub:'Au blanc d’œuf',
+   html:"<p>On ajoute une colle — traditionnellement du <b>blanc d’œuf</b> battu pour les grands rouges — qui fixe les troubles et les tanins les plus durs et les entraîne au fond (<span class='g' data-g='collage'>collage</span>).</p>",
+   why:"<b>Pourquoi c’est important :</b> le vin s’éclaircit et s’assouplit."},
+  en:{t:'Fining', alt:'Collage', sub:'With egg white',
+   html:"<p>A fining agent is added — traditionally beaten <b>egg white</b> for fine reds — which binds haze and the harshest tannins and drags them to the bottom (<span class='g' data-g='collage'>collage</span>).</p>",
+   why:"<b>Why it matters:</b> the wine becomes clearer and softer."}},
+ filter:{ico:'filter', fr:{t:'Filtration', alt:'Filtering', sub:'Retenir les particules',
+   html:"<p>Le vin passe à travers un filtre (plaques, terre, membranes…) qui retient les dernières particules et les levures.</p>",
+   why:"<b>Pourquoi c’est important :</b> un vin stable en bouteille, sans dépôt ni refermentation."},
+  en:{t:'Filtering', alt:'Filtration', sub:'Catching the particles',
+   html:"<p>The wine passes through a filter (pads, earth, membranes…) that holds back the last particles and yeasts.</p>",
+   why:"<b>Why it matters:</b> a wine that stays stable in bottle, with no deposit or refermentation."}},
+ bottle:{ico:'bottle', fr:{t:'Mise en bouteille', alt:'Bottling', sub:'Prêt à vendre ou à garder',
+   html:"<p>Le vin terminé est mis en bouteille, bouché ou capsulé, puis étiqueté. Les vins de garde peuvent encore reposer des mois ou des années avant leur mise en vente.</p>",
+   why:"<b>Pourquoi c’est important :</b> le voyage de la vigne au verre est achevé — le reste est affaire de patience."},
+  en:{t:'Bottling', alt:'Mise en bouteille', sub:'Ready to sell or cellar',
+   html:"<p>The finished wine is bottled, corked or capped and labelled. Vins de garde may then rest months or years more before release.</p>",
+   why:"<b>Why it matters:</b> the journey from vine to glass is complete — the rest is patience."}},
+ /* ======================= WHITE ======================= */
+ w_harvest:{ico:'harvest', fr:{t:'Vendange', alt:'Harvesting', sub:'Souvent plus tôt, à la fraîche',
+   html:"<p>Comme pour le rouge — à la main ou à la machine — mais les blancs sont souvent cueillis <b>plus tôt</b> et à la <b>fraîcheur du matin ou de la nuit</b>, pour préserver l’acidité et les arômes.</p>",
+   why:"<b>Pourquoi c’est important :</b> la vivacité et le parfum d’un blanc se perdent vite avec la surmaturité ou la chaleur."},
+  en:{t:'Harvesting', alt:'Vendange', sub:'Often earlier, in the cool',
+   html:"<p>As for red — hand or machine — but whites are often picked <b>earlier</b> and in the <b>cool of the morning or night</b> to preserve fresh acidity and aroma.</p>",
+   why:"<b>Why it matters:</b> a white's zip and perfume are easily lost to over-ripeness or heat."}},
+ w_sort:{ico:'sort', fr:{t:'Tri', alt:'Sorting', sub:'Écarter les fruits indésirables',
+   html:"<p>Les baies abîmées ou vertes et les débris sont retirés avant le pressurage.</p>",
+   why:"<b>Pourquoi c’est important :</b> sans macération pour les masquer, les défauts se voient vite dans un vin blanc."},
+  en:{t:'Sorting', alt:'Triage', sub:'Removing unwanted fruit',
+   html:"<p>Damaged and unripe berries and debris are removed before pressing.</p>",
+   why:"<b>Why it matters:</b> with no skin contact to hide behind, faults show quickly in white wine."}},
+ w_whole:{ico:'whole', fr:{t:'Grappes entières', alt:'Whole-bunch pressing', sub:'Directement au pressoir',
+   html:"<p>Les grappes vont directement au pressoir, sans foulage : c’est le <b>pressurage direct</b>, qui donne le jus le plus net. Il suppose une vendange à la main, puisque la machine livre des baies déjà détachées.</p>",
+   why:"<b>Pourquoi c’est important :</b> moins de particules et d’amertume : un jus pur, idéal pour les blancs fins et les effervescents."},
+  en:{t:'Whole bunches', alt:'Pressurage direct', sub:'Straight to the press',
+   html:"<p>The bunches go straight into the press without crushing — <b>whole-bunch pressing</b>, which gives the cleanest juice. It needs hand-picked fruit, since a machine delivers loose berries.</p>",
+   why:"<b>Why it matters:</b> fewer solids and less bitterness — a pure juice, ideal for fine whites and sparkling wines."}},
+ w_destem:{ico:'destem', fr:{t:'Éraflage & foulage', alt:'Destemming & crushing', sub:'Parfois quelques heures sur pellicules',
+   html:"<p>On égrappe et on foule doucement. On peut laisser le jus quelques heures au contact des pellicules (<b>macération pelliculaire</b>) pour gagner en arômes, puis on presse.</p>",
+   why:"<b>Pourquoi c’est important :</b> un peu plus d’arômes et de matière — mais trop longtemps, la couleur et l’amertume apparaissent."},
+  en:{t:'Destemming & crushing', alt:'Éraflage & foulage', sub:'Sometimes a few hours on skins',
+   html:"<p>The berries are destemmed and gently crushed. The juice may be left a few hours on the skins (<b>skin contact</b>) to gain aroma, then pressed.</p>",
+   why:"<b>Why it matters:</b> a little more aroma and body — but too long, and colour and bitterness creep in."}},
+ w_press:{ico:'press', fr:{t:'Pressurage', alt:'Pressing', sub:'Avant la fermentation',
+   html:"<p>Contrairement au rouge, les blancs sont <b>pressés avant la fermentation</b> : seul le jus continue, les pellicules sont écartées tout de suite. Le pressoir presse en douceur, et l’on sépare souvent les premiers jus, plus fins, des derniers.</p>",
+   why:"<b>Pourquoi c’est important :</b> presser avant de fermenter est <i>la</i> différence fondamentale entre vinification en blanc et en rouge."},
+  en:{t:'Pressing', alt:'Pressurage', sub:'Before fermentation',
+   html:"<p>Unlike red, whites are <b>pressed before fermentation</b>: only the juice goes forward and the skins are set aside at once. The press works gently, and the first, finer juice is often kept apart from the last.</p>",
+   why:"<b>Why it matters:</b> pressing before fermentation is <i>the</i> defining difference between white and red winemaking."}},
+ w_settle:{ico:'settle', fr:{t:'Débourbage', alt:'Settling', sub:'Laisser reposer le jus',
+   html:"<p>Le jus trouble est refroidi et laissé au repos pour que les grosses particules (les « bourbes ») tombent ; le jus clair est soutiré avant la fermentation. Un peu de <span class='g' data-g='sulphur'>soufre</span> le protège entre-temps.</p>",
+   why:"<b>Pourquoi c’est important :</b> fermenter un jus propre donne un vin plus pur et plus précis."},
+  en:{t:'Settling', alt:'Débourbage', sub:'Letting the juice settle',
+   html:"<p>The cloudy juice is chilled and left so the coarse solids (‘bourbes’) drop out; the clear juice is racked off before fermenting. A little <span class='g' data-g='sulphur'>sulphur</span> protects it meanwhile.</p>",
+   why:"<b>Why it matters:</b> fermenting clean juice gives a purer, more precise wine."}},
+ w_ferment:{ico:'ferment', fr:{t:'Fermentation alcoolique', alt:'Alcoholic fermentation', sub:'Plus fraîche que pour le rouge',
+   html:"<p>Les levures transforment le sucre en alcool, à <b>basse température</b>. Le vigneron choisit le contenant : la <b>cuve</b> ou la <b>barrique</b>.</p>",
+   why:"<b>Pourquoi c’est important :</b> une fermentation fraîche et lente préserve les arômes fragiles, floraux et fruités."},
+  en:{t:'Alcoholic fermentation', alt:'Fermentation alcoolique', sub:'Cooler than for red',
+   html:"<p>Yeast turns sugar into alcohol at <b>cool temperatures</b>. The winemaker picks the vessel: <b>tank</b> or <b>barrel</b>.</p>",
+   why:"<b>Why it matters:</b> cool, slow fermentation preserves the fragile floral and fruity aromas."}},
+ w_thermo:{ico:'thermo', fr:{t:'Températures', alt:'Temperature control', sub:'Autour de 12 à 18 °C',
+   html:"<p>La cuve est refroidie pour fermenter le plus souvent entre 12 et 18 °C — bien plus frais qu’un rouge.</p>",
+   why:"<b>Pourquoi c’est important :</b> au chaud, les arômes délicats d’un blanc s’envolent avec le gaz carbonique."},
+  en:{t:'Temperature', alt:'Maîtrise des températures', sub:'Around 12–18 °C',
+   html:"<p>The tank is cooled so it ferments, most often, between 12 and 18 °C — far cooler than a red.</p>",
+   why:"<b>Why it matters:</b> in the warm, a white's delicate aromas escape with the carbon dioxide."}},
+ w_tank:{ico:'cuve', fr:{t:'En cuve', alt:'In tank', sub:'Fruit et fraîcheur',
+   html:"<p>Cuve inox à température contrôlée : le choix des blancs vifs et aromatiques (sauvignon, muscadet, riesling…).</p>",
+   why:"<b>Pourquoi c’est important :</b> aucun goût de bois, un fruit net et précis."},
+  en:{t:'In tank', alt:'En cuve', sub:'Fruit and freshness',
+   html:"<p>Temperature-controlled stainless steel: the choice for crisp, aromatic whites (Sauvignon, Muscadet, Riesling…).</p>",
+   why:"<b>Why it matters:</b> no oak flavour, clean and precise fruit."}},
+ w_barrel:{ico:'barrique', fr:{t:'En barrique', alt:'In barrel', sub:'Les grands blancs',
+   html:"<p>Pour les grands vins (blancs de Bourgogne, grands bordeaux blancs), le jus fermente directement en fût de chêne.</p>",
+   why:"<b>Pourquoi c’est important :</b> le bois apporte gras, rondeur et notes grillées ou vanillées."},
+  en:{t:'In barrel', alt:'En barrique', sub:'The great whites',
+   html:"<p>For the grand vins (white Burgundy, top white Bordeaux) the juice ferments directly in oak.</p>",
+   why:"<b>Why it matters:</b> the wood adds richness, roundness and toasty or vanilla notes."}},
+ w_maloyes:{ico:'malo', fr:{t:'Malo faite', alt:'Malolactic: yes', sub:'Rond, crémeux',
+   html:"<p>On laisse les bactéries transformer l’acide malique en acide lactique : le vin gagne une rondeur crémeuse et des notes beurrées. Classique des chardonnays de Bourgogne élevés sous bois.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est le blanc « beurré », ample et souple."},
+  en:{t:'Malo: yes', alt:'Malo faite', sub:'Round, creamy',
+   html:"<p>Bacteria are allowed to turn malic acid into lactic acid: the wine gains a creamy roundness and buttery notes. Classic for oak-aged Burgundy Chardonnay.</p>",
+   why:"<b>Why it matters:</b> this is the ‘buttery’, broad, supple white."}},
+ w_malono:{ico:'malono', fr:{t:'Malo bloquée', alt:'Malolactic: blocked', sub:'Vif, tendu',
+   html:"<p>On l’empêche — par le froid, le <span class='g' data-g='sulphur'>soufre</span> ou la filtration — pour garder l’acide malique et une fraîcheur vive. Classique pour le sauvignon, le riesling ou le muscadet.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est le blanc « vif », croquant et désaltérant."},
+  en:{t:'Malo: blocked', alt:'Malo bloquée', sub:'Crisp, taut',
+   html:"<p>It is prevented — by cold, <span class='g' data-g='sulphur'>sulphur</span> or filtration — to keep the malic acid and a vivid freshness. Classic for Sauvignon, Riesling or Muscadet.</p>",
+   why:"<b>Why it matters:</b> this is the ‘crisp’, zesty, thirst-quenching white."}},
+ w_elevage:{ico:'hourglass', fr:{t:'Élevage sur lies', alt:'Ageing on the lees', sub:'Quelques mois, parfois plus d’un an',
+   html:"<p>Le vin repose sur ses <b>lies fines</b> (les levures mortes), en cuve ou en barrique. Certains restent sur lies tout l’hiver : c’est le « sur lie » du muscadet.</p>",
+   why:"<b>Pourquoi c’est important :</b> les lies nourrissent le vin et le protègent de l’oxydation : plus de gras et de complexité."},
+  en:{t:'Ageing on the lees', alt:'Élevage sur lies', sub:'A few months, sometimes over a year',
+   html:"<p>The wine rests on its <b>fine lees</b> (spent yeast), in tank or barrel. Some stay on the lees all winter — Muscadet's ‘sur lie’.</p>",
+   why:"<b>Why it matters:</b> the lees feed the wine and shield it from oxidation — more texture and complexity."}},
+ w_baton:{ico:'baton', fr:{t:'Bâtonnage', alt:'Lees stirring', sub:'Remuer les lies',
+   html:"<p>On remet les lies en suspension en remuant le vin avec un bâton, surtout en barrique, régulièrement pendant les premiers mois.</p>",
+   why:"<b>Pourquoi c’est important :</b> il donne du gras et de la rondeur ; un geste classique en Bourgogne."},
+  en:{t:'Bâtonnage', alt:'Lees stirring', sub:'Stirring the lees',
+   html:"<p>The lees are stirred back into the wine with a stick, mostly in barrel, regularly during the first months.</p>",
+   why:"<b>Why it matters:</b> it adds richness and roundness — a classic Burgundy gesture."}},
+ w_clarify:{ico:'clarify', opt:true, fr:{t:'Collage, stabilisation & filtration', alt:'Fining, stabilising & filtering', sub:'Un blanc limpide et stable',
+   html:"<p>Les blancs sont généralement collés, stabilisés puis filtrés pour rester limpides et ne pas se troubler en bouteille.</p>",
+   why:"<b>Pourquoi c’est important :</b> un blanc trouble en rayon paraît défectueux, même s’il est bon."},
+  en:{t:'Fining, stabilising & filtering', alt:'Collage, stabilisation & filtration', sub:'A bright, stable white',
+   html:"<p>Whites are usually fined, stabilised and filtered so they stay bright and don't cloud in bottle.</p>",
+   why:"<b>Why it matters:</b> a white showing haze on the shelf looks faulty, even if it tastes fine."}},
+ w_clay:{ico:'clay', fr:{t:'Bentonite', alt:'Clay fining', sub:'Retirer les protéines',
+   html:"<p>Une argile naturelle, la <span class='g' data-g='bentonite'>bentonite</span>, capte les protéines instables qui troubleraient le vin, puis se dépose.</p>",
+   why:"<b>Pourquoi c’est important :</b> sans elle, un blanc exposé à la chaleur peut devenir laiteux."},
+  en:{t:'Bentonite', alt:'Collage à la bentonite', sub:'Removing proteins',
+   html:"<p>A natural clay, <span class='g' data-g='bentonite'>bentonite</span>, grabs the unstable proteins that would cloud the wine, then settles out.</p>",
+   why:"<b>Why it matters:</b> without it, a white exposed to heat can turn milky."}},
+ w_cold:{ico:'cold', fr:{t:'Stabilisation par le froid', alt:'Cold stabilisation', sub:'Faire tomber le tartre',
+   html:"<p>Le vin est refroidi près de 0 °C, ou un peu en dessous, pendant quelques jours : le tartre cristallise et se dépose en cuve plutôt qu’en bouteille.</p>",
+   why:"<b>Pourquoi c’est important :</b> il évite les petits cristaux au fond de la bouteille — sans danger, mais ils inquiètent les clients."},
+  en:{t:'Cold stabilisation', alt:'Stabilisation par le froid', sub:'Dropping the tartrates',
+   html:"<p>The wine is chilled to around 0 °C or just below for a few days: tartrates crystallise and drop out in the tank rather than in the bottle.</p>",
+   why:"<b>Why it matters:</b> it prevents little crystals in the bottle — harmless, but they worry customers."}},
+ w_bottle:{ico:'bottle', fr:{t:'Mise en bouteille', alt:'Bottling', sub:'Le plus souvent vendu jeune',
+   html:"<p>La plupart des blancs sont mis en bouteille et vendus jeunes pour saisir leur fraîcheur ; quelques blancs de garde sont gardés plus longtemps.</p>",
+   why:"<b>Pourquoi c’est important :</b> la fraîcheur est la valeur première de la plupart des blancs — une mise rapide la protège."},
+  en:{t:'Bottling', alt:'Mise en bouteille', sub:'Usually released young',
+   html:"<p>Most whites are bottled and released young to capture their freshness; a few age-worthy whites are held back.</p>",
+   why:"<b>Why it matters:</b> freshness is the currency of most white wine — speed to bottle protects it."}},
+
+ /* ======================= SWEET ======================= */
+ s_conc:{ico:'botrytis', fr:{t:'Concentrer les raisins', alt:'Concentrating the grapes', sub:'Trois chemins possibles',
+   html:"<p>La douceur commence à la vigne, en concentrant le sucre à l’extrême. Trois chemins : la <b>pourriture noble</b>, le <b>passerillage</b> ou le <b>gel</b>.</p>",
+   why:"<b>Pourquoi c’est important :</b> impossible de tricher — un grand liquoreux se fait avec une fraction de la récolte normale."},
+  en:{t:'Concentrating the grapes', alt:'Surmaturité', sub:'Three possible roads',
+   html:"<p>Sweetness starts in the vineyard, by concentrating the sugar to the extreme. Three roads: <b>noble rot</b>, <b>drying</b> or <b>freezing</b>.</p>",
+   why:"<b>Why it matters:</b> there is no faking it — great sweet wine is made from a fraction of the normal crop."}},
+ s_botrytis:{ico:'botrytis', fr:{t:'Pourriture noble', alt:'Noble rot', sub:'Le Botrytis cinerea',
+   html:"<p>Un champignon, le <span class='g' data-g='Botrytis cinerea'>Botrytis cinerea</span>, perce la peau des baies lors d’automnes aux matins brumeux et aux après-midi ensoleillés : l’eau s’évapore, sucre et acidité se concentrent. Sauternes, Barsac, Coteaux du Layon, Monbazillac, sélections de grains nobles d’Alsace.</p>",
+   why:"<b>Pourquoi c’est important :</b> il ajoute ses propres arômes : miel, abricot sec, safran, écorce d’orange."},
+  en:{t:'Noble rot', alt:'Pourriture noble', sub:'Botrytis cinerea',
+   html:"<p>A fungus, <span class='g' data-g='Botrytis cinerea'>Botrytis cinerea</span>, pierces the grape skins in autumns of misty mornings and sunny afternoons: water evaporates, sugar and acidity concentrate. Sauternes, Barsac, Coteaux du Layon, Monbazillac, Alsace Sélection de Grains Nobles.</p>",
+   why:"<b>Why it matters:</b> it adds aromas of its own — honey, dried apricot, saffron, orange peel."}},
+ s_dry:{ico:'sun', fr:{t:'Passerillage', alt:'Drying', sub:'Sur souche ou sur paille',
+   html:"<p>Les raisins sèchent sur la souche (<span class='g' data-g='passerillage'>passerillage</span> sur pied : Jurançon, vendanges tardives d’Alsace) ou sur des claies de paille après la cueillette (vin de paille du Jura).</p>",
+   why:"<b>Pourquoi c’est important :</b> pas de goût de botrytis : un fruit plus pur, confit."},
+  en:{t:'Drying', alt:'Passerillage', sub:'On the vine or on straw',
+   html:"<p>The grapes dry on the vine (<span class='g' data-g='passerillage'>passerillage</span>: Jurançon, Alsace Vendanges Tardives) or on straw mats after picking (Jura vin de paille).</p>",
+   why:"<b>Why it matters:</b> no botrytis flavour — purer, candied fruit."}},
+ s_ice:{ico:'ice', fr:{t:'Gel', alt:'Ice wine', sub:'Rare en France',
+   html:"<p>Les raisins restent sur la vigne jusqu’aux grands froids et sont pressés gelés : l’eau reste dans le pressoir sous forme de glace, seul un jus très concentré s’écoule. Célèbre en Allemagne, en Autriche et au Canada.</p>",
+   why:"<b>Pourquoi c’est important :</b> un sucre intense porté par une acidité éclatante."},
+  en:{t:'Freezing', alt:'Vin de glace', sub:'Rare in France',
+   html:"<p>The grapes stay on the vine until hard frost and are pressed frozen: the water stays behind as ice and only a very concentrated juice runs out. Famous in Germany, Austria and Canada.</p>",
+   why:"<b>Why it matters:</b> intense sugar carried by a dazzling acidity."}},
+ s_tries:{ico:'tries', fr:{t:'Tries successives', alt:'Selective harvest', sub:'Plusieurs passages, baie par baie',
+   html:"<p>Les raisins se concentrent inégalement : les vendangeurs passent <b>plusieurs fois</b> dans la vigne (les <i>tries</i>), en ne prenant que les baies ou les grappes à leur optimum. Un travail minutieux, forcément à la main, pour un rendement minuscule.</p>",
+   why:"<b>Pourquoi c’est important :</b> ce travail manuel explique la rareté et le prix des plus grands liquoreux."},
+  en:{t:'Selective harvest', alt:'Tries successives', sub:'Several passes, berry by berry',
+   html:"<p>The grapes concentrate unevenly, so pickers go through the vineyard <b>several times</b> (<i>tries</i>), taking only the berries or bunches at their peak. Painstaking, necessarily by hand, and tiny in yield.</p>",
+   why:"<b>Why it matters:</b> this hand labour is why the greatest sweet wines are so rare and costly."}},
+ s_press:{ico:'press', fr:{t:'Pressurage', alt:'Pressing', sub:'Lent — le jus est un sirop',
+   html:"<p>Les raisins déshydratés ne donnent que très peu de jus, et lentement. Il en sort un moût extrêmement sucré.</p>",
+   why:"<b>Pourquoi c’est important :</b> les rendements peuvent tomber au quart de ceux d’un vin sec — la concentration se paie en quantité."},
+  en:{t:'Pressing', alt:'Pressurage', sub:'Slow — the juice is like syrup',
+   html:"<p>The dehydrated grapes give up very little juice, and slowly. What emerges is intensely sugary must.</p>",
+   why:"<b>Why it matters:</b> yields can be a quarter of a dry wine's — concentration comes at the cost of quantity."}},
+ s_ferment:{ico:'ferment', fr:{t:'Fermentation partielle', alt:'Partial fermentation', sub:'Le sucre ne sera pas tout mangé',
+   html:"<p>Les levures commencent à transformer le sucre en alcool, lentement — souvent en barrique — mais la masse de sucre les épuise. Le vigneron décide quand arrêter, et comment.</p>",
+   why:"<b>Pourquoi c’est important :</b> l’équilibre entre alcool, sucre et acidité trouvé ici définit tout le vin."},
+  en:{t:'Partial fermentation', alt:'Fermentation partielle', sub:'Not all the sugar is eaten',
+   html:"<p>Yeast starts turning sugar into alcohol, slowly — often in barrel — but the sheer sugar exhausts it. The winemaker decides when to stop it, and how.</p>",
+   why:"<b>Why it matters:</b> the balance of alcohol, sugar and acidity struck here defines the whole wine."}},
+ s_stop:{ico:'stopcold', fr:{t:'Froid & soufre', alt:'Stopped by cold and sulphur', sub:'Les liquoreux',
+   html:"<p>On refroidit le vin et on ajoute du <span class='g' data-g='sulphur'>soufre</span> ; les levures restantes sont éliminées par soutirage ou filtration pour qu’elles ne repartent pas. Un sauternes garde ainsi souvent plus de 100 g/L de sucre.</p>",
+   why:"<b>Pourquoi c’est important :</b> une bouteille qui refermenterait serait perdue — la stabilité est indispensable."},
+  en:{t:'Cold & sulphur', alt:'Froid & soufre', sub:'The sweet whites',
+   html:"<p>The wine is chilled and <span class='g' data-g='sulphur'>sulphur</span> is added; the remaining yeast is removed by racking or filtering so it can't restart. A Sauternes often keeps over 100 g/L of sugar this way.</p>",
+   why:"<b>Why it matters:</b> a bottle that re-ferments would be spoiled — stability is essential."}},
+ s_mutage:{ico:'mutage', fr:{t:'Mutage', alt:'Fortification', sub:'Les vins doux naturels',
+   html:"<p>On ajoute de l’alcool neutre de raisin (à 96 % vol.) pendant la fermentation : les levures meurent, le sucre reste (<span class='g' data-g='mutage'>mutage</span>). Banyuls, Maury, Rivesaltes, muscats de Frontignan ou de Beaumes-de-Venise.</p>",
+   why:"<b>Pourquoi c’est important :</b> le vin garde sa douceur naturelle et titre au moins 15 % vol."},
+  en:{t:'Mutage', alt:'Fortification', sub:'The vins doux naturels',
+   html:"<p>Neutral grape spirit (96% vol.) is added during fermentation: the yeast dies and the sugar stays (<span class='g' data-g='mutage'>mutage</span>). Banyuls, Maury, Rivesaltes, Muscat de Frontignan or de Beaumes-de-Venise.</p>",
+   why:"<b>Why it matters:</b> the wine keeps its natural sweetness and reaches at least 15% vol."}},
+ s_elevage:{ico:'hourglass', fr:{t:'Élevage', alt:'Maturing', sub:'Souvent long',
+   html:"<p>Beaucoup de vins doux font un long <span class='g' data-g='élevage'>élevage</span>. Selon le style, le vin est protégé de l’air ou, au contraire, exposé à lui.</p>",
+   why:"<b>Pourquoi c’est important :</b> le temps fond le sucre dans le vin et ajoute de la complexité."},
+  en:{t:'Élevage', alt:'Maturing', sub:'Often long',
+   html:"<p>Many sweet wines have a long <span class='g' data-g='élevage'>élevage</span>. Depending on the style, the wine is kept from the air or, on the contrary, exposed to it.</p>",
+   why:"<b>Why it matters:</b> time melts the sugar into the wine and adds complexity."}},
+ s_barrel:{ico:'barrique', fr:{t:'En barrique', alt:'In barrel', sub:'Sauternes et grands liquoreux',
+   html:"<p>Les grands liquoreux passent souvent un an et demi ou plus en barrique, avec une part de bois neuf.</p>",
+   why:"<b>Pourquoi c’est important :</b> le bois apporte des notes vanillées et de la structure à un vin très riche."},
+  en:{t:'In barrel', alt:'En barrique', sub:'Sauternes and great sweet wines',
+   html:"<p>The great sweet whites often spend eighteen months or more in barrel, part of it new oak.</p>",
+   why:"<b>Why it matters:</b> the wood adds vanilla notes and structure to a very rich wine."}},
+ s_oxy:{ico:'oxy', fr:{t:'Élevage oxydatif', alt:'Oxidative ageing', sub:'Rancio, tuilé',
+   html:"<p>Certains vins doux naturels vieillissent au contact de l’air, en foudres, en demi-muids ou en bonbonnes de verre laissées au soleil : ils prennent une teinte tuilée et des arômes de noix, de cacao, de <i>rancio</i>.</p>",
+   why:"<b>Pourquoi c’est important :</b> un style unique, presque indestructible une fois en bouteille."},
+  en:{t:'Oxidative ageing', alt:'Élevage oxydatif', sub:'Rancio, tawny',
+   html:"<p>Some vins doux naturels age in contact with air, in large casks, demi-muids or glass demijohns left out in the sun: they turn tawny and take on aromas of walnut, cocoa and <i>rancio</i>.</p>",
+   why:"<b>Why it matters:</b> a unique style, almost indestructible once bottled."}},
+ s_bottle:{ico:'bottle', fr:{t:'Mise en bouteille', alt:'Bottling', sub:'Souvent très longue garde',
+   html:"<p>Mis en bouteille, les grands vins doux évoluent pendant des décennies.</p>",
+   why:"<b>Pourquoi c’est important :</b> le sucre et l’acidité sont des conservateurs naturels — ce sont parmi les vins de plus longue garde."},
+  en:{t:'Bottling', alt:'Mise en bouteille', sub:'Often very long-lived',
+   html:"<p>Once bottled, the great sweet wines evolve for decades.</p>",
+   why:"<b>Why it matters:</b> sugar and acidity are natural preservatives — these are among the most age-worthy wines of all."}},
+
+ /* ======================= ROSÉ ======================= */
+ r_harvest:{ico:'harvest', fr:{t:'Vendange & tri', alt:'Harvesting & sorting', sub:'Raisins noirs, cueillis frais',
+   html:"<p>Le rosé se fait avec des <b>raisins noirs</b>, cueillis pour garder une acidité vive — souvent la nuit, à la fraîche — puis triés. La couleur doit venir des pellicules : en Europe, mélanger vin rouge et vin blanc est interdit pour faire un rosé tranquille (le champagne rosé est la grande exception).</p>",
+   why:"<b>Pourquoi c’est important :</b> le rosé vit de sa fraîcheur : il faut des raisins sains et croquants."},
+  en:{t:'Harvesting & sorting', alt:'Vendange & tri', sub:'Black grapes, picked fresh',
+   html:"<p>Rosé is made from <b>black grapes</b>, picked to keep bright acidity — often at night, in the cool — then sorted. The colour must come from the skins: in Europe, blending red and white wine to make still rosé is forbidden (rosé Champagne is the great exception).</p>",
+   why:"<b>Why it matters:</b> rosé lives on freshness, so healthy, crisp fruit is key."}},
+ r_direct:{ico:'press', fr:{t:'Pressurage direct', alt:'Direct pressing', sub:'Très pâle',
+   html:"<p>Les raisins noirs sont pressés tout de suite, comme pour un blanc : le jus ne prend qu’une teinte très pâle. C’est le style des rosés de Provence.</p>",
+   why:"<b>Pourquoi c’est important :</b> le rosé le plus clair et le plus délicat."},
+  en:{t:'Direct pressing', alt:'Pressurage direct', sub:'Very pale',
+   html:"<p>The black grapes are pressed straight away, as for a white: the juice takes on only a very pale tint. This is the Provence style.</p>",
+   why:"<b>Why it matters:</b> the palest, most delicate rosé."}},
+ r_mac:{ico:'clock', fr:{t:'Macération courte', alt:'Short maceration', sub:'Quelques heures sur pellicules',
+   html:"<p>Le jus reste quelques heures — jusqu’à un jour ou deux — au contact des pellicules, puis on presse. Teinte plus soutenue, plus de fruit et de matière (Tavel, par exemple).</p>",
+   why:"<b>Pourquoi c’est important :</b> la durée de macération fixe exactement la couleur, du saumon au framboise."},
+  en:{t:'Short maceration', alt:'Macération courte', sub:'A few hours on skins',
+   html:"<p>The juice stays a few hours — up to a day or two — on the skins, then is pressed. Deeper colour, more fruit and body (Tavel, for example).</p>",
+   why:"<b>Why it matters:</b> the length of skin contact sets the colour exactly, from salmon to raspberry."}},
+ r_saignee:{ico:'ecoulage', fr:{t:'Saignée', alt:'Bleeding', sub:'Tirée d’une cuve de rouge',
+   html:"<p>On remplit une cuve comme pour un rouge et, après quelques heures, on « saigne » une partie du jus rose. Le rouge restant, avec plus de pellicules pour moins de jus, en sort plus concentré.</p>",
+   why:"<b>Pourquoi c’est important :</b> un rosé coloré et fruité, et un rouge plus dense en prime."},
+  en:{t:'Saignée', alt:'Bleeding', sub:'Drawn from a red vat',
+   html:"<p>A vat is filled as for a red and, after a few hours, part of the pink juice is ‘bled’ off. The red left behind, with more skins for less juice, comes out more concentrated.</p>",
+   why:"<b>Why it matters:</b> a coloured, fruity rosé — and a denser red as a bonus."}},
+ r_settle:{ico:'settle', fr:{t:'Débourbage', alt:'Settling', sub:'Un jus propre',
+   html:"<p>Comme pour un blanc, le jus est refroidi et laissé au repos pour que les bourbes tombent, puis le jus clair est soutiré.</p>",
+   why:"<b>Pourquoi c’est important :</b> un jus propre donne un rosé net et aromatique."},
+  en:{t:'Settling', alt:'Débourbage', sub:'A clean juice',
+   html:"<p>As for a white, the juice is chilled and left so the solids drop out, then the clear juice is racked off.</p>",
+   why:"<b>Why it matters:</b> clean juice gives a clean, aromatic rosé."}},
+ r_ferment:{ico:'ferment', fr:{t:'Fermentation fraîche', alt:'Cool fermentation', sub:'Comme pour un blanc',
+   html:"<p>À partir d’ici, le rosé suit la <b>route du vin blanc</b> : le jus fermente au frais en cuve pour garder ses arômes délicats de fruits rouges et de fleurs.</p>",
+   why:"<b>Pourquoi c’est important :</b> la maîtrise de la température protège le caractère frais et fruité qu’on aime dans le rosé."},
+  en:{t:'Cool fermentation', alt:'Fermentation fraîche', sub:'Like a white wine',
+   html:"<p>From here rosé follows the <b>white-wine road</b>: the juice ferments cool in tank to keep its delicate red-fruit and floral aromas.</p>",
+   why:"<b>Why it matters:</b> temperature control protects the fresh, fruity character rosé is loved for."}},
+ r_thermo:{ico:'thermo', fr:{t:'Températures', alt:'Temperature control', sub:'Au frais',
+   html:"<p>La cuve est refroidie pour fermenter à basse température, souvent entre 14 et 18 °C.</p>",
+   why:"<b>Pourquoi c’est important :</b> au frais, les arômes de fruits rouges restent dans le vin."},
+  en:{t:'Temperature', alt:'Maîtrise des températures', sub:'Kept cool',
+   html:"<p>The tank is cooled to ferment at low temperature, often between 14 and 18 °C.</p>",
+   why:"<b>Why it matters:</b> kept cool, the red-fruit aromas stay in the wine."}},
+ r_elevage:{ico:'cuve', fr:{t:'Élevage court', alt:'Short maturing', sub:'Quelques mois en cuve',
+   html:"<p>Quelques mois en cuve, souvent sur lies fines ; la malolactique est généralement bloquée pour garder la fraîcheur. Quelques rosés de garde passent en barrique.</p>",
+   why:"<b>Pourquoi c’est important :</b> le rosé se boit pour son fruit — on ne le fait pas attendre."},
+  en:{t:'Short maturing', alt:'Élevage court', sub:'A few months in tank',
+   html:"<p>A few months in tank, often on fine lees; malolactic is usually blocked to keep freshness. A few age-worthy rosés go into barrel.</p>",
+   why:"<b>Why it matters:</b> rosé is drunk for its fruit — it isn't kept waiting."}},
+ r_clarify:{ico:'clarify', opt:true, fr:{t:'Collage & filtration', alt:'Fining & filtering', sub:'Une robe brillante',
+   html:"<p>Légèrement collé et clarifié pour une robe limpide et brillante.</p>",
+   why:"<b>Pourquoi c’est important :</b> la couleur d’un rosé fait partie de son charme : elle doit être éclatante."},
+  en:{t:'Fining & filtering', alt:'Collage & filtration', sub:'A bright colour',
+   html:"<p>Lightly fined and clarified for a clear, bright colour.</p>",
+   why:"<b>Why it matters:</b> a rosé's colour is part of its charm — it must shine."}},
+ r_bottle:{ico:'bottle', fr:{t:'Mise en bouteille', alt:'Bottling', sub:'Vendu jeune',
+   html:"<p>Mis en bouteille tôt. L’immense majorité des rosés est faite pour être bue fraîche dans l’année.</p>",
+   why:"<b>Pourquoi c’est important :</b> le rosé est à son meilleur jeune et frais — la plupart ne sont pas faits pour vieillir."},
+  en:{t:'Bottling', alt:'Mise en bouteille', sub:'Released young',
+   html:"<p>Bottled early. The vast majority of rosé is made to be drunk chilled within the year.</p>",
+   why:"<b>Why it matters:</b> rosé is at its best young and fresh — most isn't meant to age."}}
 };
 
-/* ---------- FRENCH DATA (2026-10-19) — same keys; `fr` holds the English name in this set ---------- */
-const GLOSS_FR = {
- "sulphur": [
-  "Soufre (SO₂) — <i>sulphur</i>",
-  "Le dioxyde de soufre, principal antioxydant et antiseptique du vigneron. Un peu protège le jus et le vin de l’oxydation et des micro-organismes indésirables ; les vins « nature » cherchent à en mettre le moins possible."
- ],
- "must": [
-  "Moût — <i>must</i>",
-  "Le jus de raisin fraîchement foulé ou pressé, avec (pour les rouges) les pellicules, la pulpe et les pépins, avant et pendant la fermentation."
- ],
- "foudres": [
-  "Foudre",
-  "Une grande cuve en bois (bien plus grande qu’une barrique), utilisée pour fermenter ou élever le vin sans lui donner beaucoup de goût boisé."
- ],
- "cuvaison": [
-  "Cuvaison",
-  "La période où, pour un vin rouge, jus, pellicules et pépins macèrent ensemble <b>pendant la fermentation alcoolique</b> : c’est là que s’extraient la couleur et les tanins."
- ],
- "pigeage": [
-  "Pigeage — <i>punching down</i>",
-  "Enfoncer le chapeau de marc qui flotte dans le jus, à la main ou au pigeou, pour continuer d’extraire couleur et tanins."
- ],
- "remontage": [
-  "Remontage — <i>pumping over</i>",
-  "Tirer le jus du bas de la cuve et l’arroser sur le chapeau de marc : l’équivalent mécanique du pigeage."
- ],
- "vin de goutte": [
-  "Vin de goutte — <i>free-run wine</i>",
-  "Le vin qui s’écoule de la cuve par simple gravité, avant tout pressurage. Généralement la fraction la plus fine."
- ],
- "vin de presse": [
-  "Vin de presse — <i>press wine</i>",
-  "Le vin extrait en pressant le marc une fois le vin de goutte écoulé. Plus coloré et plus tannique ; assemblé en partie, ou gardé à part."
- ],
- "marc": [
-  "Marc — <i>pomace</i>",
-  "Le gâteau de pellicules, pépins et pulpe qui reste après le pressurage. Il peut être distillé pour faire l’eau-de-vie qui porte aussi le nom de <i>marc</i>."
- ],
- "malolactic fermentation": [
-  "Fermentation malolactique — <i>FML</i>",
-  "Une seconde fermentation, due à des bactéries, qui transforme l’acide malique, mordant, en acide lactique, plus doux. Systématique pour les rouges ; facultative pour les blancs, à qui elle donne une note plus ronde, « beurrée »."
- ],
- "malolactique": [
-  "Fermentation malolactique",
-  "Voir <i>fermentation malolactique</i> : des bactéries transforment l’acide malique, mordant, en acide lactique, plus doux, ce qui arrondit le vin."
- ],
- "macerated": [
-  "Macération",
-  "Laisser le jus au contact des pellicules pour en extraire couleur, tanins et arômes. Longue pour les rouges, brève ou absente pour les blancs, courte pour les rosés."
- ],
- "débourbage": [
-  "Débourbage",
-  "Laisser reposer le jus blanc fraîchement pressé pour que les grosses particules (les « bourbes ») tombent au fond, puis soutirer le jus clair avant la fermentation."
- ],
- "élevage": [
-  "Élevage",
-  "Littéralement « élever » le vin : sa maturation après la fermentation, en barrique, en foudre ou en cuve, jusqu’à ce qu’il soit prêt à être mis en bouteille."
- ],
- "collage": [
-  "Collage — <i>fining</i>",
-  "Ajouter une colle (blanc d’œuf, bentonite, gélatine…) qui fixe les troubles et les particules dures et les entraîne au fond : le vin s’éclaircit et s’assouplit."
- ],
- "bentonite": [
-  "Bentonite",
-  "Une argile naturelle utilisée pour coller les vins blancs : elle capte les protéines instables qui troubleraient le vin, puis se dépose."
- ],
- "vin de garde": [
-  "Vin de garde",
-  "Un vin fait pour vieillir — avec la structure (tanins, acidité, concentration) pour s’améliorer des années en bouteille, par opposition à un vin à boire jeune."
- ],
- "Botrytis cinerea": [
-  "Botrytis cinerea — pourriture noble",
-  "Un champignon bienfaisant qui, lors d’un automne humide puis sec, flétrit les raisins et concentre leur sucre et leurs arômes : le secret du sauternes, du tokaji et des grands liquoreux."
- ],
- "passerillage": [
-  "Passerillage",
-  "Faire sécher les raisins pour concentrer leur sucre — laissés sur la vigne au-delà de la maturité, ou sur des claies de paille — sans pourriture noble. La base de nombreux <i>vins de paille</i>."
- ],
- "mutage": [
-  "Mutage",
-  "Arrêter la fermentation en ajoutant de l’alcool neutre de raisin : il tue les levures alors qu’il reste du sucre, ce qui donne les <i>vins doux naturels</i> et les vins de type porto."
- ],
- "grand vin": [
-  "Grand vin",
-  "Le vin le plus prestigieux d’un producteur — issu des raisins les plus mûrs et de l’élevage le plus soigné (et le plus long)."
- ]
-};
-const S_FR = {
- "red": {
-  "label": "Vin rouge",
-  "cls": "red",
-  "steps": [
-   {
-    "t": "Vendange",
-    "fr": "Harvesting",
-    "sub": "À la main ou à la machine",
-    "ph": "Étape 1",
-    "html": "<p>Les raisins sont cueillis soit <b>à la main</b> — plus délicatement, et c’est la seule solution sur les coteaux raides ou en terrasses — soit <b>à la machine</b>, plus rapide et moins chère. La vendange manuelle permet un premier tri des grappes saines dès la vigne.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la date et le mode de cueillette fixent le sucre, l’acidité et l’état sanitaire des raisins — tout le reste en dépend."
-   },
-   {
-    "t": "Tri",
-    "fr": "Sorting",
-    "sub": "Écarter les fruits verts ou pourris",
-    "ph": "Étape 2",
-    "html": "<p>Sur une <b>table de tri</b> (ou un trieur optique), on retire les baies vertes, passerillées ou pourries, les feuilles et autres débris, pour ne garder que des fruits sains.</p>",
-    "why": "<b>Pourquoi c’est important :</b> une simple poignée de pourri ou de raisins verts peut gâter toute une cuve."
-   },
-   {
-    "t": "Foulage & éraflage",
-    "fr": "Crushing & Destemming",
-    "sub": "Facultatif — certains gardent les grappes entières",
-    "ph": "Étape 3",
-    "html": "<p>L’<b>érafloir-fouloir</b> fait éclater les baies pour libérer le jus et, le plus souvent, les détache de la rafle. Certains rouges sont vinifiés en <b>grappes entières</b> (macération carbonique dans le Beaujolais, vendange entière dans le Rhône et en Bourgogne). On peut ajouter ici un peu de <span class='g' data-g='sulphur'>soufre</span>.</p>",
-    "why": "<b>Pourquoi c’est important :</b> mûres, les rafles apportent de la tenue et une note poivrée ; vertes, des tanins durs — d’où « facultatif ».",
-    "opt": true
-   },
-   {
-    "t": "Cuvaison",
-    "fr": "Maceration + Fermentation",
-    "sub": "Macération et fermentation, ensemble",
-    "ph": "Étape 4",
-    "html": "<p>C’est le cœur de la vinification en rouge. Dans la cuve, les levures transforment le sucre en alcool <b>pendant</b> que le jus macère avec les pellicules : c’est la <span class='g' data-g='cuvaison'>cuvaison</span>. Le chapeau de marc qui flotte est réincorporé par <span class='g' data-g='pigeage'>pigeage</span> ou par <span class='g' data-g='remontage'>remontage</span> pour extraire couleur et tanins. La température est contrôlée ; l’étape peut durer de quelques jours à plusieurs semaines.</p>",
-    "why": "<b>Pourquoi c’est important :</b> presque toute la couleur, les tanins et la structure d’un vin rouge se construisent ici."
-   },
-   {
-    "t": "Pressurage",
-    "fr": "Pressing",
-    "sub": "Vin de goutte et vin de presse",
-    "ph": "Étape 5",
-    "html": "<p>Le <span class='g' data-g='vin de goutte'>vin de goutte</span> s’écoule d’abord ; le <span class='g' data-g='marc'>marc</span> restant est ensuite pressé pour en tirer le <span class='g' data-g='vin de presse'>vin de presse</span>, plus sombre et plus ferme. Le vigneron décide quelle part de vin de presse réassembler, ou pas.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le vin de presse apporte couleur et mâche — un peu donne de la profondeur, trop rend le vin dur.",
-    "opt": true
-   },
-   {
-    "t": "Fermentation malolactique",
-    "fr": "Malolactic Fermentation",
-    "sub": "Assouplir l’acidité",
-    "ph": "Étape 6",
-    "html": "<p>Une seconde fermentation, due à des <b>bactéries</b>, transforme l’acide malique, mordant, en acide lactique, plus doux. Pour les rouges, elle est pratiquement toujours faite, et elle stabilise aussi le vin.</p>",
-    "why": "<b>Pourquoi c’est important :</b> elle arrondit un vin jeune et acide, et évite que la transformation se fasse plus tard, en bouteille."
-   },
-   {
-    "t": "Élevage en barrique",
-    "fr": "Barrel Ageing",
-    "sub": "Facultatif — jusqu’à ~24 mois",
-    "ph": "Étape 7",
-    "html": "<p>Un <span class='g' data-g='vin de garde'>vin de garde</span> est élevé (<span class='g' data-g='élevage'>élevage</span>) en <b>barriques</b> de chêne ou en <span class='g' data-g='foudres'>foudres</span> plus grands, parfois jusqu’à deux ans. Le bois neuf apporte des notes épicées et des tanins ; le bois plus ancien laisse surtout le vin respirer et se poser.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le bois et le temps fondent les tanins et ajoutent de la complexité — mais les vins de tous les jours s’en passent pour rester frais et abordables.",
-    "opt": true
-   },
-   {
-    "t": "Collage & filtration",
-    "fr": "Fining & Filtering",
-    "sub": "Facultatif — clarifier le vin",
-    "ph": "Étape 8",
-    "html": "<p>Pour polir le vin avant la mise en bouteille, on peut le <b>coller</b> — traditionnellement au <b>blanc d’œuf</b> (<span class='g' data-g='collage'>collage</span>) — et/ou le <b>filtrer</b>. Les deux éliminent les troubles et les particules dures. Certains producteurs ne font ni l’un ni l’autre et mettent en bouteille « non collé, non filtré ».</p>",
-    "why": "<b>Pourquoi c’est important :</b> le vin devient limpide et stable, même si une filtration poussée peut lui enlever un peu de texture.",
-    "opt": true
-   },
-   {
-    "t": "Mise en bouteille",
-    "fr": "Bottling",
-    "sub": "Prêt à vendre ou à garder",
-    "ph": "Étape 9",
-    "html": "<p>Le vin terminé est mis en bouteille, bouché ou capsulé, puis étiqueté. Les vins de garde peuvent encore reposer des mois ou des années avant leur mise en vente.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le voyage de la vigne au verre est achevé — le reste est affaire de patience."
-   }
-  ]
- },
- "white": {
-  "label": "Vin blanc",
-  "cls": "white",
-  "steps": [
-   {
-    "t": "Vendange",
-    "fr": "Harvesting",
-    "sub": "Souvent plus tôt, pour garder l’acidité",
-    "ph": "Étape 1",
-    "html": "<p>Comme pour le rouge — à la main ou à la machine — mais les blancs sont souvent cueillis <b>plus tôt</b> et à la <b>fraîcheur du matin ou de la nuit</b>, pour préserver l’acidité et les arômes.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la vivacité et le parfum d’un blanc se perdent vite avec la surmaturité ou la chaleur."
-   },
-   {
-    "t": "Tri",
-    "fr": "Sorting",
-    "sub": "Écarter les fruits indésirables",
-    "ph": "Étape 2",
-    "html": "<p>Les baies abîmées ou vertes et les débris sont retirés avant le pressurage.</p>",
-    "why": "<b>Pourquoi c’est important :</b> sans macération pour les masquer, les défauts se voient vite dans un vin blanc."
-   },
-   {
-    "t": "Foulage / éraflage",
-    "fr": "Crushing / Destemming",
-    "sub": "Facultatif — souvent pressurage direct",
-    "ph": "Étape 3",
-    "html": "<p>Les blancs sont souvent <b>pressés en grappes entières</b>, sans foulage, pour obtenir le jus le plus net. Quand on foule, c’est en douceur, et le contact avec les pellicules est volontairement bref ou absent.</p>",
-    "why": "<b>Pourquoi c’est important :</b> une longue macération donnerait de la couleur et une amertume phénolique que la plupart des blancs ne recherchent pas.",
-    "opt": true
-   },
-   {
-    "t": "Pressurage",
-    "fr": "Pressing",
-    "sub": "Le jus est extrait tout de suite",
-    "ph": "Étape 4",
-    "html": "<p>Contrairement au rouge, les blancs sont <b>pressés avant la fermentation</b> : les pellicules sont séparées tout de suite et seul le jus continue. Le <b>résidu</b> peut servir pour du vin de table ordinaire.</p>",
-    "why": "<b>Pourquoi c’est important :</b> presser avant de fermenter est <i>la</i> différence fondamentale entre vinification en blanc et en rouge."
-   },
-   {
-    "t": "Débourbage",
-    "fr": "Débourbage / Clarification",
-    "sub": "Laisser reposer le jus",
-    "ph": "Étape 5",
-    "html": "<p>Le jus trouble est refroidi et laissé au repos pour que les grosses particules (les « bourbes ») tombent ; le jus clair est soutiré avant la fermentation. Un peu de <span class='g' data-g='sulphur'>soufre</span> le protège entre-temps.</p>",
-    "why": "<b>Pourquoi c’est important :</b> fermenter un jus propre donne un vin plus pur et plus précis."
-   },
-   {
-    "t": "Fermentation alcoolique",
-    "fr": "Fermentation",
-    "sub": "Plus fraîche que pour le rouge",
-    "ph": "Étape 6",
-    "html": "<p>Les levures transforment le sucre en alcool, généralement à <b>basse température</b> (12–18 °C) en cuve — ou, pour les grands vins (blancs de Bourgogne, grands bordeaux), en barrique de chêne.</p>",
-    "why": "<b>Pourquoi c’est important :</b> une fermentation fraîche et lente préserve les arômes fragiles, floraux et fruités."
-   },
-   {
-    "t": "Fermentation malolactique",
-    "fr": "Malolactic Fermentation",
-    "sub": "Facultative pour les blancs",
-    "ph": "Étape 7",
-    "html": "<p>Elle n’est pas automatique pour les blancs. On la <b>favorise</b> pour les styles riches, élevés sous bois (blancs de Bourgogne), pour leur donner une rondeur crémeuse — et on la <b>bloque</b> pour les styles vifs et aromatiques (sauvignon, riesling), pour garder leur fraîcheur.</p>",
-    "why": "<b>Pourquoi c’est important :</b> c’est le choix de style le plus décisif entre un blanc « beurré » et un blanc « vif ».",
-    "opt": true
-   },
-   {
-    "t": "Collage & clarification",
-    "fr": "Fining & Clarification",
-    "sub": "Souvent à la bentonite",
-    "ph": "Étape 8",
-    "html": "<p>Les blancs sont généralement collés — souvent avec de l’argile, la <span class='g' data-g='bentonite'>bentonite</span>, qui retire les protéines instables — puis clarifiés ou filtrés pour rester limpides et ne pas se troubler.</p>",
-    "why": "<b>Pourquoi c’est important :</b> un blanc trouble en rayon paraît défectueux, même s’il est bon.",
-    "opt": true
-   },
-   {
-    "t": "Mise en bouteille",
-    "fr": "Bottling",
-    "sub": "Le plus souvent vendu jeune",
-    "ph": "Étape 9",
-    "html": "<p>La plupart des blancs sont mis en bouteille et vendus jeunes pour saisir leur fraîcheur ; quelques blancs de garde sont gardés plus longtemps.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la fraîcheur est la valeur première de la plupart des blancs — une mise rapide la protège."
-   }
-  ]
- },
- "sweet": {
-  "label": "Liquoreux & vendanges tardives",
-  "cls": "sweet",
-  "steps": [
-   {
-    "t": "Concentrer les raisins",
-    "fr": "Concentrating the Grapes",
-    "sub": "Botrytis · séchage · gel",
-    "ph": "Étape 1",
-    "html": "<p>La douceur commence à la vigne, en concentrant le sucre à l’extrême : le <span class='g' data-g='Botrytis cinerea'>Botrytis cinerea</span> (pourriture noble) flétrit les baies (sauternes, tokaji, sélection de grains nobles d’Alsace) ; le <span class='g' data-g='passerillage'>passerillage</span> les sèche sur la souche ou sur la paille ; ou bien on laisse les raisins <b>geler</b> pour le vin de glace.</p>",
-    "why": "<b>Pourquoi c’est important :</b> impossible de tricher — un grand liquoreux se fait avec une fraction de la récolte normale."
-   },
-   {
-    "t": "Tries successives",
-    "fr": "Selective Harvest",
-    "sub": "Plusieurs passages, baie par baie",
-    "ph": "Étape 2",
-    "html": "<p>Les raisins botrytisés mûrissent inégalement : les vendangeurs passent <b>plusieurs fois</b> dans la vigne (les <i>tries</i>), en ne prenant que les baies flétries à leur optimum. Un travail minutieux pour un rendement minuscule.</p>",
-    "why": "<b>Pourquoi c’est important :</b> ce travail manuel explique la rareté et le prix des plus grands liquoreux."
-   },
-   {
-    "t": "Pressurage",
-    "fr": "Pressing",
-    "sub": "Lent — le jus est un sirop",
-    "ph": "Étape 3",
-    "html": "<p>Les raisins déshydratés ne donnent que très peu de jus, et lentement. Il en sort un moût extrêmement sucré.</p>",
-    "why": "<b>Pourquoi c’est important :</b> les rendements peuvent tomber au quart de ceux d’un vin sec — la concentration se paie en quantité."
-   },
-   {
-    "t": "Fermentation partielle",
-    "fr": "Fermentation (partial)",
-    "sub": "S’arrête avec du sucre restant",
-    "ph": "Étape 4",
-    "html": "<p>Les levures commencent à transformer le sucre en alcool mais <b>ne peuvent pas finir</b> : la masse de sucre et l’alcool qui monte les épuisent. La fermentation est volontairement <b>arrêtée</b> par le froid et l’ajout de <span class='g' data-g='sulphur'>soufre</span> alors qu’il reste beaucoup de sucre naturel.</p>",
-    "why": "<b>Pourquoi c’est important :</b> l’équilibre entre alcool, sucre et acidité trouvé ici définit tout le vin."
-   },
-   {
-    "t": "Mutage / sulfitage",
-    "fr": "Stopping & Stabilising",
-    "sub": "Éliminer les levures",
-    "ph": "Étape 5",
-    "html": "<p>Les levures restantes sont éliminées par le froid, la centrifugation, la pasteurisation ou le soutirage, pour qu’elles ne repartent pas. (Pour les <i>vins doux naturels</i>, la fermentation est arrêtée en ajoutant de l’alcool de raisin : le <span class='g' data-g='mutage'>mutage</span>.) Le sucre résiduel se situe le plus souvent vers <b>50–150 g/L</b>.</p>",
-    "why": "<b>Pourquoi c’est important :</b> une bouteille qui refermenterait serait perdue — la stabilité est indispensable pour un vin doux.",
-    "opt": true
-   },
-   {
-    "t": "Élevage & mise",
-    "fr": "Ageing & Bottling",
-    "sub": "Souvent très longue garde",
-    "ph": "Étape 6",
-    "html": "<p>Beaucoup de liquoreux font un long <span class='g' data-g='élevage'>élevage</span> (souvent en barrique) et sont réputés pour leur longévité : ils évoluent pendant des décennies en bouteille.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le sucre et l’acidité sont des conservateurs naturels — ce sont parmi les vins de plus longue garde."
-   }
-  ]
- },
- "rose": {
-  "label": "Rosé",
-  "cls": "rose",
-  "steps": [
-   {
-    "t": "Vendange & tri",
-    "fr": "Harvesting & Sorting",
-    "sub": "Raisins noirs, cueillis frais",
-    "ph": "Étape 1",
-    "html": "<p>Le rosé se fait avec des <b>raisins noirs</b>, en général cueillis pour garder une acidité vive, puis triés comme pour tout vin de qualité.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le rosé vit de sa fraîcheur : il faut des raisins sains et croquants."
-   },
-   {
-    "t": "Macération courte",
-    "fr": "Brief Skin Contact",
-    "sub": "Quelques heures, pas des jours",
-    "ph": "Étape 2",
-    "html": "<p>La couleur vient d’une macération <b>courte</b> sur les pellicules — quelques heures seulement. Deux voies : le <b>pressurage direct</b> (pressé presque comme un blanc, très pâle — le style provençal) ou la <b>saignée</b>, où l’on « saigne » du jus rose d’une cuve de rouge.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la durée de macération fixe exactement la couleur d’un rosé, du plus pâle au plus soutenu."
-   },
-   {
-    "t": "Pressurage / saignée",
-    "fr": "Pressing / Running-off",
-    "sub": "Séparer le jus des pellicules",
-    "ph": "Étape 3",
-    "html": "<p>Le jus légèrement coloré est séparé des pellicules. Avec la <b>saignée</b>, le vin rouge resté dans la cuve s’en trouve concentré.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la réglementation européenne interdit de mélanger rouge et blanc pour faire un rosé tranquille — la couleur doit venir des pellicules."
-   },
-   {
-    "t": "Fermentation fraîche",
-    "fr": "Cool Fermentation",
-    "sub": "Comme pour un blanc",
-    "ph": "Étape 4",
-    "html": "<p>À partir d’ici, le rosé suit la <b>route du vin blanc</b> : le jus fermente au frais en cuve pour garder ses arômes délicats de fruits rouges et de fleurs.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la maîtrise de la température protège le caractère frais et fruité qu’on aime dans le rosé."
-   },
-   {
-    "t": "Collage & mise",
-    "fr": "Fining & Bottling",
-    "sub": "Vendu jeune",
-    "ph": "Étape 5",
-    "html": "<p>Légèrement collé et clarifié, puis mis en bouteille tôt. L’immense majorité des rosés est faite pour être bue fraîche dans l’année.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le rosé est à son meilleur jeune et frais — la plupart ne sont pas faits pour vieillir.",
-    "opt": true
-   }
-  ]
- }
+const GL = {
+ sulphur:{fr:['Soufre (SO₂)','Le principal antioxydant et antiseptique du vigneron ; un peu protège le jus de l’oxydation et des micro-organismes indésirables.'],en:['Sulphur (SO₂)','The winemaker’s main antioxidant and antiseptic; a little protects juice from oxidation and stray microbes.']},
+ cuvaison:{fr:['Cuvaison','La période où jus, pellicules et pépins macèrent ensemble pendant la fermentation alcoolique.'],en:['Cuvaison','The period when juice, skins and pips macerate together during alcoholic fermentation.']},
+ pigeage:{fr:['Pigeage','Enfoncer le chapeau de marc dans le jus pour continuer d’extraire couleur et tanins.'],en:['Pigeage','‘Punching down’ the cap of skins into the juice to keep extracting colour and tannin.']},
+ remontage:{fr:['Remontage','Tirer le jus du bas de la cuve et l’arroser sur le chapeau de marc.'],en:['Remontage','‘Pumping over’ juice from the bottom of the vat onto the cap of skins.']},
+ marc:{fr:['Marc','Le gâteau de pellicules, pépins et pulpe qui reste en cuve ou après pressurage.'],en:['Marc','The cake of skins, pips and pulp left in the vat or after pressing (pomace).']},
+ 'vin de goutte':{fr:['Vin de goutte','Le vin qui s’écoule de la cuve par simple gravité, avant tout pressurage.'],en:['Vin de goutte','Free-run wine: what flows from the vat by gravity, before pressing.']},
+ 'vin de presse':{fr:['Vin de presse','Le vin extrait en pressant le marc ; plus coloré et plus tannique.'],en:['Vin de presse','Press wine, squeezed from the marc; darker and more tannic.']},
+ 'élevage':{fr:['Élevage','La maturation du vin après la fermentation, jusqu’à la mise en bouteille.'],en:['Élevage','The maturing of the wine after fermentation, until bottling.']},
+ 'vin de garde':{fr:['Vin de garde','Un vin fait pour vieillir et s’améliorer des années en bouteille.'],en:['Vin de garde','A wine built to age and improve for years in bottle.']},
+ collage:{fr:['Collage','Ajouter une colle (blanc d’œuf, bentonite…) qui entraîne les troubles au fond.'],en:['Collage — fining','Adding an agent (egg white, bentonite…) that drags haze to the bottom.']},
+ bentonite:{fr:['Bentonite','Une argile naturelle qui capte les protéines instables des vins blancs et rosés, puis se dépose.'],en:['Bentonite','A natural clay that grabs unstable proteins in white and rosé wines, then settles out.']},
+ 'Botrytis cinerea':{fr:['Botrytis cinerea — pourriture noble','Un champignon bienfaisant qui, lors d’un automne humide puis sec, flétrit les raisins et concentre sucre et arômes.'],en:['Botrytis cinerea — noble rot','A benign fungus that, in a damp-then-dry autumn, shrivels the grapes and concentrates sugar and flavour.']},
+ passerillage:{fr:['Passerillage','Faire sécher les raisins, sur la souche ou sur claies, pour concentrer leur sucre — sans pourriture noble.'],en:['Passerillage','Drying the grapes, on the vine or on mats, to concentrate their sugar — without noble rot.']},
+ mutage:{fr:['Mutage','Arrêter la fermentation en ajoutant de l’alcool neutre de raisin : les levures meurent, le sucre reste.'],en:['Mutage','Stopping fermentation by adding neutral grape spirit: the yeast dies, the sugar stays.']}
 };
 
-/* ---------- LANGUAGE (2026-10-19): French by default, English via the site menu ---------- */
+/* ================= CHART LAYOUT =================
+   {id} = main step; {fork:[…], label} = branches that rejoin;
+   {acts:[…]} on a step = small action chips inside its card                  */
+const PH = {
+  vigne:{fr:'À la vigne', en:'In the vineyard'},
+  chai:{fr:'Au chai — la vinification', en:'In the cellar — winemaking'},
+  elev:{fr:'L’élevage', en:'Maturing'},
+  mise:{fr:'La mise', en:'Bottling'}
+};
+const EITHER = n => ({fr:(n?n+' · ':'')+'au choix', en:(n?n+' · ':'')+'either'});
+const WINES = {
+ red:{short:{fr:'Rouge',en:'Red'}, name:{fr:'rouge',en:'red'}, label:{fr:'Vin rouge',en:'Red wine'}, hash:'rouge',
+  intro:{fr:'La couleur et les tanins viennent des pellicules : le jus fermente <b>avec</b> elles, puis on presse.',
+         en:'Colour and tannin come from the skins: the juice ferments <b>with</b> them, and is pressed afterwards.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'harvest', n:1}, {fork:['hand','machine'], label:EITHER()}, {id:'sort', n:2}]},
+   {phase:PH.chai, items:[{fork:['destem','whole'], label:EITHER(3)}, {id:'cuvaison', n:4, acts:['pigeage','remontage','thermo']},
+     {id:'ecoulage', n:5}, {fork:['goutte','press'], label:{fr:'deux fractions',en:'two fractions'}}, {id:'blend', n:6}, {id:'malo', n:7}]},
+   {phase:PH.elev, items:[{id:'elevage', n:8}, {fork:['barrique','foudre','cuve'], label:EITHER()}, {id:'clarify', n:9, acts:['egg','filter']}]},
+   {phase:PH.mise, items:[{id:'bottle', n:10}]}
+ ]},
+ white:{short:{fr:'Blanc',en:'White'}, name:{fr:'blanc',en:'white'}, label:{fr:'Vin blanc',en:'White wine'}, hash:'blanc',
+  intro:{fr:'On presse <b>avant</b> de fermenter : seul le jus continue, sans les pellicules. Tout se joue sur la fraîcheur.',
+         en:'The grapes are pressed <b>before</b> fermenting: only the juice goes on, without the skins. Freshness is everything.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'w_harvest', n:1}, {fork:['hand','machine'], label:EITHER()}, {id:'w_sort', n:2}]},
+   {phase:PH.chai, items:[{fork:['w_whole','w_destem'], label:EITHER(3)}, {id:'w_press', n:4}, {id:'w_settle', n:5},
+     {id:'w_ferment', n:6, acts:['w_thermo']}, {fork:['w_tank','w_barrel'], label:EITHER()},
+     {fork:['w_maloyes','w_malono'], label:{fr:'7 · malolactique : au choix',en:'7 · malolactic: either'}}]},
+   {phase:PH.elev, items:[{id:'w_elevage', n:8, acts:['w_baton']}, {id:'w_clarify', n:9, acts:['w_clay','w_cold','filter']}]},
+   {phase:PH.mise, items:[{id:'w_bottle', n:10}]}
+ ]},
+ sweet:{short:{fr:'Liquoreux',en:'Sweet'}, name:{fr:'liquoreux',en:'sweet'}, label:{fr:'Liquoreux & vins doux',en:'Sweet wines'}, hash:'liquoreux',
+  intro:{fr:'Tout part de raisins hyper-concentrés, et d’une fermentation que l’on <b>arrête</b> avant que le sucre ne soit mangé.',
+         en:'It all starts with super-concentrated grapes, and a fermentation that is <b>stopped</b> before the sugar is used up.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'s_conc', n:1}, {fork:['s_botrytis','s_dry','s_ice'], label:EITHER()}, {id:'s_tries', n:2}]},
+   {phase:PH.chai, items:[{id:'s_press', n:3}, {id:'s_ferment', n:4},
+     {fork:['s_stop','s_mutage'], label:{fr:'5 · arrêter la fermentation',en:'5 · stopping the fermentation'}}]},
+   {phase:PH.elev, items:[{id:'s_elevage', n:6}, {fork:['s_barrel','s_oxy'], label:{fr:'selon le style',en:'depending on style'}}]},
+   {phase:PH.mise, items:[{id:'s_bottle', n:7}]}
+ ]},
+ rose:{short:{fr:'Rosé',en:'Rosé'}, name:{fr:'rosé',en:'rosé'}, label:{fr:'Rosé',en:'Rosé'}, hash:'rose',
+  intro:{fr:'Des raisins noirs, mais quelques heures seulement sur les pellicules ; ensuite, le rosé suit la route du blanc.',
+         en:'Black grapes, but only a few hours on the skins; after that, rosé follows the white-wine road.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'r_harvest', n:1}]},
+   {phase:PH.chai, items:[{fork:['r_direct','r_mac','r_saignee'], label:{fr:'2 · trois méthodes',en:'2 · three methods'}},
+     {id:'r_settle', n:3}, {id:'r_ferment', n:4, acts:['r_thermo']}]},
+   {phase:PH.elev, items:[{id:'r_elevage', n:5}, {id:'r_clarify', n:6, acts:['w_clay','filter']}]},
+   {phase:PH.mise, items:[{id:'r_bottle', n:7}]}
+ ]}
+};
+const ORDER = ['red','white','sweet','rose'];
+
 const isEN = () => document.documentElement.lang === 'en';
-const SS = () => (isEN() ? S : S_FR);
-const GG = () => (isEN() ? GLOSS : GLOSS_FR);
-const UI = k => ({optional: isEN() ? 'optional' : 'facultatif'})[k];
+const L = o => isEN() ? o.en : o.fr;
+const OPT = () => isEN() ? 'optional' : 'facultatif';
+const chart = document.getElementById('chart');
+let wine = 'red', selected = null;
 
-/* ---------- RENDER ---------- */
-const flowsEl = document.getElementById('flows');
-const detailEl = document.getElementById('detail');
-const emptyEl = document.getElementById('empty');
-let selected = null; // {key, idx}
-
-function buildFlow(key){
-  const d = SS()[key];
-  const f = document.createElement('div');
-  f.className = 'flow '+d.cls;
-  f.innerHTML = '<h2>'+d.label+'</h2>';
-  d.steps.forEach((st,i)=>{
-    if(i>0){ const a=document.createElement('div'); a.className='arrow'; a.textContent='▼'; f.appendChild(a); }
-    const n=document.createElement('div');
-    n.className='node'; n.dataset.key=key; n.dataset.idx=i;
-    n.innerHTML='<div class="n-title">'+st.t+(st.opt?' <span class="badge">'+UI('optional')+'</span>':'')+'</div>'+
-                '<div class="n-fr">'+st.fr+'</div>'+
-                (st.sub?'<div class="n-sub">'+st.sub+'</div>':'');
-    n.addEventListener('click',()=>select(key,i));
-    f.appendChild(n);
+function medal(id){ return '<div class="medal">'+ICO[T[id].ico]+'</div>'; }
+function mainNode(it){
+  const s=T[it.id], x=L(s);
+  let h='<div class="node'+(s.opt?' opt':'')+'" data-id="'+it.id+'">'+(it.n?'<span class="num">'+it.n+'</span>':'')+medal(it.id)+
+    '<div><div class="n-t">'+x.t+(s.opt?' <span class="badge">'+OPT()+'</span>':'')+'</div><div class="n-alt">'+x.alt+'</div><div class="n-sub">'+x.sub+'</div>';
+  if(it.acts){ h+='<div class="acts">'+it.acts.map(a=>'<span class="act" data-id="'+a+'"><i>'+ICO[T[a].ico]+'</i>'+L(T[a]).t+'</span>').join('')+'</div>'; }
+  return h+'</div></div>';
+}
+function fork(it){
+  return '<div class="fork"><span class="fork-lbl">'+L(it.label)+'</span><div class="kids">'+
+    it.fork.map(id=>{const s=T[id],x=L(s); return '<div class="kid'+(s.opt?' opt':'')+'"><div class="ct"></div>'+
+      '<div class="kcard" data-id="'+id+'">'+medal(id)+'<div class="n-t">'+x.t+'</div><div class="n-sub">'+x.sub+'</div>'+(s.opt?'<span class="badge">'+OPT()+'</span>':'')+'</div>'+
+      '<div class="cb"></div></div>';}).join('')+'</div></div>';
+}
+function render(){
+  const W=WINES[wine];
+  document.documentElement.dataset.wine=wine;
+  document.getElementById('h1').innerHTML = isEN() ? 'How <em>'+W.name.en+' wine</em> is made' : 'Comment se fait <em>'+(wine==='sweet'?'le vin liquoreux':'le vin '+W.name.fr)+'</em>';
+  document.title = isEN() ? 'How Wine Is Made — Flow chart' : 'Comment se fait le vin — organigramme';
+  document.getElementById('intro').innerHTML = L(W.intro);
+  document.querySelectorAll('#wines button').forEach(b=>{ const on=b.dataset.w===wine; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=L(WINES[b.dataset.w].short); });
+  let h='';
+  W.flow.forEach((ph,pi)=>{
+    if(pi>0) h+='<div class="vl gap arrow"></div>';
+    h+='<section class="phase"><div class="phase-lbl"><span class="rn">'+['I','II','III','IV'][pi]+'</span>'+L(ph.phase)+'</div>';
+    ph.items.forEach((it,i)=>{
+      if(i>0) h+='<div class="vl'+(it.fork?' short':' arrow')+'"></div>';
+      h+= it.fork ? fork(it) : mainNode(it);
+    });
+    h+='</section>';
   });
-  return f;
+  chart.innerHTML=h;
+  chart.querySelectorAll('[data-id]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation(); select(el.dataset.id);}));
+  if(selected && chart.querySelector('[data-id="'+selected+'"]')) select(selected,true);
+  else { selected=null; detail.style.display='none'; empty.style.display=''; panel.classList.remove('open'); }
 }
 
-function select(key,i){
-  document.querySelectorAll('.node.active').forEach(n=>n.classList.remove('active'));
-  const node=document.querySelector('.node[data-key="'+key+'"][data-idx="'+i+'"]');
-  if(node) node.classList.add('active');
-  const st=SS()[key].steps[i];
-  emptyEl.style.display='none'; detailEl.style.display='block';
-  detailEl.innerHTML =
-    '<div class="ph">'+SS()[key].label+' · '+st.ph+(st.opt?' · '+UI('optional'):'')+'</div>'+
-    '<h3>'+st.t+'</h3>'+
-    '<p class="fr">'+st.fr+'</p>'+
-    st.html+
-    '<div class="why">'+st.why+'</div>';
-  wireGloss(detailEl);
-  if(window.innerWidth<=900 && node) document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+/* ---------- wine toggle ---------- */
+function setWine(w, push){
+  if(!WINES[w] || w===wine && chart.innerHTML) return;
+  wine=w; selected=null;
+  chart.classList.remove('swap'); void chart.offsetWidth; chart.classList.add('swap');
+  render();
+  if(push){ try{ history.replaceState(null,'','#'+WINES[w].hash); }catch(e){} }
 }
-
-/* tabs */
-const shown = new Set(['red','white']);
-function renderTabs(){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',shown.has(t.dataset.k)));
-}
-function renderFlows(){
-  flowsEl.innerHTML='';
-  ['red','white','sweet','rose'].forEach(k=>{ if(shown.has(k)) flowsEl.appendChild(buildFlow(k)); });
-  wireGloss(flowsEl);
-  // keep selection valid
-  if(selected && shown.has(selected.key)) select(selected.key,selected.idx);
-  else { detailEl.style.display='none'; emptyEl.style.display='block'; }
-}
-document.getElementById('tabs').addEventListener('click',e=>{
-  const t=e.target.closest('.tab'); if(!t) return;
-  const k=t.dataset.k;
-  if(shown.has(k)){ if(shown.size>1) shown.delete(k); }
-  else shown.add(k);
-  renderTabs(); renderFlows();
+document.getElementById('wines').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setWine(b.dataset.w,true); });
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea') || !(e.key==='ArrowLeft'||e.key==='ArrowRight') || !e.target.closest('#wines')) return;
+  const i=ORDER.indexOf(wine), j=(i+(e.key==='ArrowRight'?1:ORDER.length-1))%ORDER.length;
+  setWine(ORDER[j],true); document.querySelector('#wines button[data-w="'+ORDER[j]+'"]').focus();
 });
-// track selection
-const _select=select;
-select=function(key,i){ selected={key,idx:i}; _select(key,i); };
+function fromHash(){ const h=decodeURIComponent(location.hash.slice(1)).toLowerCase(); return ORDER.find(k=>WINES[k].hash===h||k===h); }
+window.addEventListener('hashchange',()=>{ const w=fromHash(); if(w) setWine(w); });
 
-/* ---------- GLOSSARY LIST ---------- */
-const gEl=document.getElementById('glossary');
-function renderGloss(){
-  const G=GG(); gEl.innerHTML='';
-  Object.keys(G).sort((a,b)=>G[a][0].localeCompare(G[b][0],isEN()?'en':'fr')).forEach(k=>{
-    // avoid duplicate display entries (malolactique/malolactic map to same idea)
-    if(k==='malolactique') return;
-    const d=document.createElement('div'); d.className='glitem';
-    d.innerHTML='<dt>'+G[k][0]+'</dt><dd>'+G[k][1]+'</dd>';
-    gEl.appendChild(d);
-  });
+/* ---------- detail panel ---------- */
+const panel=document.getElementById('panel'), detail=document.getElementById('detail'), empty=document.getElementById('empty');
+function select(id,quiet){
+  selected=id;
+  chart.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));
+  const el=chart.querySelector('[data-id="'+id+'"]');
+  if(el){ (el.classList.contains('kcard')?el.parentNode:el).classList.add('active'); }
+  const s=T[id], x=L(s);
+  empty.style.display='none'; detail.style.display='block';
+  detail.innerHTML='<div class="head">'+medal(id)+'<div><div class="ph">'+L(WINES[wine].label)+(s.opt?' · '+OPT():'')+'</div><h3>'+x.t+'</h3><div class="alt">'+x.alt+'</div></div></div>'+x.html+'<div class="why">'+x.why+'</div>';
+  wireGloss(detail);
+  if(!quiet) panel.classList.add('open');
 }
-renderGloss();
+document.getElementById('close').addEventListener('click',()=>panel.classList.remove('open'));
 
-/* ---------- TOOLTIPS on .g terms ---------- */
+/* ---------- glossary tooltips ---------- */
 const tip=document.getElementById('tip');
-function lookup(text){
-  const G=GG();
-  const key=text.toLowerCase().trim().replace(/[.,;:]$/,'');
-  if(G[key]) return G[key];
-  for(const k in G){ if(k.toLowerCase()===key) return G[k]; }
-  // partials
-  if(key.includes('malolactic')) return G['malolactic fermentation'];
-  if(key.includes('botrytis')) return G['Botrytis cinerea'];
-  if(key.includes('foudre')) return G['foudres'];
-  if(key.includes('macerat')) return G['macerated'];
-  if(key.includes('grand vin')) return G['grand vin'];
-  return null;
-}
 function wireGloss(scope){
   scope.querySelectorAll('.g').forEach(el=>{
-    if(el.dataset.wired) return; el.dataset.wired='1';
-    el.addEventListener('mouseenter',ev=>{
-      const g=lookup(el.dataset.g||el.textContent); if(!g) return;
-      tip.innerHTML='<b>'+g[0]+'</b><br>'+g[1];
-      tip.style.opacity='1'; moveTip(ev);
-    });
-    el.addEventListener('mousemove',moveTip);
-    el.addEventListener('mouseleave',()=>{tip.style.opacity='0';});
-    el.addEventListener('click',()=>{ // jump to glossary on tap (mobile)
-      document.getElementById('glossary').scrollIntoView({behavior:'smooth'});
-    });
+    const show=ev=>{ const g=GL[el.dataset.g]; if(!g) return; const v=L(g); tip.innerHTML='<b>'+v[0]+'</b><br>'+v[1]; tip.style.opacity='1'; move(ev); };
+    el.addEventListener('mouseenter',show); el.addEventListener('mousemove',move);
+    el.addEventListener('mouseleave',()=>tip.style.opacity='0');
+    el.addEventListener('click',ev=>{ show(ev); setTimeout(()=>tip.style.opacity='0',3500); });
   });
 }
-function moveTip(ev){
-  let x=ev.clientX+14, y=ev.clientY+16;
-  if(x+270>window.innerWidth) x=window.innerWidth-274;
-  if(y+120>window.innerHeight) y=ev.clientY-120;
-  tip.style.left=x+'px'; tip.style.top=y+'px';
-}
+function move(ev){ let x=ev.clientX+14, y=ev.clientY+16; if(x+270>innerWidth) x=innerWidth-274; if(y+120>innerHeight) y=ev.clientY-120; tip.style.left=x+'px'; tip.style.top=y+'px'; }
 
-/* init */
-renderTabs(); renderFlows();
-
-/* redraw the script-built parts when the site menu switches FR/EN (it also swaps the static text) */
-new MutationObserver(() => { renderFlows(); renderGloss(); setTimeout(() => wireGloss(document), 0); })
-  .observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
-
-</script><!--fw-theme:start--><style id="fw-theme-css">
-html[data-theme="dark"] body{color:#ccb4a3;background:#280a11;background-image:radial-gradient(circle at 20% 10%,rgba(58,17,27,0.35),rgba(0,0,0,0) 60%),
-                     radial-gradient(circle at 85% 90%,rgba(180,140,60,0.10),rgba(0,0,0,0) 55%)}
-html[data-theme="dark"] header.top{background:linear-gradient(#3a111b,#280a11)}
-html[data-theme="dark"] header.top h1{color:#ccb4a3}
-html[data-theme="dark"] header.top p{color:#f1e8d8}
-html[data-theme="dark"] .tab{border:1px solid rgba(217,179,107,0.40);background:#3a111b;color:#f1e8d8}
-html[data-theme="dark"] .tab:hover{box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] .hint{color:#f1e8d8}
-html[data-theme="dark"] .node{background:#3a111b;border:1.5px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] .node .n-fr{color:#f1e8d8}
-html[data-theme="dark"] .node .n-sub{color:#f1e8d8}
-html[data-theme="dark"] .badge{background:#280a11;color:#f1e8d8;border:1px solid rgba(217,179,107,0.40)}
-html[data-theme="dark"] .arrow{color:#d897a3}
-html[data-theme="dark"] .panel{background:#3a111b;border:1.5px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] .panel .ph{color:#e4c68b}
-html[data-theme="dark"] .panel .fr{color:#f1e8d8}
-html[data-theme="dark"] .panel .why{background:#280a11}
-html[data-theme="dark"] .panel .why b{color:#ed8391}
-html[data-theme="dark"] .panel .empty{color:#f1e8d8}
-html[data-theme="dark"] .g,html[data-theme="dark"] .gdemo{color:#ed8391}
-html[data-theme="dark"] details.acc{background:#3a111b;border:1px solid rgba(217,179,107,0.40)}
-html[data-theme="dark"] details.acc>summary::after{color:#e4c68b}
-html[data-theme="dark"] details.acc .body{color:#ccb4a3}
-html[data-theme="dark"] .glitem dt{color:#ed8391}
-html[data-theme="dark"] .glitem dd{color:#ccb4a3}
-html[data-theme="dark"] .glitem dd .en{color:#f1e8d8}
-html[data-theme="dark"] footer{color:#f1e8d8}
-html[data-theme="dark"] #tip{box-shadow:0 4px 14px rgba(0,0,0,0.56)}
-html[data-theme="dark"] #tip b{color:#e7ce88}
-
-</style><!--fw-theme:end-->
-
+wine = fromHash() || 'red';
+render();
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+</script>
+</body>
+</html>
