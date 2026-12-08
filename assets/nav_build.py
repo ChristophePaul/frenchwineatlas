@@ -30,7 +30,7 @@ def fold(s):
 
 
 # pages kept out of the menu: drafts not published yet, and the search results page (reached from 🔍)
-HIDDEN = {'Infos/Recherche.html'}
+HIDDEN = {'Infos/Recherche.html', "Infos/How it's made/How wine is made - Illustrated.html"}  # Illustrated retired from menu 2026-12-08
 pages = sorted(str(p.relative_to(SITE)) for p in SITE.rglob('*.html')
                if '_source' not in p.parts and '_backups' not in p.parts and not p.name.startswith('_')
                and str(p.relative_to(SITE)) not in HIDDEN)
@@ -187,7 +187,6 @@ infos = grp('Comprendre le vin', 'Wine knowledge', groups=[
         item(I + 'Geology/Geology_Map.html', 'La géologie des vignobles', 'The geology of the vineyards')]),
     grp('Vinification', 'Wine making', [
         item(I + "How it's made/How wine is made.html", 'Vinification : rouge, blanc, liquoreux, rosé', 'How wine is made: red, white, sweet, rosé'),
-        item(I + "How it's made/How wine is made - Illustrated.html", 'Vinification illustrée', 'How wine is made (illustrated)'),
         item(I + "How it's made/How sparkling wine is made.html", 'Champagne & effervescents', 'Champagne & sparkling wines'),
         item(I + "How it's made/How brandy is made.html", 'Eaux-de-vie', 'Brandy'),
         item(I + 'Barrel_Making/Barrel_Making.html', 'Comment naît une barrique', 'Birth of a wine barrel'),
