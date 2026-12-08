@@ -1,876 +1,931 @@
+<!doctype html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-fr="Comment se fait l’eau-de-vie" data-en="How Brandy Is Made — Cognac, Armagnac & Eau-de-Vie">Comment se fait l’eau-de-vie</title>
-<style>
-  :root{
-    --parch:#f4ecd8; --parch2:#efe4c8; --ink:#2b2018; --ink-soft:#5c4a38;
-    --red:#7a1220; --red-lt:#a83247; --red-bg:#f6e2e2;
-    --white:#6f8b1e; --white-lt:#9bb43f; --white-bg:#eef2dd;
-    --sweet:#b8860b; --sweet-lt:#d4a72c; --sweet-bg:#f7eccf;
-    --rose:#c25b6e; --rose-lt:#dd8595; --rose-bg:#fbe6ea;
-    --gold:#b8892b; --line:#c9b98f; --card:#fbf6e9;
-    --co:#a5581f; --co-lt:#c67f42; --ar:#7c3f16; --ar-lt:#a4652f;
-    --mc:#5f6b74; --mc-lt:#889098;
-    --shadow:0 2px 6px rgba(60,40,20,.18);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    color:var(--ink); background:var(--parch);
-    background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 60%),
-                     radial-gradient(circle at 85% 90%,rgba(180,140,60,.10),transparent 55%);
-    line-height:1.5; -webkit-font-smoothing:antialiased;
-  }
-  header.top{
-    text-align:center; padding:26px 16px 10px;
-    border-bottom:3px double var(--gold);
-    background:linear-gradient(#fbf6e9,#f4ecd8);
-  }
-  .titlerow{display:flex; align-items:center; justify-content:center; gap:20px}
-  .tdeco{flex:0 0 auto; width:48px; height:56px; color:var(--gold); opacity:.9}
-  .tdeco.flip{transform:scaleX(-1)}
-  .tdeco svg{width:100%; height:100%; display:block}
-  @media(max-width:560px){ .tdeco{display:none} }
-  header.top h1{
-    margin:0; font-size:clamp(28px,5vw,46px); font-style:italic; letter-spacing:.5px;
-    font-variant:small-caps; color:var(--ink);
-  }
-  header.top p{margin:6px auto 0; max-width:640px; color:var(--ink-soft); font-size:15px}
-  .wrap{max-width:1180px; margin:0 auto; padding:16px}
-
-  /* toggle bar */
-  .tabs{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:18px 0 6px}
-  .tab{
-    cursor:pointer; border:1px solid var(--line); background:var(--card);
-    padding:9px 18px; border-radius:24px; font-size:15px; font-variant:small-caps;
-    letter-spacing:.4px; color:var(--ink-soft); transition:.15s; user-select:none;
-    font-weight:600;
-  }
-  .tab:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
-  .tab[data-k="red"].on{background:var(--red); color:#fff; border-color:var(--red)}
-  .tab[data-k="white"].on{background:var(--white); color:#fff; border-color:var(--white)}
-  .tab[data-k="sweet"].on{background:var(--sweet); color:#fff; border-color:var(--sweet)}
-  .tab[data-k="rose"].on{background:var(--rose); color:#fff; border-color:var(--rose)}
-  .tab[data-k="cognac"].on{background:var(--co); color:#fff; border-color:var(--co)}
-  .tab[data-k="armagnac"].on{background:var(--ar); color:#fff; border-color:var(--ar)}
-  .tab[data-k="marc"].on{background:var(--mc); color:#fff; border-color:var(--mc)}
-  .hint{text-align:center; font-size:13px; color:var(--ink-soft); font-style:italic; margin:2px 0 14px}
-
-  /* layout: flows + detail panel */
-  .stage{display:grid; grid-template-columns:1fr 380px; gap:22px; align-items:start}
-  @media(max-width:900px){ .stage{grid-template-columns:1fr} }
-
-  .flows{display:flex; gap:26px; justify-content:center; flex-wrap:wrap}
-  .flow{flex:1 1 300px; min-width:270px; max-width:440px}
-  .flow h2{
-    text-align:center; font-variant:small-caps; letter-spacing:1px; margin:0 0 14px;
-    font-size:22px; padding:8px; border-radius:8px; color:#fff;
-  }
-  .flow.red h2{background:linear-gradient(var(--red-lt),var(--red))}
-  .flow.white h2{background:linear-gradient(var(--white-lt),var(--white))}
-  .flow.sweet h2{background:linear-gradient(var(--sweet-lt),var(--sweet))}
-  .flow.rose h2{background:linear-gradient(var(--rose-lt),var(--rose))}
-  .flow.cognac h2{background:linear-gradient(var(--co-lt),var(--co))}
-  .flow.armagnac h2{background:linear-gradient(var(--ar-lt),var(--ar))}
-  .flow.marc h2{background:linear-gradient(var(--mc-lt),var(--mc))}
-
-  .node{
-    position:relative; background:var(--card); border:1.5px solid var(--line);
-    border-left:6px solid var(--nc,#999); border-radius:10px; padding:10px 14px;
-    margin:0 auto; cursor:pointer; box-shadow:var(--shadow); transition:.15s; max-width:360px;
-    display:flex; align-items:center; gap:13px; text-align:left;
-  }
-  .node:hover{transform:translateX(3px); border-color:var(--nc)}
-  .node:hover .icon{transform:scale(1.08) rotate(-3deg)}
-  .node.active{outline:3px solid var(--nc); outline-offset:2px}
-  .node .icon{flex:0 0 46px; width:46px; height:46px; color:var(--nc); transition:.15s}
-  .node .icon svg{width:100%; height:100%; display:block}
-  .node .n-body{flex:1 1 auto; min-width:0}
-  .node .n-title{font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px}
-  .node .n-fr{font-style:italic; color:var(--ink-soft); font-size:13px; margin-top:1px}
-  .node .n-sub{font-size:12.5px; color:var(--ink-soft); margin-top:4px}
-  .badge{
-    font-size:10px; font-variant:small-caps; letter-spacing:.5px; font-weight:700;
-    padding:1px 7px; border-radius:10px; background:var(--parch2); color:var(--ink-soft);
-    border:1px solid var(--line); white-space:nowrap;
-  }
-  .arrow{display:flex; justify-content:center; color:var(--nc,#bbb); font-size:22px; line-height:1; margin:2px 0}
-  .flow.red{--nc:var(--red)} .flow.white{--nc:var(--white)}
-  .flow.sweet{--nc:var(--sweet)} .flow.rose{--nc:var(--rose)}
-  .flow.cognac{--nc:var(--co)} .flow.armagnac{--nc:var(--ar)} .flow.marc{--nc:var(--mc)}
-
-  /* detail panel */
-  .side{position:sticky; top:14px}
-  .panel{
-    background:var(--card); border:1.5px solid var(--line);
-    border-top:5px solid var(--gold); border-radius:12px; padding:20px; box-shadow:var(--shadow);
-    min-height:220px;
-  }
-  @media(max-width:900px){ .side{position:static} }
-  .panel .d-head{display:flex; gap:15px; align-items:center; margin-bottom:8px}
-  .panel .hero{flex:0 0 62px; width:62px; height:62px}
-  .panel .hero svg{width:100%; height:100%; display:block}
-  .panel .ph{font-variant:small-caps; letter-spacing:.5px; color:var(--gold); font-size:13px; font-weight:700}
-  .panel h3{margin:2px 0 2px; font-size:24px}
-  .panel .fr{font-style:italic; color:var(--ink-soft); margin:0 0 12px; font-size:15px}
-  .panel p{margin:0 0 11px; font-size:15px}
-  .panel .why{background:var(--parch2); border-radius:8px; padding:10px 12px; font-size:14px; margin:0 0 11px}
-  .panel .why b{color:var(--red)}
-  .panel .meta{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px}
-  .panel .empty{color:var(--ink-soft); font-style:italic; text-align:center; padding:40px 10px}
-  .g,.gdemo{color:var(--red); border-bottom:1px dotted var(--red); cursor:help; font-weight:600}
-  .gdemo{cursor:default}
-
-  /* hover preview picture (below the detail panel) */
-  #hoverpic{
-    margin:14px 0 0; display:none; text-align:center;
-    background:var(--card); border:1.5px solid var(--line);
-    border-top:5px solid var(--co); border-radius:12px; padding:12px;
-    box-shadow:var(--shadow);
-  }
-  #hoverpic img{max-width:100%; height:auto; border-radius:8px; display:block; margin:0 auto; cursor:zoom-in}
-  #hoverpic figcaption{
-    margin-top:8px; font-variant:small-caps; letter-spacing:.5px;
-    font-size:13px; color:var(--ink-soft);
-  }
-
-  /* enlarged picture (lightbox) */
-  #bigpic{
-    position:fixed; inset:0; z-index:100; display:none;
-    align-items:center; justify-content:center; padding:24px;
-    background:rgba(20,12,6,.72);
-  }
-  #bigpic.show{display:flex}
-  .bigpic-inner{position:relative; max-width:92vw; max-height:92vh}
-  .bigpic-inner img{
-    max-width:92vw; max-height:92vh; width:auto; height:auto; display:block;
-    border-radius:10px; border:3px solid var(--card); box-shadow:0 10px 40px rgba(0,0,0,.5);
-  }
-  #bigpic-close{
-    position:absolute; top:-16px; right:-16px; width:40px; height:40px; padding:0;
-    display:flex; align-items:center; justify-content:center;
-    border-radius:50%; border:2px solid var(--card); background:var(--co); color:#fff;
-    font-size:24px; line-height:1; cursor:pointer; box-shadow:var(--shadow);
-  }
-  #bigpic-close:hover{background:var(--co-lt)}
-
-  /* prose + glossary */
-  section.prose{margin-top:40px; border-top:3px double var(--gold); padding-top:20px}
-  section.prose h2{font-variant:small-caps; letter-spacing:.5px; text-align:center; font-size:26px; margin:0 0 6px}
-  details.acc{background:var(--card); border:1px solid var(--line); border-radius:9px; margin:8px 0; overflow:hidden}
-  details.acc>summary{cursor:pointer; padding:12px 16px; font-weight:700; font-size:17px; list-style:none; display:flex; justify-content:space-between; align-items:center}
-  details.acc>summary::-webkit-details-marker{display:none}
-  details.acc>summary::after{content:"+"; color:var(--gold); font-size:22px; font-weight:400}
-  details.acc[open]>summary::after{content:"–"}
-  details.acc .body{padding:0 16px 14px; font-size:15px; color:var(--ink)}
-  details.acc.red>summary{border-left:6px solid var(--red)}
-  details.acc.white>summary{border-left:6px solid var(--white)}
-  details.acc.sweet>summary{border-left:6px solid var(--sweet)}
-  details.acc.cognac>summary{border-left:6px solid var(--co)}
-  details.acc.armagnac>summary{border-left:6px solid var(--ar)}
-  details.acc.marc>summary{border-left:6px solid var(--mc)}
-
-  .glist{columns:2; column-gap:26px}
-  @media(max-width:640px){ .glist{columns:1} }
-  .glitem{break-inside:avoid; margin:0 0 12px; padding:0 0 0 2px}
-  .glitem dt{font-weight:700; color:var(--red)}
-  .glitem dd{margin:1px 0 0; font-size:14px; color:var(--ink)}
-  .glitem dd .en{color:var(--ink-soft); font-style:italic}
-
-  footer{text-align:center; color:var(--ink-soft); font-size:13px; padding:26px 16px 40px}
-
-  /* tooltip */
-  #tip{position:fixed; z-index:50; max-width:260px; background:#2b2018; color:#f4ecd8;
-    font-size:13px; padding:8px 11px; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.35);
-    pointer-events:none; opacity:0; transition:opacity .12s; line-height:1.4}
-  #tip b{color:var(--sweet-lt)}
-</style>
-
-<header class="top">
+<title>Comment se font les eaux-de-vie — organigramme</title>
 <!--fw-theme:start--><script src="../../assets/theme.js"></script><!--fw-theme:end-->
 <!--fw-favicon:start--><link rel="icon" href="../../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="../../assets/favicon.png" sizes="192x192"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><!--fw-favicon:end-->
-  <div class="titlerow">
-    <span class="tdeco" id="deco1"></span>
-    <h1 data-fr="Comment se fait l’eau-de-vie" data-en="How Brandy Is Made">Comment se fait l’eau-de-vie</h1>
-    <span class="tdeco flip" id="deco2"></span>
-  </div>
-  <p data-fr="Du vin — et du marc, et des fruits mûrs — à l’eau-de-vie : comment la France distille ses grandes eaux-de-vie. Touchez une étape pour en lire le détail, survolez les &lt;span class=&quot;gdemo&quot;&gt;termes soulignés&lt;/span&gt; pour une définition rapide." data-en="From wine — and pomace, and ripe fruit — to spirit: how France distils its great brandies.
-     Tap any step to open the details, hover the &lt;span class=&quot;gdemo&quot;&gt;underlined terms&lt;/span&gt; for a quick definition.">Du vin — et du marc, et des fruits mûrs — à l’eau-de-vie : comment la France distille ses grandes eaux-de-vie. Touchez une étape pour en lire le détail, survolez les <span class="gdemo">termes soulignés</span> pour une définition rapide.</p>
+<style>
+  :root{
+    --parch:#f4ecd8; --parch2:#efe4c8; --card:#fbf6e9; --ink:#2b2018; --ink-soft:#5c4a38;
+    --gold:#b8892b; --line:#c9b98f;
+    --medal-ink:#fbf2e0; --shadow:0 2px 6px rgba(60,40,20,.18);
+    --nc:var(--w);
+  }
+  html[data-theme="dark"]{
+    --parch:#280a11; --parch2:#1f070d; --card:#3a111b; --ink:#f1e8d8; --ink-soft:#ccb4a3;
+    --gold:#e4c68b; --line:rgba(217,179,107,.40);
+    --shadow:0 2px 6px rgba(0,0,0,.35);
+  }
+
+  /* per-spirit palettes */
+  :root{--w:#a0601a; --w-lt:#c98a3c; --w-bg:#f6e7d2}
+  html[data-theme="dark"]{--w:#d39550; --w-lt:#e6b170; --w-bg:#3e2a14}
+  :root[data-wine="armagnac"]{--w:#7b2f22; --w-lt:#a8523f; --w-bg:#f3e0da}
+  html[data-theme="dark"][data-wine="armagnac"]{--w:#c8664f; --w-lt:#de8a74; --w-bg:#40191a}
+  :root[data-wine="marc"]{--w:#6b3a5e; --w-lt:#955f87; --w-bg:#efe1ec}
+  html[data-theme="dark"][data-wine="marc"]{--w:#b47aa5; --w-lt:#cd9cc1; --w-bg:#35192f}
+  :root{--phase:color-mix(in srgb, var(--w) 5%, transparent); --phase-bd:color-mix(in srgb, var(--w) 25%, transparent)}
+
+  /* wine toggle */
+  .wines{position:sticky; top:0; z-index:30; display:flex; justify-content:center; padding:10px 8px; margin:0 -16px 6px;
+    background:color-mix(in srgb, var(--parch) 88%, transparent); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+  .wines .seg{display:inline-flex; gap:4px; padding:4px; border-radius:30px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); max-width:100%}
+  .wines button{font:inherit; display:inline-flex; align-items:center; gap:7px; border:0; background:none; cursor:pointer;
+    padding:7px 15px 7px 9px; border-radius:24px; font-size:15px; font-weight:700; font-variant:small-caps; letter-spacing:.4px;
+    color:var(--ink-soft); transition:background .2s, color .2s; white-space:nowrap}
+  .wines button:hover{background:var(--parch2)}
+  .wines button .dot{width:18px; height:18px; flex:none}
+  .wines button.on{color:#fff; background:var(--c)}
+  .wines button.on .dot path{stroke:#fff}
+  .wines button:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  .wines button[data-w="cognac"]{--c:#a0601a} .wines button[data-w="armagnac"]{--c:#7b2f22} .wines button[data-w="marc"]{--c:#6b3a5e}
+  .wines .seg{flex-wrap:wrap; justify-content:center; border-radius:22px}
+  .note{display:flex; gap:10px; align-items:flex-start; width:100%; max-width:470px; margin:0 0 14px; padding:10px 14px; border-radius:10px;
+    background:var(--w-bg); border:1.5px solid var(--gold); font-size:14px; line-height:1.45; color:var(--ink)}
+  .note .ni{flex:none; width:22px; height:22px; border-radius:50%; background:var(--gold); color:#fff; display:grid; place-items:center;
+    font:italic 700 14px Georgia,serif; margin-top:1px}
+  .note b{color:var(--w)}
+  .panel table.dose{border-collapse:collapse; margin:0 0 12px; font-size:14px; width:100%}
+  .panel table.dose td{padding:3px 8px; border-bottom:1px solid var(--line)}
+  .panel table.dose td:first-child{font-weight:700; color:var(--w)}
+  .panel table.dose td:last-child{text-align:right; color:var(--ink-soft)}
+  @media(max-width:560px){ .wines button{padding:6px 9px 6px 6px; font-size:13px; gap:4px} .wines button .dot{width:15px;height:15px} }
+  @media(max-width:380px){ .wines button span{font-size:12px} }
+  .intro{text-align:center; max-width:640px; margin:2px auto 12px; color:var(--ink); font-size:15.5px}
+  .chart.swap{animation:swap .35s ease}
+  @keyframes swap{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  /* the gold bracket and dashed panels follow the wine colour */
+  .phase-lbl{color:var(--w)}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; color:var(--ink);
+    background:var(--parch); line-height:1.5; -webkit-font-smoothing:antialiased}
+  header.top{text-align:center; padding:26px 16px 12px; border-bottom:3px double var(--gold)}
+  header.top h1{margin:0; font-size:clamp(28px,5vw,44px); font-style:italic; font-variant:small-caps; letter-spacing:.5px}
+  header.top p{margin:6px auto 0; max-width:660px; color:var(--ink-soft); font-size:15px}
+  .tryout{display:inline-block; margin-top:8px; font-size:12px; letter-spacing:.6px; font-variant:small-caps;
+    color:var(--gold); border:1px solid var(--gold); border-radius:12px; padding:1px 10px}
+  .wrap{max-width:1180px; margin:0 auto; padding:16px}
+
+  /* legend */
+  .legend{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; font-size:13px; color:var(--ink-soft); margin:6px 0 18px}
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .lg-box{width:26px; height:16px; border-radius:4px; background:var(--card); border:1.5px solid var(--w)}
+  .lg-box.opt{border-style:dashed}
+  .lg-fork{width:32px; height:20px; flex:none; color:var(--w)}
+
+  .stage{display:grid; grid-template-columns:1fr 360px; gap:24px; align-items:start}
+  @media(max-width:900px){ .stage{grid-template-columns:1fr} }
+
+  /* ---------- chart ---------- */
+  .chart{display:flex; flex-direction:column; align-items:center; min-width:0}
+  .phase{position:relative; width:100%; max-width:720px; background:var(--phase); border:1.5px dashed var(--phase-bd);
+    border-radius:16px; padding:34px 10px 18px; display:flex; flex-direction:column; align-items:center}
+  .phase-lbl{position:absolute; top:-13px; left:18px; background:var(--parch); padding:0 10px;
+    font-variant:small-caps; letter-spacing:1px; font-weight:700; font-size:15px; color:var(--w); display:flex; align-items:center; gap:8px}
+  .phase-lbl .rn{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%;
+    background:var(--w); color:var(--medal-ink); font-size:12px; font-variant:normal; letter-spacing:0}
+  .vl{position:relative; width:2px; height:26px; background:var(--nc); flex:none}
+  .vl.arrow::after{content:""; position:absolute; bottom:-1px; left:50%; transform:translateX(-50%);
+    border:6px solid transparent; border-top:7px solid var(--nc); border-bottom:0}
+  .vl.short{height:16px}
+  .vl.gap{height:30px}
+
+  /* main card */
+  .node{position:relative; display:flex; gap:14px; align-items:center; width:100%; max-width:430px;
+    background:var(--card); border:1.6px solid var(--nc); border-radius:14px; padding:12px 16px 12px 12px;
+    box-shadow:var(--shadow); cursor:pointer; transition:transform .15s, box-shadow .15s; text-align:left}
+  .node:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(60,40,20,.22)}
+  .node.opt{border-style:dashed}
+  .node.active, .kid.active .kcard, .act.active{outline:3px solid var(--gold); outline-offset:2px}
+  .num{position:absolute; top:-10px; left:-10px; width:24px; height:24px; border-radius:50%; background:var(--gold);
+    color:#fff; font-size:12.5px; font-weight:700; display:grid; place-items:center; box-shadow:var(--shadow); font-family:Georgia,serif}
+  .medal{flex:none; width:60px; height:60px; border-radius:50%; display:grid; place-items:center; color:var(--medal-ink);
+    background:radial-gradient(circle at 35% 30%, var(--w-lt), var(--w) 70%);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.18), inset 0 0 0 5px var(--w), 0 1px 3px rgba(0,0,0,.25)}
+  .medal svg{width:66%; height:66%}
+  .n-t{font-weight:700; font-size:17px; line-height:1.2; display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+  .n-alt{font-style:italic; color:var(--ink-soft); font-size:13px}
+  .n-sub{font-size:13px; color:var(--ink-soft); margin-top:2px}
+  .badge{font-size:10px; font-variant:small-caps; letter-spacing:.5px; font-weight:700; padding:0 7px; border-radius:10px;
+    background:var(--parch2); color:var(--ink-soft); border:1px solid var(--line); white-space:nowrap}
+  /* sub-actions inside a card */
+  .acts{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .act{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; padding:3px 10px 3px 3px; border-radius:16px;
+    background:var(--w-bg); color:var(--ink); border:1px solid var(--line); cursor:pointer}
+  .act:hover{border-color:var(--nc)}
+  .act i{width:22px; height:22px; border-radius:50%; background:var(--w); color:var(--medal-ink); display:grid; place-items:center}
+  .act i svg{width:16px; height:16px}
+
+  /* forks (org-chart branches) */
+  .fork{width:100%; max-width:700px; display:flex; flex-direction:column; align-items:center}
+  .fork-lbl{font-size:12px; font-variant:small-caps; letter-spacing:.6px; color:var(--ink-soft); background:var(--parch);
+    border:1px solid var(--line); border-radius:12px; padding:0 10px; margin:0 0 -1px; position:relative; z-index:1; font-weight:700}
+  html[data-theme="dark"] .fork-lbl{background:var(--card)}
+  .kids{display:flex; width:100%; justify-content:center}
+  .kid{flex:1 1 0; min-width:0; max-width:230px; display:flex; flex-direction:column; align-items:center; position:relative; padding:0 5px}
+  .kid .ct, .kid .cb{position:relative; width:100%; height:20px; flex:none}
+  .kid .cb{flex:1 1 auto; min-height:20px}
+  .kid .ct::before, .kid .cb::after{content:""; position:absolute; left:0; right:0; border-top:2px solid var(--nc)}
+  .kid .ct::before{top:0} .kid .cb::after{bottom:0}
+  .kid:first-child .ct::before, .kid:first-child .cb::after{left:50%}
+  .kid:last-child .ct::before, .kid:last-child .cb::after{right:50%}
+  .kid .ct::after, .kid .cb::before{content:""; position:absolute; left:50%; width:2px; margin-left:-1px; background:var(--nc); top:0; bottom:0}
+  .kid .ct::after{bottom:0}
+  .kcard{width:100%; background:var(--card); border:1.6px solid var(--nc); border-radius:12px; padding:12px 8px 10px;
+    box-shadow:var(--shadow); cursor:pointer; text-align:center; transition:transform .15s; display:flex; flex-direction:column; align-items:center}
+  .kcard:hover{transform:translateY(-2px)}
+  .kid.opt .kcard{border-style:dashed}
+  .kcard .medal{width:48px; height:48px; margin-bottom:6px}
+  .kcard .n-t{font-size:15px; justify-content:center}
+  .kcard .n-sub{font-size:12px}
+  .kid.result .kcard{background:var(--w-bg)}
+
+  @media(max-width:560px){
+    .phase{padding:38px 4px 14px; border-radius:12px}
+    .phase-lbl{font-size:12.5px; letter-spacing:.4px; left:10px; right:10px; gap:6px; line-height:1.25}
+    .phase-lbl .rn{width:20px; height:20px; font-size:10.5px; flex:none}
+    .node{gap:10px; padding:10px 12px 10px 10px}
+    .medal{width:50px; height:50px}
+    .n-t{font-size:15.5px}
+    .kid{padding:0 3px}
+    .kcard{padding:9px 4px 8px}
+    .kcard .medal{width:40px; height:40px}
+    .kcard .n-t{font-size:13px}
+    .kcard .n-sub{display:none}
+  }
+
+  /* ---------- detail panel ---------- */
+  .panel{position:sticky; top:14px; background:var(--card); border:1.5px solid var(--line); border-top:5px solid var(--gold);
+    border-radius:12px; padding:20px; box-shadow:var(--shadow); min-height:220px}
+  .panel .head{display:flex; gap:12px; align-items:center; margin-bottom:8px}
+  .panel .ph{font-variant:small-caps; letter-spacing:.5px; color:var(--gold); font-size:13px; font-weight:700}
+  .panel h3{margin:0; font-size:23px; line-height:1.15}
+  .panel .alt{font-style:italic; color:var(--ink-soft); font-size:14.5px}
+  .panel p{margin:0 0 11px; font-size:15px}
+  .panel .why{background:var(--parch2); border-radius:8px; padding:10px 12px; font-size:14px}
+  .panel .why b{color:var(--w)}
+  .panel .empty{color:var(--ink-soft); font-style:italic; text-align:center; padding:30px 10px}
+  .panel .close{display:none}
+  @media(max-width:900px){
+    .panel{position:fixed; left:0; right:0; bottom:0; top:auto; z-index:40; max-height:62vh; overflow:auto; border-radius:16px 16px 0 0;
+      transform:translateY(105%); transition:transform .25s; min-height:0; padding:18px 18px 26px}
+    .panel.open{transform:none}
+    .panel .close{display:block; position:absolute; top:8px; right:12px; background:none; border:0; font-size:26px; color:var(--ink-soft); cursor:pointer}
+    .panel .empty{display:none}
+  }
+  .g{color:var(--w); border-bottom:1px dotted var(--w); cursor:help; font-weight:600}
+  #tip{position:fixed; z-index:60; max-width:260px; background:#2b2018; color:#f4ecd8; font-size:13px; padding:8px 11px;
+    border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.35); pointer-events:none; opacity:0; transition:opacity .12s; line-height:1.4}
+  #tip b{color:#d4a72c}
+  footer{text-align:center; color:var(--ink-soft); font-size:14px; padding:30px 16px 40px}
+  footer a{color:var(--w); font-weight:700; text-decoration:none; border-bottom:1px solid currentColor}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="h1">Comment se font <em>les eaux-de-vie</em></h1>
+  <p data-fr="Les eaux-de-vie de raisin — cognac, armagnac, marc et fine — en organigramme. Quand la route se divise, c’est au distillateur de choisir. Touchez un bloc pour en lire le détail." data-en="The grape brandies — Cognac, Armagnac, marc and fine — as a flow chart. Where the road forks, the distiller chooses. Tap any block to read the details.">Les eaux-de-vie de raisin — cognac, armagnac, marc et fine — en organigramme. Quand la route se divise, c’est au distillateur de choisir. Touchez un bloc pour en lire le détail.</p>
 </header>
 
 <div class="wrap">
-    <div class="tabs" id="tabs">
-    <div class="tab" data-k="cognac">Cognac</div>
-    <div class="tab" data-k="armagnac">Armagnac</div>
-    <div class="tab" data-k="marc" data-fr="Marc &amp;amp; eau-de-vie" data-en="Marc &amp;amp; Eau-de-Vie">Marc &amp; eau-de-vie</div>
+  <div class="wines" id="wines"><div class="seg" role="group" aria-label="Eau-de-vie">
+    <button data-w="cognac"><svg class="dot" viewBox="0 0 24 24"><path d="M7 4h10q3 5 1.4 9.5a6.6 6.6 0 0 1-12.8 0Q4 9 7 4z" fill="#d39550" stroke="#d39550" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 18.5v2M8.5 21h7" fill="none" stroke="#d39550" stroke-width="1.8" stroke-linecap="round"/></svg><span>Cognac</span></button>
+    <button data-w="armagnac"><svg class="dot" viewBox="0 0 24 24"><path d="M7 4h10q3 5 1.4 9.5a6.6 6.6 0 0 1-12.8 0Q4 9 7 4z" fill="#c8664f" stroke="#c8664f" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 18.5v2M8.5 21h7" fill="none" stroke="#c8664f" stroke-width="1.8" stroke-linecap="round"/></svg><span>Armagnac</span></button>
+    <button data-w="marc"><svg class="dot" viewBox="0 0 24 24"><path d="M7 4h10q3 5 1.4 9.5a6.6 6.6 0 0 1-12.8 0Q4 9 7 4z" fill="#b47aa5" stroke="#b47aa5" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 18.5v2M8.5 21h7" fill="none" stroke="#b47aa5" stroke-width="1.8" stroke-linecap="round"/></svg><span>Marc &amp; fine</span></button>
+  </div></div>
+  <p class="intro" id="intro"></p>
+  <div class="legend">
+    <span><i class="lg-box"></i><b data-fr="Étape essentielle" data-en="Essential step">Étape essentielle</b></span>
+    <span><i class="lg-box opt"></i><b data-fr="Étape facultative" data-en="Optional step">Étape facultative</b></span>
+    <span><svg class="lg-fork" viewBox="0 0 32 20" aria-hidden="true"><path d="M16 0v5M6 5h20M6 5v4M26 5v4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="9" width="10" height="9" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/><rect x="21" y="9" width="10" height="9" rx="2" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/></svg><b data-fr="Choix du producteur" data-en="Producer’s choice">Choix du producteur</b></span>
   </div>
-  <div class="hint" data-fr="Affichage : &lt;b&gt;Cognac&lt;/b&gt; et &lt;b&gt;Armagnac&lt;/b&gt; côte à côte — les deux grandes eaux-de-vie de vin. Activez &lt;b&gt;Marc &amp;amp; eau-de-vie&lt;/b&gt; pour voir les eaux-de-vie de marc et de fruits." data-en="Showing &lt;b&gt;Cognac&lt;/b&gt; and &lt;b&gt;Armagnac&lt;/b&gt; side-by-side &amp;mdash; the two great grape brandies. Switch on &lt;b&gt;Marc &amp;amp; Eau-de-Vie&lt;/b&gt; to see the pomace and fruit spirits.">Affichage : <b>Cognac</b> et <b>Armagnac</b> côte à côte — les deux grandes eaux-de-vie de vin. Activez <b>Marc &amp; eau-de-vie</b> pour voir les eaux-de-vie de marc et de fruits.</div>
-
   <div class="stage">
-    <div class="flows" id="flows"></div>
-    <div class="side">
-      <aside class="panel" id="panel">
-        <div class="empty" id="empty" data-fr="Choisissez une étape pour lire ce qui s’y passe, pourquoi c’est important,&lt;br&gt;et son nom en anglais." data-en="Select a step in the flow to read what happens, why it matters,&lt;br&gt;and its French name.">Choisissez une étape pour lire ce qui s’y passe, pourquoi c’est important,<br>et son nom en anglais.</div>
-        <div id="detail" style="display:none"></div>
-      </aside>
-      <figure id="hoverpic">
-        <img src="Images/Brandy/Cognac/Alambic%20Charentais%20Distillation%20Infographic-2.png?v=20261118" alt="">
-        <figcaption></figcaption>
-      </figure>
-    </div>
+    <div class="chart" id="chart"></div>
+    <aside class="panel" id="panel">
+      <button class="close" id="close" aria-label="Fermer">×</button>
+      <div class="empty" id="empty" data-fr="Choisissez un bloc de l’organigramme pour lire ce qui s’y passe et pourquoi c’est important." data-en="Pick a block in the chart to read what happens there and why it matters.">Choisissez un bloc de l’organigramme pour lire ce qui s’y passe et pourquoi c’est important.</div>
+      <div id="detail" style="display:none"></div>
+    </aside>
   </div>
-
-  <!-- PROSE -->
-    <section class="prose">
-    <h2 data-fr="Les grandes eaux-de-vie françaises" data-en="The great French brandies">Les grandes eaux-de-vie françaises</h2>
-    <details class="acc cognac"><summary data-fr="Cognac — la finesse de la double distillation" data-en="Cognac &amp;mdash; twice-distilled finesse">Cognac — la finesse de la double distillation</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;Le cognac est &lt;b&gt;distillé deux fois&lt;/b&gt; dans un &lt;span class=&quot;g&quot; data-g=&quot;alambic charentais&quot;&gt;alambic charentais&lt;/span&gt; en cuivre. Un vin léger d’&lt;span class=&quot;g&quot; data-g=&quot;ugni blanc&quot;&gt;ugni blanc&lt;/span&gt; devient le &lt;span class=&quot;g&quot; data-g=&quot;brouillis&quot;&gt;brouillis&lt;/span&gt;, trouble, puis la &lt;span class=&quot;g&quot; data-g=&quot;bonne chauffe&quot;&gt;bonne chauffe&lt;/span&gt; donne le &lt;span class=&quot;g&quot; data-g=&quot;cœur&quot;&gt;cœur&lt;/span&gt;, pur. Des années en chêne du Limousin — en perdant chaque année une &lt;span class=&quot;g&quot; data-g=&quot;angels&#x27; share&quot;&gt;part des anges&lt;/span&gt; — puis un dernier &lt;span class=&quot;g&quot; data-g=&quot;assemblage&quot;&gt;assemblage&lt;/span&gt; et une &lt;span class=&quot;g&quot; data-g=&quot;reduction&quot;&gt;réduction&lt;/span&gt; font l’eau-de-vie ambrée et moelleuse, classée du VS au XO.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;Cognac is &lt;b&gt;twice-distilled&lt;/b&gt; in a copper &lt;span class=&quot;g&quot;&gt;alambic charentais&lt;/span&gt;. Thin &lt;span class=&quot;g&quot;&gt;ugni blanc&lt;/span&gt; wine becomes the cloudy &lt;span class=&quot;g&quot;&gt;brouillis&lt;/span&gt;, then the &lt;span class=&quot;g&quot;&gt;bonne chauffe&lt;/span&gt; yields the pure &lt;span class=&quot;g&quot;&gt;c&amp;#339;ur&lt;/span&gt;. Years in Limousin oak &amp;mdash; losing an &lt;span class=&quot;g&quot;&gt;angels&#x27; share&lt;/span&gt; each year &amp;mdash; and a final &lt;span class=&quot;g&quot;&gt;assemblage&lt;/span&gt; and &lt;span class=&quot;g&quot;&gt;reduction&lt;/span&gt; make the smooth amber spirit, graded VS to XO.&lt;/p&gt;
-      ">
-        <p>Le cognac est <b>distillé deux fois</b> dans un <span class="g" data-g="alambic charentais">alambic charentais</span> en cuivre. Un vin léger d’<span class="g" data-g="ugni blanc">ugni blanc</span> devient le <span class="g" data-g="brouillis">brouillis</span>, trouble, puis la <span class="g" data-g="bonne chauffe">bonne chauffe</span> donne le <span class="g" data-g="cœur">cœur</span>, pur. Des années en chêne du Limousin — en perdant chaque année une <span class="g" data-g="angels' share">part des anges</span> — puis un dernier <span class="g" data-g="assemblage">assemblage</span> et une <span class="g" data-g="reduction">réduction</span> font l’eau-de-vie ambrée et moelleuse, classée du VS au XO.</p>
-      </div>
-    </details>
-    <details class="acc armagnac"><summary data-fr="Armagnac — la plus ancienne eau-de-vie de France" data-en="Armagnac &amp;mdash; France&#x27;s oldest brandy">Armagnac — la plus ancienne eau-de-vie de France</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;L’armagnac est le plus souvent distillé &lt;b&gt;une seule fois&lt;/b&gt;, dans un &lt;span class=&quot;g&quot; data-g=&quot;alambic armagnaçais&quot;&gt;alambic armagnaçais&lt;/span&gt; continu. Une distillation à plus bas degré garde davantage d’arômes : l’armagnac est plus riche et plus rustique que le cognac. Vieilli en chêne noir de Gascogne, il est fièrement vendu en millésimes — et en &lt;span class=&quot;g&quot; data-g=&quot;blanche armagnac&quot;&gt;blanche d’Armagnac&lt;/span&gt;, limpide et non vieillie.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;Armagnac is usually distilled &lt;b&gt;once&lt;/b&gt;, in a continuous &lt;span class=&quot;g&quot;&gt;alambic armagna&amp;ccedil;ais&lt;/span&gt;. Lower-strength distillation keeps more flavour, so Armagnac is richer and more rustic than Cognac. Aged in Gascon black oak, it is proudly sold as single vintages &amp;mdash; and as clear, unaged &lt;span class=&quot;g&quot;&gt;blanche armagnac&lt;/span&gt;.&lt;/p&gt;
-      ">
-        <p>L’armagnac est le plus souvent distillé <b>une seule fois</b>, dans un <span class="g" data-g="alambic armagnaçais">alambic armagnaçais</span> continu. Une distillation à plus bas degré garde davantage d’arômes : l’armagnac est plus riche et plus rustique que le cognac. Vieilli en chêne noir de Gascogne, il est fièrement vendu en millésimes — et en <span class="g" data-g="blanche armagnac">blanche d’Armagnac</span>, limpide et non vieillie.</p>
-      </div>
-    </details>
-    <details class="acc marc"><summary data-fr="Marc &amp; eau-de-vie — du marc et des fruits" data-en="Marc &amp;amp; Eau-de-Vie &amp;mdash; from pomace and fruit">Marc & eau-de-vie — du marc et des fruits</summary>
-      <div class="body" data-fr="
-        &lt;p&gt;Le &lt;span class=&quot;g&quot; data-g=&quot;marc&quot;&gt;marc&lt;/span&gt; distille le marc qui reste après le pressurage (la grappa italienne repose sur la même idée), tandis qu’une &lt;span class=&quot;g&quot; data-g=&quot;eau-de-vie&quot;&gt;eau-de-vie&lt;/span&gt; de fruit distille des fruits fermentés — poire, cerise (kirsch), prune. Les marcs de raisin sont souvent élevés sous bois ; les eaux-de-vie de fruits restent en général limpides pour garder la fraîcheur du verger.&lt;/p&gt;
-      " data-en="
-        &lt;p&gt;&lt;span class=&quot;g&quot;&gt;Marc&lt;/span&gt; distils the pomace left after pressing (Italy&#x27;s grappa is the same idea), while a fruit &lt;span class=&quot;g&quot;&gt;eau-de-vie&lt;/span&gt; distils fermented fruit &amp;mdash; pear, cherry (kirsch), plum. Grape marcs are often oak-aged; fruit spirits usually stay crystal-clear to keep their orchard freshness.&lt;/p&gt;
-      ">
-        <p>Le <span class="g" data-g="marc">marc</span> distille le marc qui reste après le pressurage (la grappa italienne repose sur la même idée), tandis qu’une <span class="g" data-g="eau-de-vie">eau-de-vie</span> de fruit distille des fruits fermentés — poire, cerise (kirsch), prune. Les marcs de raisin sont souvent élevés sous bois ; les eaux-de-vie de fruits restent en général limpides pour garder la fraîcheur du verger.</p>
-      </div>
-    </details>
-  </section>
-
-  <!-- GLOSSARY -->
-  <section class="prose">
-    <h2 data-fr="Glossaire" data-en="Glossary">Glossaire</h2>
-    <dl class="glist" id="glossary"></dl>
-  </section>
-
-  <footer data-fr="
-    Guide interactif des eaux-de-vie françaises · A Quick Glance at French Wine · Christophe A. Paul.&lt;br&gt;
-    Fonctionne entièrement hors ligne — un seul fichier autonome.
-  " data-en="
-    Interactive guide to French brandy &amp;amp; eau-de-vie &amp;middot; A Quick Glance at French Wine &amp;middot; Chris Paul.&lt;br&gt;
-    Works fully offline &amp;mdash; a single self-contained file.
-  ">
-    Guide interactif des eaux-de-vie françaises · A Quick Glance at French Wine · Christophe A. Paul.<br>
-    Fonctionne entièrement hors ligne — un seul fichier autonome.
-  </footer>
+  <footer><a href="How%20wine%20is%20made.html" data-fr="← Vins rouges, blancs, liquoreux &amp; rosés" data-en="← Red, white, sweet &amp; rosé wines">← Vins rouges, blancs, liquoreux &amp; rosés</a> &nbsp;·&nbsp; <a href="How%20sparkling%20wine%20is%20made.html" data-fr="← Champagne &amp; effervescents" data-en="← Champagne &amp; sparkling wines">← Champagne &amp; effervescents</a></footer>
 </div>
-
-<div id="bigpic" role="dialog" aria-modal="true" aria-label="Brandy step">
-  <div class="bigpic-inner">
-    <button type="button" id="bigpic-close" aria-label="Close">&times;</button>
-    <img src="Images/Brandy/Cognac/Alambic%20Charentais%20Distillation%20Infographic-2.png?v=20261118" alt="">
-  </div>
-</div>
-
 <div id="tip"></div>
 
 <script>
-/* ---------- GLOSSARY DATA ---------- */
-const GLOSS = {
- "eau-de-vie":["Eau-de-vie","Literally ‘water of life’ — a clear spirit distilled from fermented fruit or wine. Cognac, Armagnac, marc and fruit brandies are all eaux-de-vie."],
- "alambic charentais":["Alambic charentais — Charentais pot still","The copper pot still of Cognac, worked in batches. Its shape and the <b>double distillation</b> it performs give Cognac its finesse."],
- "alambic armagnaçais":["Alambic armagnaçais — Armagnac still","A small continuous <b>column still</b>: the wine trickles down through heated plates in a single pass, giving a lower-strength, more aromatic and rustic spirit than Cognac."],
- "brouillis":["Brouillis","The cloudy ‘first spirit’ (about 28–32% alc.) off Cognac's first distillation; it is distilled a second time to make the final spirit."],
- "première chauffe":["Première chauffe — first heating","Cognac's first distillation, which turns the base wine into the low-strength brouillis."],
- "bonne chauffe":["Bonne chauffe — the good heating","Cognac's crucial second distillation, where the distiller makes the cut and keeps only the heart."],
- "the cut":["The cut — <i>la coupe</i>","Separating the run into heads (<i>têtes</i>), heart (<i>cœur</i>) and tails (<i>queues</i>). Only the clean heart is kept for ageing."],
- "cœur":["Cœur — the heart","The pure central fraction of the distillation — around 70% alcohol — that becomes the brandy. Heads and tails are discarded or re-distilled."],
- "angels' share":["Angels' share — <i>part des anges</i>","The wine and spirit that evaporate through the oak each year during ageing — a real, measurable loss (and the name of the dark cellar fungus that feeds on the vapours)."],
- "reduction":["Reduction — <i>réduction</i>","Gradually lowering a cask-strength spirit to bottling strength (about 40%) by adding distilled water or weak ‘petites eaux’."],
- "assemblage":["Assemblage — blending","Marrying eaux-de-vie of different ages, crus and casks to build a house style — the art of the cellar master."],
- "grande champagne":["Grande Champagne","The most prized of Cognac's six crus (chalky soils), giving the finest, longest-ageing spirits. Petite Champagne, Borderies and the Bois crus follow."],
- "ugni blanc":["Ugni Blanc","The tart, high-acid, low-alcohol white grape (Trebbiano) behind most Cognac and Armagnac — a poor table wine but an ideal base for distillation."],
- "vsop":["Age classifications","Grape brandies are graded by the youngest spirit in the blend: <b>VS</b> (≥2 yrs), <b>VSOP</b> (≥4 yrs), <b>Napoléon</b>, <b>XO</b> (≥10 yrs), <b>Hors d'Âge</b>."],
- "blanche armagnac":["Blanche d'Armagnac","Unaged, water-clear Armagnac, rested only in glass or steel — the pure fruit of the spirit before any oak."],
- "marc":["Marc — pomace brandy","A spirit distilled from the <i>marc</i>: the skins, pips and stalks left after pressing. Marc de Bourgogne and Marc de Champagne are famous; Italy's grappa is the same idea."]
+/* ================= SYMBOLS (48×48, single colour = currentColor) ================= */
+const SW = 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+const ICO = {
+  // secateurs cutting a bunch
+  harvest:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 15V9c0-3 4-5 9-4" stroke-width="2.2"/>
+    <g fill="currentColor"><circle cx="9" cy="20" r="3.8"/><circle cx="17" cy="20" r="3.8"/><circle cx="5.5" cy="27.5" r="3.6" opacity=".8"/><circle cx="13" cy="27.5" r="3.8"/><circle cx="21" cy="27.5" r="3.6" opacity=".8"/><circle cx="9" cy="35" r="3.8"/><circle cx="17" cy="35" r="3.8"/><circle cx="13" cy="42" r="3.6"/></g>
+    <path ${SW} d="M33 22C30 15 30 9 34 4" stroke-width="3"/><path ${SW} d="M33 22c3-5 7-8 12-8" stroke-width="3"/>
+    <path ${SW} d="M33 22l-6 21M33 22l9 20" stroke-width="3.6"/><path ${SW} d="M30 33l3 2 3-2 3 2" stroke-width="1.8" opacity=".7"/><circle cx="33" cy="22" r="2" fill="currentColor"/></svg>`,
+  // harvest basket with bunches
+  hand:`<svg viewBox="0 0 48 48"><g fill="currentColor" opacity=".75"><circle cx="17" cy="15" r="4"/><circle cx="25" cy="12" r="4"/><circle cx="32" cy="16" r="4"/><circle cx="21" cy="19" r="3.5"/><circle cx="29" cy="20" r="3.5"/></g>
+    <path ${SW} d="M7 22h34l-4 19a4 4 0 0 1-4 3H15a4 4 0 0 1-4-3z"/><path ${SW} d="M9 22c3-12 27-12 30 0" opacity=".9"/><path ${SW} d="M17 29l1 10M24 29v10M31 29l-1 10" stroke-width="2" opacity=".6"/></svg>`,
+  // straddle harvester over a vine row
+  machine:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 41V22q0-6 6-6h22q6 0 6 6v19" stroke-width="3"/><path ${SW} d="M27 16V7h11v9"/><path ${SW} d="M30 10h5" stroke-width="2"/>
+    <circle cx="7" cy="41" r="3.6" fill="currentColor"/><circle cx="41" cy="41" r="3.6" fill="currentColor"/>
+    <path ${SW} d="M24 44V25" stroke-width="2.2"/><path d="M24 29c-4-3-7-1-7 2 4 1 6 0 7-2zM24 34c4-3 7-1 7 2-4 1-6 0-7-2z" fill="currentColor" opacity=".75"/>
+    <path ${SW} d="M14 26q-2 4 0 8M34 26q2 4 0 8" stroke-width="2" opacity=".7"/></svg>`,
+  // sorting table: berries on a belt, one rejected
+  sort:`<svg viewBox="0 0 48 48"><rect x="4" y="26" width="32" height="7" rx="3.5" ${SW}/><circle cx="8" cy="29.5" r="1.4" fill="currentColor"/><circle cx="32" cy="29.5" r="1.4" fill="currentColor"/>
+    <g fill="currentColor"><circle cx="11" cy="21" r="3.4"/><circle cx="19" cy="21" r="3.4"/><circle cx="27" cy="21" r="3.4"/></g>
+    <path ${SW} d="M13 11l4 4 8-8" stroke-width="2.8"/><circle cx="42" cy="40" r="3.4" fill="currentColor" opacity=".5"/><path ${SW} d="M37 25q5 3 5 10" stroke-width="2" stroke-dasharray="2 3"/>
+    <path ${SW} d="M10 33l-2 11M30 33l2 11" stroke-width="2"/></svg>`,
+  // destemming: stalk with berries dropping off
+  destem:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4v18M24 10l-9 7M24 10l9 7M24 16l-6 6M24 16l6 6"/>
+    <g fill="currentColor"><circle cx="13" cy="31" r="3.6"/><circle cx="23" cy="34" r="3.6"/><circle cx="34" cy="31" r="3.6"/><circle cx="18" cy="42" r="3.6"/><circle cx="29" cy="42" r="3.6"/></g>
+    <path ${SW} d="M13 22v3M34 22v3M23 26v3" stroke-width="2" opacity=".6"/></svg>`,
+  // whole bunch with intact stalk and leaf
+  whole:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4v9"/><path d="M24 8c5-5 13-4 16 0-5 3-11 4-16 0z" fill="currentColor" opacity=".55"/>
+    <g fill="currentColor"><circle cx="17" cy="17" r="4.2"/><circle cx="26" cy="16" r="4.2"/><circle cx="34" cy="18" r="4.2" opacity=".8"/><circle cx="13" cy="25.5" r="4.2"/><circle cx="22" cy="25" r="4.2"/><circle cx="31" cy="26" r="4.2"/><circle cx="17" cy="34" r="4.2"/><circle cx="26" cy="34" r="4.2"/><circle cx="21.5" cy="42" r="4.2"/></g></svg>`,
+  // vat: cap on top, bubbles, circulation
+  vat:`<svg viewBox="0 0 48 48"><path ${SW} d="M9 12h30v26a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z"/>
+    <path d="M9 14h30v7c-5 2-10-1-15 1s-10 0-15-1z" fill="currentColor" opacity=".6"/>
+    <g fill="currentColor" opacity=".8"><circle cx="17" cy="37" r="2"/><circle cx="25" cy="31" r="1.7"/><circle cx="31" cy="38" r="2.2"/><circle cx="21" cy="27" r="1.3"/></g>
+    <path ${SW} d="M14 6c6-3 14-3 20 0" stroke-width="2"/><path ${SW} d="M31 3l3 3-4 2" stroke-width="2"/></svg>`,
+  // pigeage: plunger pushing the cap down
+  pigeage:`<svg viewBox="0 0 48 48"><path ${SW} d="M9 20h30v18a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z"/><path d="M9 22h30v6c-5 1-10-1-15 0s-10 1-15 0z" fill="currentColor" opacity=".55"/>
+    <path ${SW} d="M24 3v22" stroke-width="3"/><path ${SW} d="M16 25h16" stroke-width="3.4"/><path ${SW} d="M33 6v9M30 12l3 3 3-3" stroke-width="2"/></svg>`,
+  // remontage: juice drawn from bottom and sprayed on top
+  remontage:`<svg viewBox="0 0 48 48"><path ${SW} d="M6 20h26v18a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/><path d="M6 22h26v6c-4 1-9-1-13 0s-9 1-13 0z" fill="currentColor" opacity=".55"/>
+    <path ${SW} d="M32 40h8V9H21v6"/><path ${SW} d="M37 22l3-3 3 3" stroke-width="2"/>
+    <g fill="currentColor"><circle cx="17" cy="18" r="1.4"/><circle cx="21" cy="19" r="1.4"/><circle cx="25" cy="18" r="1.4"/></g></svg>`,
+  // thermometer
+  thermo:`<svg viewBox="0 0 48 48"><path ${SW} d="M19 9a5 5 0 0 1 10 0v19a9 9 0 1 1-10 0z"/><circle cx="24" cy="35" r="5" fill="currentColor"/><rect x="22" y="15" width="4" height="18" rx="2" fill="currentColor"/>
+    <path ${SW} d="M33 13h5M33 20h4M33 27h5" stroke-width="2" opacity=".7"/></svg>`,
+  // running off: vat tap pouring
+  ecoulage:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 5h24v24a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z"/><path d="M8 12h24v15a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="currentColor" opacity=".45"/>
+    <path ${SW} d="M32 25h7v4"/><path ${SW} d="M37 22h4" stroke-width="2.2"/><path d="M39 32c2 3 2.6 5 2.6 6.3a2.6 2.6 0 0 1-5.2 0c0-1.3.6-3.3 2.6-6.3z" fill="currentColor"/>
+    <path ${SW} d="M30 44h16" stroke-width="2"/></svg>`,
+  // a single drop: free-run wine (« goutte »)
+  goutte:`<svg viewBox="0 0 48 48"><path d="M24 5c8 11 13 19 13 25a13 13 0 0 1-26 0c0-6 5-14 13-25z" fill="currentColor"/>
+    <path d="M18 31a6 6 0 0 0 5 6" fill="none" stroke="var(--w)" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>`,
+  // basket press
+  press:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 3v10"/><path ${SW} d="M17 4h14" stroke-width="3"/><rect x="12" y="13" width="24" height="5" rx="2" fill="currentColor"/>
+    <rect x="10" y="20" width="28" height="20" rx="2" ${SW}/><path ${SW} d="M16 22v16M22 22v16M28 22v16M34 22v16" stroke-width="2"/><path ${SW} d="M6 44h36"/></svg>`,
+  // blending: two streams into one glass
+  blend:`<svg viewBox="0 0 48 48"><path d="M9 3c3 4 4.5 6.5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5 1.5-4 4.5-8zM39 3c3 4 4.5 6.5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5 1.5-4 4.5-8z" fill="currentColor"/>
+    <path ${SW} d="M12 18q4 4 9 5M36 18q-4 4-9 5" stroke-width="2.2" stroke-dasharray="2.5 3"/>
+    <path ${SW} d="M14 24h20l-2 7a8 8 0 0 1-16 0z"/><path d="M15 26.5h18l-1.2 4.5a7 7 0 0 1-15.6 0z" fill="currentColor" opacity=".55"/><path ${SW} d="M24 39v5M17 44h14"/></svg>`,
+  // malolactic: flask with bacteria
+  malo:`<svg viewBox="0 0 48 48"><path ${SW} d="M19 4h10M20 4v12L9 37a5 5 0 0 0 4.5 7h21A5 5 0 0 0 39 37L28 16V4"/>
+    <path d="M14.5 30h19l4 7.3A3 3 0 0 1 34.8 42H13.2a3 3 0 0 1-2.7-4.7z" fill="currentColor" opacity=".45"/>
+    <g fill="currentColor"><rect x="16" y="33" width="7" height="3" rx="1.5" transform="rotate(-20 19.5 34.5)"/><rect x="26" y="36" width="7" height="3" rx="1.5" transform="rotate(25 29.5 37.5)"/><rect x="21" y="25" width="6" height="2.6" rx="1.3"/></g></svg>`,
+  // hourglass: time / élevage
+  hourglass:`<svg viewBox="0 0 48 48"><path ${SW} d="M12 4h24M12 44h24"/><path ${SW} d="M15 4c0 12 18 12 18 20S15 32 15 44M33 4c0 12-18 12-18 20s18 8 18 20"/>
+    <path d="M19 11h10c-1 4-4 6-5 7-1-1-4-3-5-7zM17 42c1-5 5-8 7-9 2 1 6 4 7 9z" fill="currentColor" opacity=".7"/></svg>`,
+  // barrique lying on its stand
+  barrique:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 13q17-5 34 0 4 11 0 22-17 5-34 0-4-11 0-22z"/><path ${SW} d="M14 11.5q-2.5 12.5 0 25M34 11.5q2.5 12.5 0 25" stroke-width="2.2"/>
+    <path ${SW} d="M6 20q18 3 36 0M6 28q18 3 36 0" stroke-width="1.6" opacity=".45"/><circle cx="24" cy="12" r="1.8" fill="currentColor"/>
+    <path ${SW} d="M12 37l-3 7M36 37l3 7M8 44h32" stroke-width="2.2"/></svg>`,
+  // foudre: big cask seen from the front
+  foudre:`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="22" rx="17" ry="16" ${SW}/><ellipse cx="24" cy="22" rx="12.5" ry="11.5" ${SW} stroke-width="1.6" opacity=".5"/>
+    <path ${SW} d="M13 22h22M24 11v22" stroke-width="1.4" opacity=".35"/><rect x="19" y="24" width="10" height="8" rx="2" fill="currentColor" opacity=".75"/>
+    <path ${SW} d="M24 38v2M10 44h28M14 38l-2 6M34 38l2 6" stroke-width="2.2"/></svg>`,
+  // stainless / concrete tank
+  cuve:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 12l11-8 11 8v26H13z"/><path ${SW} d="M13 12h22"/><rect x="19" y="20" width="10" height="8" rx="4" ${SW} stroke-width="2"/>
+    <path ${SW} d="M17 15v20" stroke-width="1.6" opacity=".5"/><path ${SW} d="M15 38l-2 6M33 38l2 6M24 38v4"/><path ${SW} d="M35 33h4" stroke-width="2.2"/></svg>`,
+  // clarity: glass, clear top, deposit at bottom
+  clarify:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 5h22l-2 15a9 9 0 0 1-18 0z"/><path d="M14.6 14h18.8l-.8 6a8.6 8.6 0 0 1-17.2 0z" fill="currentColor" opacity=".55"/>
+    <path ${SW} d="M24 29v12M16 43h16"/><path d="M33 3l1.4 3 3 1.2-3 1.3L33 11l-1.3-2.5-3-1.3 3-1.2z" fill="currentColor"/></svg>`,
+  // fining: egg white into the wine
+  egg:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4c7 0 12 9 12 16a12 12 0 0 1-24 0c0-7 5-16 12-16z"/><path ${SW} d="M17 18l4 3 3-4 3 4 4-3" stroke-width="2"/>
+    <g fill="currentColor"><circle cx="18" cy="38" r="1.8"/><circle cx="24" cy="41" r="2"/><circle cx="30" cy="38" r="1.8"/><circle cx="24" cy="45" r="1.4" opacity=".6"/></g></svg>`,
+  // filter funnel
+  filter:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 7h34L28 24v14l-8 4V24z"/><path ${SW} d="M12 13h24" stroke-width="2" opacity=".55"/><path d="M24 40c2.4 3.2 2.4 6 0 6s-2.4-2.8 0-6z" fill="currentColor"/></svg>`,
+  // bottle with cork going in
+  bottle:`<svg viewBox="0 0 48 48"><rect x="20" y="2" width="8" height="7" rx="1.5" fill="currentColor"/><path ${SW} d="M30 3l3-1M30 7l3 1" stroke-width="1.8" opacity=".7"/>
+    <path ${SW} d="M20 11h8v6c0 3 6 5 6 12v13a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V29c0-7 6-9 6-12z"/><rect x="15.5" y="29" width="17" height="10" rx="1" fill="currentColor" opacity=".55"/></svg>`,
+  // débourbage: juice settling, clear juice racked off
+  settle:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 6h24v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M9.3 33h21.4v7a2.7 2.7 0 0 1-2.7 2.7H12a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".7"/>
+    <g fill="currentColor" opacity=".6"><circle cx="15" cy="22" r="1.4"/><circle cx="24" cy="26" r="1.4"/><circle cx="19" cy="29" r="1.2"/></g>
+    <path ${SW} d="M32 18h9v14"/><path ${SW} d="M37.5 28l3.5 4 3.5-4" stroke-width="2.2"/><path ${SW} d="M11 12h18" stroke-width="1.6" opacity=".45"/></svg>`,
+  // fermentation in tank: rising bubbles
+  ferment:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 10h28v28a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M11.3 18h25.4v20a4.7 4.7 0 0 1-4.7 4.7H16a4.7 4.7 0 0 1-4.7-4.7z" fill="currentColor" opacity=".35"/>
+    <g fill="currentColor"><circle cx="18" cy="36" r="2.3"/><circle cx="28" cy="33" r="2"/><circle cx="22" cy="27" r="1.7"/><circle cx="31" cy="23" r="1.4"/><circle cx="17" cy="22" r="1.2"/></g>
+    <path ${SW} d="M18 6q2-3 0-5M24 6q2-3 0-5M30 6q2-3 0-5" stroke-width="2" opacity=".7"/></svg>`,
+  // malolactic blocked: flask struck through
+  malono:`<svg viewBox="0 0 48 48"><path ${SW} d="M19 4h10M20 4v12L9 37a5 5 0 0 0 4.5 7h21A5 5 0 0 0 39 37L28 16V4" opacity=".55"/>
+    <path d="M14.5 30h19l4 7.3A3 3 0 0 1 34.8 42H13.2a3 3 0 0 1-2.7-4.7z" fill="currentColor" opacity=".3"/><path ${SW} d="M7 41L41 7" stroke-width="3.6"/></svg>`,
+  // bâtonnage: stick stirring the lees in a barrel
+  baton:`<svg viewBox="0 0 48 48"><path ${SW} d="M6 20q16-5 32 0 4 10 0 20-16 5-32 0-4-10 0-20z"/><path ${SW} d="M12 18.5q-2.5 11.5 0 23M32 18.5q2.5 11.5 0 23" stroke-width="2" opacity=".6"/>
+    <path d="M7 34q15 4 30 0l-1 5q-14 4-28 0z" fill="currentColor" opacity=".6"/><path ${SW} d="M30 3L21 34" stroke-width="3.2"/><path ${SW} d="M16 30q5 5 11 1" stroke-width="2"/><path ${SW} d="M38 8q5 3 4 9" stroke-width="2"/><path ${SW} d="M40 15l2 2.5 2.5-2" stroke-width="2"/></svg>`,
+  // cold: snowflake
+  cold:`<svg viewBox="0 0 48 48"><g ${SW}><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 7l6 5 6-5M18 41l6-5 6 5M6 21l8-1-3-7M42 27l-8 1 3 7M6 27l8 1-3 7M42 21l-8-1 3-7" stroke-width="2.2"/></g></svg>`,
+  // bentonite: clay grabbing particles, settling
+  clay:`<svg viewBox="0 0 48 48"><path ${SW} d="M12 4h24M14 4v34a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V4"/><path d="M15.3 34h17.4v4a4.7 4.7 0 0 1-4.7 4.7h-8a4.7 4.7 0 0 1-4.7-4.7z" fill="currentColor" opacity=".7"/>
+    <g fill="currentColor"><circle cx="20" cy="13" r="1.6" opacity=".5"/><circle cx="28" cy="16" r="1.6" opacity=".5"/><circle cx="22" cy="21" r="2.2"/><circle cx="27" cy="26" r="2.2"/><circle cx="20" cy="29" r="1.8"/></g><path ${SW} d="M24 9v4M21 11l3 3 3-3" stroke-width="1.8" opacity=".7"/></svg>`,
+  // noble rot: shrivelled berries with spores
+  botrytis:`<svg viewBox="0 0 48 48"><path ${SW} d="M24 4v8" stroke-width="2.2"/><g fill="currentColor"><path d="M15 13q4-2 6 1t-1 6q-4 2-6-1t1-6z"/><path d="M27 12q5 0 6 4t-3 6q-5 1-6-3t3-7z"/><path d="M11 23q4-1 6 2t-1 6q-4 2-6-2t1-6z"/><path d="M22 23q5-1 6 3t-2 6q-5 1-6-3t2-6z" opacity=".8"/><path d="M32 23q4 0 5 4t-3 5q-4 1-5-3t3-6z"/><path d="M16 33q4-1 6 2t-2 6q-4 1-5-2t1-6z"/><path d="M27 33q4 0 5 3t-2 6q-4 1-5-3t2-6z"/></g>
+    <g fill="currentColor" opacity=".55"><circle cx="8" cy="15" r="1"/><circle cx="40" cy="14" r="1"/><circle cx="42" cy="30" r="1"/><circle cx="6" cy="34" r="1"/><circle cx="37" cy="40" r="1"/><circle cx="11" cy="42" r="1"/><circle cx="35" cy="8" r="1"/></g></svg>`,
+  // passerillage: sun over drying grapes
+  sun:`<svg viewBox="0 0 48 48"><circle cx="36" cy="12" r="5.5" fill="currentColor"/><g ${SW} stroke-width="2"><path d="M36 2v2.5M36 19.5V22M26 12h2.5M43.5 12H46M29 5l1.8 1.8M41.2 17.2L43 19M29 19l1.8-1.8M41.2 6.8L43 5"/></g>
+    <path ${SW} d="M17 12v6" stroke-width="2.2"/><g fill="currentColor"><path d="M12 19q4-2 6 1t-1 5q-4 2-6-1t1-5z"/><path d="M20 19q4-1 5 2t-2 5q-4 1-5-2t2-5z"/><path d="M8 27q4-1 5 2t-1 5q-4 2-5-2t1-5z"/><path d="M16 27q4-1 5 2t-1 5q-4 1-5-2t1-5z"/><path d="M24 27q4-1 5 2t-2 5q-4 1-5-2t2-5z" opacity=".8"/><path d="M12 35q4-1 5 2t-1 5q-4 1-5-2t1-5z"/><path d="M20 35q4-1 5 2t-2 5q-4 1-5-2t2-5z"/></g>
+    <path ${SW} d="M30 44h16M33 40h10" stroke-width="2" opacity=".55"/></svg>`,
+  // ice wine: frozen bunch
+  ice:`<svg viewBox="0 0 48 48"><path ${SW} d="M15 6v6" stroke-width="2.2"/><g fill="currentColor"><circle cx="10" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><circle cx="6" cy="24" r="3.6" opacity=".8"/><circle cx="14.5" cy="24" r="4"/><circle cx="23" cy="24" r="3.6" opacity=".8"/><circle cx="10" cy="32" r="4"/><circle cx="19" cy="32" r="4"/><circle cx="14.5" cy="40" r="3.8"/></g>
+    <g ${SW} stroke-width="2.2"><path d="M37 14v26M25.7 20.5l22.6 13M25.7 33.5l22.6-13"/><path d="M33.5 16.5l3.5 3 3.5-3M33.5 37.5l3.5-3 3.5 3"/></g></svg>`,
+  // successive pickings: bunch circled by repeat arrows
+  tries:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 18A16 16 0 0 1 38 14"/><path ${SW} d="M38 30A16 16 0 0 1 10 34"/><path ${SW} d="M33 9l5 5-6 3M15 39l-5-5 6-3" stroke-width="2.4"/>
+    <g fill="currentColor"><circle cx="20" cy="20" r="3.4"/><circle cx="28" cy="20" r="3.4"/><circle cx="16.5" cy="27" r="3.2" opacity=".75"/><circle cx="24" cy="27" r="3.4"/><circle cx="31.5" cy="27" r="3.2" opacity=".75"/><circle cx="20" cy="34" r="3.2"/><circle cx="28" cy="34" r="3.2"/></g></svg>`,
+  // mutage: spirit poured into the fermenting wine
+  mutage:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 22h24v18a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M9.3 28h21.4v12a2.7 2.7 0 0 1-2.7 2.7H12a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".45"/>
+    <g transform="rotate(35 36 12)"><rect x="32" y="2" width="8" height="5" rx="1" fill="currentColor"/><path ${SW} d="M33 7h6v4c0 2 4 3 4 8v6a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-6c0-5 4-6 4-8z"/></g>
+    <path d="M26 16c1.8 2.5 2.3 4 2.3 5a2.3 2.3 0 0 1-4.6 0c0-1 .5-2.5 2.3-5z" fill="currentColor"/><path ${SW} d="M14 33h0M20 36h0" stroke-width="3"/></svg>`,
+  // oxidative ageing: demijohn in the sun
+  oxy:`<svg viewBox="0 0 48 48"><circle cx="39" cy="9" r="4.5" fill="currentColor"/><g ${SW} stroke-width="1.8"><path d="M39 1v2M39 15v2M31 9h2M45 9h2M33.3 3.3l1.4 1.4M43.3 13.3l1.4 1.4M33.3 14.7l1.4-1.4"/></g>
+    <rect x="16" y="4" width="8" height="5" rx="1.5" fill="currentColor"/><path ${SW} d="M17 9h6v5c8 2 13 8 13 16 0 9-7 14-16 14S4 39 4 30c0-8 5-14 13-16z"/>
+    <path d="M6.5 28h27c.3 1 .5 1.8.5 2 0 7.5-6 12-14 12S6 37.5 6 30c0-.2.2-1 .5-2z" fill="currentColor" opacity=".55"/><path ${SW} d="M12 20q-4 4-4 8" stroke-width="1.8" opacity=".5"/></svg>`,
+  // short maceration: clock over skins
+  clock:`<svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="16" ${SW}/><path ${SW} d="M24 11v10l7 4"/><g fill="currentColor"><circle cx="24" cy="6.5" r="1.3"/><circle cx="38.5" cy="21" r="1.3"/><circle cx="9.5" cy="21" r="1.3"/></g>
+    <g fill="currentColor" opacity=".75"><circle cx="13" cy="42" r="3.2"/><circle cx="21" cy="43" r="3.2"/><circle cx="29" cy="43" r="3.2"/><circle cx="37" cy="42" r="3.2"/></g></svg>`,
+  // stopping by cold: tank with snowflake
+  stopcold:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 6h24v34a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><g ${SW} stroke-width="2"><path d="M20 15v20M11.3 20l17.4 10M11.3 30l17.4-10"/></g>
+    <path ${SW} d="M38 8v20" stroke-width="2.4"/><path ${SW} d="M34 24l4 5 4-5" stroke-width="2.2"/><path ${SW} d="M35 8h6" stroke-width="2.2"/></svg>`,
+  // la taille: smaller drops
+  taille:`<svg viewBox="0 0 48 48"><path d="M14 10c4 5.5 6 9 6 11.5a6 6 0 0 1-12 0c0-2.5 2-6 6-11.5zM32 6c4 5.5 6 9 6 11.5a6 6 0 0 1-12 0C26 15 28 11.5 32 6z" fill="currentColor" opacity=".55"/><path d="M24 24c4.5 6 6.5 10 6.5 12.5a6.5 6.5 0 0 1-13 0c0-2.5 2-6.5 6.5-12.5z" fill="currentColor"/></svg>`,
+  // flute with bubbles
+  flute:`<svg viewBox="0 0 48 48"><path ${SW} d="M17 3h14l-1.2 17a5.8 5.8 0 0 1-11.6 0z"/><path d="M17.9 10h12.2l-.8 10a5.3 5.3 0 0 1-10.6 0z" fill="currentColor" opacity=".5"/>
+    <g fill="currentColor"><circle cx="22" cy="17" r="1.2"/><circle cx="26" cy="13" r="1"/><circle cx="24" cy="20" r="1"/><circle cx="27" cy="7" r=".9"/></g>
+    <path ${SW} d="M24 26v14M16 44h16"/><path ${SW} d="M35 8l3-2M36 13h4M10 8l3 2" stroke-width="2" opacity=".7"/></svg>`,
+  // tirage: bottle with crown cap, sugar and yeast inside
+  tirage:`<svg viewBox="0 0 48 48"><path d="M19 2h10v5l-1.2 1h-7.6L19 7z" fill="currentColor"/><path ${SW} d="M19 2l1.7 1.5L22.5 2l1.5 1.5L25.5 2l1.8 1.5L29 2" stroke-width="1.6"/>
+    <path ${SW} d="M20.5 8h7v7c0 3 6.5 5 6.5 12v14a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V27c0-7 6.5-9 6.5-12z"/>
+    <rect x="19" y="32" width="6" height="6" rx="1" fill="currentColor" opacity=".8"/><g fill="currentColor" opacity=".7"><circle cx="28" cy="33" r="1.4"/><circle cx="29" cy="38" r="1.2"/><circle cx="24.5" cy="27" r="1.2"/><circle cx="19" cy="27" r="1"/></g></svg>`,
+  // second fermentation: bottle lying, bubbles
+  mousse:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 16h20c4 0 6 3.5 10 3.5h3v9h-3c-4 0-6 3.5-10 3.5H7a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z"/><rect x="40" y="18.5" width="5" height="11" rx="1.2" fill="currentColor"/>
+    <g fill="currentColor"><circle cx="10" cy="22" r="1.8"/><circle cx="16" cy="26" r="2.2"/><circle cx="22" cy="21" r="1.6"/><circle cx="28" cy="27" r="1.4"/><circle cx="12" cy="28" r="1.2"/><circle cx="33" cy="23" r="1.1"/></g>
+    <path ${SW} d="M8 38h30M8 42h30" stroke-width="1.8" opacity=".5"/><path ${SW} d="M12 10l2 3M24 8v4M36 10l-2 3" stroke-width="2" opacity=".7"/></svg>`,
+  // ageing sur lattes: stacked bottles
+  lattes:`<svg viewBox="0 0 48 48"><g ${SW} stroke-width="2.2"><path d="M4 7h22c3 0 4 2.5 7 2.5h5v5h-5c-3 0-4 2.5-7 2.5H4z"/><path d="M10 19h22c3 0 4 2.5 7 2.5h5v5h-5c-3 0-4 2.5-7 2.5H10z"/><path d="M4 31h22c3 0 4 2.5 7 2.5h5v5h-5c-3 0-4 2.5-7 2.5H4z"/></g>
+    <g fill="currentColor" opacity=".6"><rect x="5" y="13" width="20" height="3" rx="1"/><rect x="11" y="25" width="20" height="3" rx="1"/><rect x="5" y="37" width="20" height="3" rx="1"/></g><path ${SW} d="M2 18h44M2 30h44" stroke-width="1.6" opacity=".5"/></svg>`,
+  // riddling rack (pupitre) with a bottle neck-down
+  pupitre:`<svg viewBox="0 0 48 48"><path ${SW} d="M22 44L32 4l12 40"/><path ${SW} d="M25 30h14" stroke-width="2" opacity=".6"/>
+    <g transform="rotate(32 26 14)"><path ${SW} d="M3 10h14c2.5 0 3.5 2 6 2h4v4h-4c-2.5 0-3.5 2-6 2H3a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" stroke-width="2.2"/><rect x="4" y="12.5" width="11" height="3" rx="1" fill="currentColor" opacity=".6"/></g>
+    <g transform="rotate(32 23 28)"><path ${SW} d="M0 24h14c2.5 0 3.5 2 6 2h4v4h-4c-2.5 0-3.5 2-6 2H0a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" stroke-width="2.2"/><rect x="1" y="26.5" width="11" height="3" rx="1" fill="currentColor" opacity=".6"/></g></svg>`,
+  // gyropalette: crate of bottles rotating
+  gyro:`<svg viewBox="0 0 48 48"><rect x="11" y="15" width="26" height="22" rx="2" ${SW}/><g fill="currentColor"><circle cx="17" cy="21" r="2.4"/><circle cx="24" cy="21" r="2.4"/><circle cx="31" cy="21" r="2.4"/><circle cx="17" cy="28" r="2.4"/><circle cx="24" cy="28" r="2.4"/><circle cx="31" cy="28" r="2.4"/></g>
+    <path ${SW} d="M8 11a18 18 0 0 1 32 0"/><path ${SW} d="M35 6l5 5-6 2" stroke-width="2.4"/><path ${SW} d="M16 37l-4 7M32 37l4 7M10 44h28"/></svg>`,
+  // disgorging on ice: neck down in freezing brine
+  icecol:`<svg viewBox="0 0 48 48"><path ${SW} d="M13 4h14v12c0 4-4 5-4 9v9h-6v-9c0-4-4-5-4-9z"/><rect x="16.5" y="33" width="7" height="6" rx="1" fill="currentColor"/>
+    <path ${SW} d="M6 30h28v14H6z" stroke-width="2"/><path d="M7 36h26v7H7z" fill="currentColor" opacity=".35"/>
+    <g ${SW} stroke-width="1.8"><path d="M40 6v14M34 9.5l12 7M34 16.5l12-7"/></g></svg>`,
+  // disgorging à la volée: cap flying off
+  volee:`<svg viewBox="0 0 48 48"><g transform="rotate(35 20 30)"><path ${SW} d="M15 14h10v8c0 3 5 5 5 11v9a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3v-9c0-6 5-8 5-11z"/></g>
+    <rect x="31" y="4" width="8" height="5" rx="1.2" fill="currentColor" transform="rotate(25 35 6.5)"/><g fill="currentColor" opacity=".75"><circle cx="30" cy="13" r="1.6"/><circle cx="35" cy="15" r="1.2"/><circle cx="38" cy="11" r="1"/><circle cx="27" cy="9" r="1"/></g>
+    <path ${SW} d="M40 18q4 2 5 6M24 4q2-2 5-2" stroke-width="1.8" opacity=".6"/></svg>`,
+  // dosage: liqueur poured into bottle
+  dosage:`<svg viewBox="0 0 48 48"><path ${SW} d="M20 16h8v5c0 3 6 5 6 11v10a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V32c0-6 6-8 6-11z"/><path d="M15.4 34h17.2v8a2.6 2.6 0 0 1-2.6 2.6H18a2.6 2.6 0 0 1-2.6-2.6z" fill="currentColor" opacity=".5"/>
+    <path ${SW} d="M30 3h10l-2 6h-6z"/><path ${SW} d="M35 9v2"/><path d="M24 7c1.6 2.2 2 3.4 2 4.2a2 2 0 0 1-4 0c0-.8.4-2 2-4.2z" fill="currentColor"/><path ${SW} d="M32 10q-4 0-7 0" stroke-width="1.8" opacity=".6"/></svg>`,
+  // cork & wire cage
+  cork:`<svg viewBox="0 0 48 48"><path d="M12 14a12 9 0 0 1 24 0v4H12z" fill="currentColor"/><path ${SW} d="M16 18h16v10H16z"/><path ${SW} d="M16 32h16l-1 10H17z"/>
+    <path ${SW} d="M14 18l4 14M34 18l-4 14M24 6v12" stroke-width="1.8" opacity=".8"/><path ${SW} d="M13 31h22" stroke-width="2.2"/><circle cx="24" cy="6" r="2.2" fill="currentColor"/></svg>`,
+  // sealed pressure tank (autoclave) with gauge
+  autoclave:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 12q0-8 10-8h0q10 0 10 8v26H10z"/><path d="M11.3 20h17.4v17H11.3z" fill="currentColor" opacity=".4"/><g fill="currentColor"><circle cx="16" cy="32" r="1.5"/><circle cx="23" cy="28" r="1.3"/><circle cx="19" cy="24" r="1.1"/></g>
+    <circle cx="38" cy="12" r="6" ${SW}/><path ${SW} d="M38 12l3-3" stroke-width="2.2"/><path ${SW} d="M30 14h2"/><path ${SW} d="M13 38l-2 6M27 38l2 6"/></svg>`,
+  // filtering under pressure
+  isofilter:`<svg viewBox="0 0 48 48"><path ${SW} d="M4 9h28L21 24v12l-6 3V24z"/><path ${SW} d="M8 14h20" stroke-width="2" opacity=".55"/><path d="M18 40c2 2.8 2 5 0 5s-2-2.2 0-5z" fill="currentColor"/>
+    <circle cx="38" cy="30" r="7" ${SW}/><path ${SW} d="M38 30l3.5-3.5" stroke-width="2.2"/><path ${SW} d="M33 34.5h10" stroke-width="1.6" opacity=".6"/></svg>`,
+  // isobaric filler: nozzle into bottle, gauge
+  filler:`<svg viewBox="0 0 48 48"><path ${SW} d="M8 4h22v6H8z"/><path ${SW} d="M19 10v8"/><path ${SW} d="M15 20h8v4c0 3 6 4 6 10v8a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3v-8c0-6 6-7 6-10z"/><path d="M10.3 34h17.4v8a1.7 1.7 0 0 1-1.7 1.7H12a1.7 1.7 0 0 1-1.7-1.7z" fill="currentColor" opacity=".5"/>
+    <circle cx="39" cy="9" r="6" ${SW}/><path ${SW} d="M39 9l-3-3" stroke-width="2.2"/><path ${SW} d="M30 7h3"/></svg>`,
+  // CO2 cylinder feeding a tank
+  co2:`<svg viewBox="0 0 48 48"><rect x="4" y="12" width="12" height="32" rx="6" ${SW}/><path ${SW} d="M8 12V7h4v5"/><path ${SW} d="M6 5h8" stroke-width="2.2"/><path ${SW} d="M12 4v-1" stroke-width="2"/>
+    <path ${SW} d="M10 22h6M7 28h6" stroke-width="1.8" opacity=".55"/><path ${SW} d="M12 7h12v14"/>
+    <path ${SW} d="M20 18h22v22a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z"/><path d="M21.3 26h19.4v14a2.7 2.7 0 0 1-2.7 2.7H24a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".4"/>
+    <g fill="currentColor"><circle cx="26" cy="37" r="2"/><circle cx="33" cy="33" r="1.7"/><circle cx="29" cy="28" r="1.4"/><circle cx="37" cy="39" r="1.5"/></g></svg>`,
+  // label on a bottle
+  label:`<svg viewBox="0 0 48 48"><path ${SW} d="M20 3h8v10c0 3 6 5 6 11v18a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V24c0-6 6-8 6-11z"/><rect x="14" y="25" width="20" height="14" fill="currentColor"/>
+    <path d="M17 29h14M17 33h10" stroke="var(--w)" stroke-width="2" stroke-linecap="round"/></svg>`,
+  // France with crémant regions
+  map:`<svg viewBox="0 0 48 48"><path ${SW} d="M20 4l7 3 7 1 6 6-2 6 3 5-4 7 1 7-8 1-6 4-6-3-9-1-2-7-4-4 3-6-2-6 5-3 3-5z" stroke-width="2.2"/>
+    <g fill="currentColor"><circle cx="37" cy="17" r="2"/><circle cx="31" cy="22" r="2"/><circle cx="34" cy="27" r="2"/><circle cx="37" cy="31" r="2"/><circle cx="31" cy="34" r="2"/><circle cx="23" cy="38" r="2"/><circle cx="13" cy="32" r="2"/><circle cx="18" cy="20" r="2"/></g></svg>`,
+  // transfer: bottles emptied into a tank, filtered, rebottled
+  transfer:`<svg viewBox="0 0 48 48"><path ${SW} d="M6 6h6v4c0 2 4 3 4 7v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8c0-4 4-5 4-7z" stroke-width="2.2"/><path ${SW} d="M36 21h6v4c0 2 4 3 4 7v8a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-8c0-4 4-5 4-7z" stroke-width="2.2"/>
+    <path ${SW} d="M17 30h12v12a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" stroke-width="2.2"/><path d="M18.2 36h9.6v6a1.8 1.8 0 0 1-1.8 1.8h-6a1.8 1.8 0 0 1-1.8-1.8z" fill="currentColor" opacity=".45"/>
+    <path ${SW} d="M12 20q8-2 9 8M28 28q1-10 8-8" stroke-width="2"/><path ${SW} d="M18 25l3 3 2-4M33 18l3 2-3 2" stroke-width="1.8"/></svg>`,
+  // cloudy pét-nat bottle with deposit
+  cloudy:`<svg viewBox="0 0 48 48"><path d="M19 2h10v5l-1.2 1h-7.6L19 7z" fill="currentColor"/><path ${SW} d="M20.5 8h7v7c0 3 6.5 5 6.5 12v14a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V27c0-7 6.5-9 6.5-12z"/>
+    <g fill="currentColor" opacity=".55"><circle cx="19" cy="28" r="1.3"/><circle cx="24" cy="25" r="1.1"/><circle cx="28" cy="30" r="1.3"/><circle cx="21" cy="34" r="1.2"/><circle cx="27" cy="36" r="1"/><circle cx="18" cy="38" r="1"/></g>
+    <path d="M15.5 40h17v1a2.5 2.5 0 0 1-2.5 2.5H18a2.5 2.5 0 0 1-2.5-2.5z" fill="currentColor"/></svg>`
+  ,
+  // alambic charentais: onion boiler over fire, swan neck, coil in its tub
+  potstill:`<svg viewBox="0 0 48 48"><path ${SW} d="M4 31q0-10 10-10t10 10v7H4z"/><path ${SW} d="M9 21q0-7 5-7t5 7"/>
+    <path ${SW} d="M14 14C14 5 31 3 37 16" stroke-width="2.4"/><rect x="31" y="16" width="13" height="20" rx="2" ${SW}/>
+    <path ${SW} d="M34 20q3.5 2 7 0M34 25q3.5 2 7 0M34 30q3.5 2 7 0" stroke-width="1.6" opacity=".6"/>
+    <path ${SW} d="M37.5 36v3"/><path d="M37.5 40.5c1.8 2.4 2.2 3.6 2.2 4.4a2.2 2.2 0 0 1-4.4 0c0-.8.4-2 2.2-4.4z" fill="currentColor"/>
+    <path d="M8 46c-1.5-2.5 0-4.5 1.5-6 .3 1.6 1.2 2.4 2 2.6 0-1.6.4-3 1.5-4.2.6 2.4 2.5 3.6 1.5 7.6zM16 46c-1.5-2.5 0-4.5 1.5-6 .3 1.6 1.2 2.4 2 2.6 0-1.6.4-3 1.5-4.2.6 2.4 2.5 3.6 1.5 7.6z" fill="currentColor" opacity=".75"/></svg>`,
+  // continuous column still with its condenser
+  column:`<svg viewBox="0 0 48 48"><rect x="7" y="4" width="13" height="37" rx="3" ${SW}/>
+    <path ${SW} d="M7 11h13M7 17.5h13M7 24h13M7 30.5h13" stroke-width="1.6" opacity=".55"/>
+    <path ${SW} d="M20 8h8q4 0 4 4v4"/><rect x="27" y="16" width="15" height="20" rx="2" ${SW}/>
+    <path ${SW} d="M30 21q4.5 2 9 0M30 26q4.5 2 9 0M30 31q4.5 2 9 0" stroke-width="1.6" opacity=".6"/>
+    <path ${SW} d="M34.5 36v2.5"/><path d="M34.5 40c1.8 2.4 2.2 3.6 2.2 4.4a2.2 2.2 0 0 1-4.4 0c0-.8.4-2 2.2-4.4z" fill="currentColor"/>
+    <path ${SW} d="M2 20h5M4 17.5l3 2.5-3 2.5" stroke-width="2"/><path ${SW} d="M4 45h20" stroke-width="2"/></svg>`,
+  // the cuts: heads | heart | tails
+  cuts:`<svg viewBox="0 0 48 48"><path d="M8 16c3 4 4.5 6.5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5 1.5-4 4.5-8z" fill="currentColor" opacity=".45"/>
+    <path d="M24 8c5 7 7.5 11 7.5 14.5a7.5 7.5 0 0 1-15 0C16.5 19 19 15 24 8z" fill="currentColor"/>
+    <path d="M40 16c3 4 4.5 6.5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5 1.5-4 4.5-8z" fill="currentColor" opacity=".45"/>
+    <path ${SW} d="M16 6v32M32 6v32" stroke-width="2" stroke-dasharray="3 3"/><path ${SW} d="M4 42h40" stroke-width="2"/></svg>`,
+  // heads: volatile vapours
+  vapor:`<svg viewBox="0 0 48 48"><path d="M24 22c4 5.5 6 9 6 11.5a6 6 0 0 1-12 0c0-2.5 2-6 6-11.5z" fill="currentColor" opacity=".6"/>
+    <path ${SW} d="M15 19q-3-4 0-8t0-8M24 16q3-3 0-7M33 19q-3-4 0-8t0-8" stroke-width="2"/><path ${SW} d="M10 45h28" stroke-width="2" opacity=".5"/></svg>`,
+  // heart of the run
+  heart:`<svg viewBox="0 0 48 48"><path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="currentColor"/>
+    <path d="M14 17a5 5 0 0 1 5-4" fill="none" stroke="var(--w)" stroke-width="2.4" stroke-linecap="round" opacity=".6"/></svg>`,
+  // seconds & tails sent back to the still
+  recycle:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 20A15 15 0 0 1 38 16"/><path ${SW} d="M38 28A15 15 0 0 1 10 32"/>
+    <path ${SW} d="M33 10l5 6-7 2M15 38l-5-6 7-2" stroke-width="2.4"/><path d="M24 17c3 4 4.5 6.5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5 1.5-4 4.5-8z" fill="currentColor"/></svg>`,
+  // open flame: a « chauffe »
+  flame:`<svg viewBox="0 0 48 48"><path d="M24 3c2 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 5-12 1 4 3 6 5 6-2-6 0-12 2-18z" fill="currentColor"/>
+    <path d="M24 29c1 3 5 4 5 8a5 5 0 0 1-10 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2 0-4 1-6z" fill="var(--w)" opacity=".55"/><path ${SW} d="M8 45h32" stroke-width="2"/></svg>`,
+  // angels' share: barrel with rising wisps
+  angels:`<svg viewBox="0 0 48 48"><path ${SW} d="M7 25q17-5 34 0 4 9 0 18-17 5-34 0-4-9 0-18z"/><path ${SW} d="M14 23.5q-2 10.5 0 21M34 23.5q2 10.5 0 21" stroke-width="2" opacity=".6"/>
+    <path ${SW} d="M16 18q-3-4 0-8t0-8M24 18q3-4 0-8t0-8M32 18q-3-4 0-8t0-8" stroke-width="2" opacity=".7"/></svg>`,
+  // reduction: water drop into the spirit, strength going down
+  reduce:`<svg viewBox="0 0 48 48"><path d="M13 3c3.5 4.6 5 7.5 5 9.2a5 5 0 0 1-10 0c0-1.7 1.5-4.6 5-9.2z" fill="currentColor" opacity=".6"/>
+    <path ${SW} d="M19 16h16v24a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z"/><path d="M20.3 26h13.4v14a2.7 2.7 0 0 1-2.7 2.7h-8a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".5"/>
+    <path ${SW} d="M42 16v15M39 27l3 4 3-4" stroke-width="2.2"/><path ${SW} d="M22 21h10" stroke-width="1.6" opacity=".5"/></svg>`,
+  // tasting balloon / snifter
+  snifter:`<svg viewBox="0 0 48 48"><path ${SW} d="M15 6h18q5 9 2.5 19a11.5 11.5 0 0 1-23 0Q10 15 15 6z"/>
+    <path d="M12.3 22h23.4q-.2 1.5-.6 3a10.8 10.8 0 0 1-22.2 0q-.4-1.5-.6-3z" fill="currentColor" opacity=".6"/><path ${SW} d="M24 37v5M16 44h16"/></svg>`,
+  // glass demijohn (dame-jeanne)
+  demijohn:`<svg viewBox="0 0 48 48"><rect x="20" y="3" width="8" height="5" rx="1.5" fill="currentColor"/><path ${SW} d="M21 8h6v5c9 2 14 9 14 17 0 9-7 14-17 14S7 39 7 30c0-8 5-15 14-17z"/>
+    <path d="M9.5 28h29c.3 1 .5 1.8.5 2 0 7.5-6.5 12-15 12S9 37.5 9 30c0-.2.2-1 .5-2z" fill="currentColor" opacity=".45"/><path ${SW} d="M13 22q-3 3-3 7" stroke-width="1.8" opacity=".5"/></svg>`,
+  // concentric crus
+  crus:`<svg viewBox="0 0 48 48"><g ${SW} stroke-width="2"><ellipse cx="24" cy="26" rx="21" ry="17" opacity=".45"/><ellipse cx="24" cy="26" rx="15" ry="12" opacity=".7"/><ellipse cx="24" cy="26" rx="9" ry="7"/></g>
+    <ellipse cx="22" cy="27" rx="5" ry="4" fill="currentColor"/><circle cx="31" cy="20" r="2.2" fill="currentColor"/></svg>`,
+  // pomace heap
+  pomace:`<svg viewBox="0 0 48 48"><path d="M4 42c4-12 10-19 20-19s16 7 20 19z" fill="currentColor" opacity=".5"/>
+    <g fill="currentColor"><path d="M13 33q3.5-3.5 7 0-3.5 3.5-7 0zM26 29q3.5-3.5 7 0-3.5 3.5-7 0zM19 38q3.5-3.5 7 0-3.5 3.5-7 0zM31 37q3.5-3.5 7 0-3.5 3.5-7 0z"/><circle cx="16" cy="40" r="1.4"/><circle cx="24" cy="32" r="1.3"/><circle cx="35" cy="32" r="1.3"/></g>
+    <path ${SW} d="M24 23V9M24 15l-6-5M24 12l6-4" stroke-width="2.2"/><path ${SW} d="M2 44h44" stroke-width="2"/></svg>`,
+  // ensilage: pomace sealed in a lidded silo
+  silo:`<svg viewBox="0 0 48 48"><path ${SW} d="M10 11h28v29a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path ${SW} d="M7 11h34" stroke-width="3.2"/><path ${SW} d="M24 11V5M18 5h12"/>
+    <path d="M11.3 18h25.4v22a2.7 2.7 0 0 1-2.7 2.7H14a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor" opacity=".45"/>
+    <g fill="currentColor"><path d="M15 26q3-3 6 0-3 3-6 0zM26 24q3-3 6 0-3 3-6 0zM19 34q3-3 6 0-3 3-6 0zM28 32q3-3 6 0-3 3-6 0z"/></g></svg>`
 };
 
-/* ---------- ICONS (inline SVG, monochrome, adopt flow colour) ---------- */
-const ICONS = {
-grape:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M33 26V12c0-4 3-7 8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M41 6c5-3 10-1 10-1-2 4-6 6-10 4z" opacity=".5"/><circle cx="26" cy="26" r="6"/><circle cx="38" cy="26" r="6"/><circle cx="20" cy="35" r="6"/><circle cx="32" cy="35" r="6"/><circle cx="44" cy="35" r="6"/><circle cx="26" cy="45" r="6"/><circle cx="38" cy="45" r="6"/><circle cx="32" cy="55" r="6"/></svg>',
-ferment:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M17 13h30v33a9 9 0 0 1-9 9H26a9 9 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="3"/><g opacity=".7"><circle cx="26" cy="45" r="2.6"/><circle cx="36" cy="41" r="2.1"/><circle cx="30" cy="35" r="1.8"/><circle cx="38" cy="30" r="1.5"/><circle cx="24" cy="33" r="1.4"/></g></svg>',
-barrel:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M22 9c6-2.5 14-2.5 20 0 3.5 8 3.5 38 0 46-6 2.5-14 2.5-20 0-3.5-8-3.5-38 0-46z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 21c9 3 19 3 28 0M18 43c9 3 19 3 28 0" fill="none" stroke="currentColor" stroke-width="3" opacity=".65"/><line x1="32" y1="7" x2="32" y2="57" stroke="currentColor" stroke-width="2" opacity=".45"/><line x1="24" y1="8.5" x2="24" y2="55.5" stroke="currentColor" stroke-width="1.6" opacity=".3"/><line x1="40" y1="8.5" x2="40" y2="55.5" stroke="currentColor" stroke-width="1.6" opacity=".3"/></svg>',
-blend:'<svg viewBox="0 0 64 64" fill="currentColor"><circle cx="18" cy="12" r="5" opacity=".55"/><circle cx="46" cy="12" r="5" opacity=".55"/><path d="M18 17c0 6 4 8 10 9M46 17c0 6-4 8-10 9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M18 26h28v20a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="18" y="35" width="28" height="6" opacity=".45"/></svg>',
-potstill:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M9 40a13 12 0 0 1 26 0v2a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 30c0-8 14-8 14 0" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 30V20c0-4 5-5 8-1 4 5 3 10 9 12l2 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="43" y="32" width="9" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M45 50v4M50 50v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><g opacity=".5"><path d="M17 52c-1.5-2 0-4 1.2-4.8-.5 2.6 1.8 2.6 1.8 4.8a1.5 1.5 0 0 1-3 0z"/><path d="M24 52c-1.2-1.6 0-3.2 1-3.8-.4 2 1.4 2 1.4 3.8a1.2 1.2 0 0 1-2.4 0z"/></g></svg>',
-columnstill:'<svg viewBox="0 0 64 64" fill="currentColor"><rect x="24" y="6" width="16" height="46" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="2.4" opacity=".6"><line x1="24" y1="16" x2="40" y2="16"/><line x1="24" y1="24" x2="40" y2="24"/><line x1="24" y1="32" x2="40" y2="32"/><line x1="24" y1="40" x2="40" y2="40"/></g><path d="M40 20h10v6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 44H12v6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 50h6l-3 5z"/></svg>',
-pomace:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M8 46c6-16 42-16 48 0" fill="none" stroke="currentColor" stroke-width="3"/><g opacity=".6"><circle cx="20" cy="42" r="3.5"/><circle cx="30" cy="38" r="3.5"/><circle cx="40" cy="42" r="3.5"/><circle cx="25" cy="45" r="3"/><circle cx="35" cy="45" r="3"/></g><line x1="6" y1="50" x2="58" y2="50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
-spiritglass:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M20 14h24c0 13-5 21-12 21S20 27 20 14z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 24a12 5 0 0 0 24 0" fill="currentColor" opacity=".3" stroke="none"/><line x1="32" y1="35" x2="32" y2="48" stroke="currentColor" stroke-width="3"/><line x1="22" y1="52" x2="42" y2="52" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
+/* ================= TEXTS ================= */
+const T = {
+ /* ======================= COGNAC ======================= */
+ co_harvest:{ico:'machine', fr:{t:'Vendange', alt:'Harvest', sub:'En octobre, souvent à la machine',
+   html:"<p>Le vignoble de Cognac s’étend sur la Charente et la Charente-Maritime. On vendange en octobre, le plus souvent à la machine, des raisins blancs à peine mûrs : peu de sucre, <b>beaucoup d’acidité</b>.</p>",
+   why:"<b>Pourquoi c’est important :</b> un vin pauvre en alcool oblige à beaucoup distiller, ce qui concentre les arômes ; l’acidité protège le vin, qui ne reçoit pas de soufre."},
+  en:{t:'Harvest', alt:'Vendange', sub:'In October, often by machine',
+   html:"<p>The Cognac vineyard covers the Charente and Charente-Maritime. Picking takes place in October, mostly by machine, of barely ripe white grapes: little sugar, <b>plenty of acidity</b>.</p>",
+   why:"<b>Why it matters:</b> a low-alcohol wine means a lot of distilling, which concentrates the aromas; the acidity protects a wine that receives no sulphur."}},
+ co_grapes:{ico:'whole', fr:{t:'Cépages', alt:'Grape varieties', sub:'L’ugni blanc avant tout',
+   html:"<p>L’<b>ugni blanc</b> (le trebbiano italien) couvre presque tout le vignoble : tardif, productif, très acide. Colombard, folle blanche, montils et sémillon restent autorisés, avec quelques autres en appoint.</p>",
+   why:"<b>Pourquoi c’est important :</b> la folle blanche régnait avant le phylloxéra ; l’ugni blanc, plus résistant à la pourriture, l’a remplacée."},
+  en:{t:'Grapes', alt:'Cépages', sub:'Ugni Blanc above all',
+   html:"<p><b>Ugni Blanc</b> (Italy’s Trebbiano) covers almost the whole vineyard: late, productive, very acidic. Colombard, Folle Blanche, Montils and Sémillon are still allowed, with a few others in minor amounts.</p>",
+   why:"<b>Why it matters:</b> Folle Blanche ruled before phylloxera; Ugni Blanc, more resistant to rot, replaced it."}},
+ co_crus:{ico:'crus', fr:{t:'Les six crus', alt:'The six growth areas', sub:'De la Grande Champagne aux Bois',
+   html:"<p>Six crus dessinés en cercles autour de Cognac : <b>Grande Champagne</b>, <b>Petite Champagne</b>, <b>Borderies</b>, <b>Fins Bois</b>, <b>Bons Bois</b> et Bois ordinaires. Ici « champagne » désigne les sols de craie, pas le vin pétillant. La <b>Fine Champagne</b> assemble les deux Champagnes, avec au moins 50 % de Grande Champagne.</p>",
+   why:"<b>Pourquoi c’est important :</b> plus la craie domine, plus l’eau-de-vie est fine et lente à vieillir."},
+  en:{t:'The six crus', alt:'Les six crus', sub:'From Grande Champagne to the Bois',
+   html:"<p>Six growth areas drawn in rings around Cognac: <b>Grande Champagne</b>, <b>Petite Champagne</b>, <b>Borderies</b>, <b>Fins Bois</b>, <b>Bons Bois</b> and Bois Ordinaires. Here ‘champagne’ means chalky soil, not the sparkling wine. <b>Fine Champagne</b> blends the two Champagnes, with at least 50% Grande Champagne.</p>",
+   why:"<b>Why it matters:</b> the more chalk, the finer the spirit and the slower it ages."}},
+ co_press:{ico:'press', fr:{t:'Pressurage', alt:'Pressing', sub:'Pressoir pneumatique ou à plateaux',
+   html:"<p>Les raisins sont pressés aussitôt, en pressoir pneumatique ou horizontal à plateaux. Le pressoir continu à vis, trop brutal, est <b>interdit</b>.</p>",
+   why:"<b>Pourquoi c’est important :</b> un pressurage doux évite d’extraire des goûts amers et végétaux, que la distillation concentrerait."},
+  en:{t:'Pressing', alt:'Pressurage', sub:'Pneumatic or horizontal press',
+   html:"<p>The grapes are pressed at once, in a pneumatic or horizontal plate press. The continuous screw press, too rough, is <b>forbidden</b>.</p>",
+   why:"<b>Why it matters:</b> gentle pressing avoids bitter, green flavours that distillation would concentrate."}},
+ co_ferment:{ico:'ferment', fr:{t:'Fermentation', alt:'Fermentation', sub:'Un petit vin blanc, sans soufre',
+   html:"<p>Le jus fermente environ trois semaines. Ni sucre ajouté (la chaptalisation est interdite) ni <span class='g' data-g='sulphur'>soufre</span> : on obtient un vin blanc sec, acide et léger, de 8 à 10 % vol. environ, imbuvable tel quel mais idéal à distiller.</p>",
+   why:"<b>Pourquoi c’est important :</b> le soufre donnerait des odeurs désagréables une fois distillé ; le vin doit être distillé vite, avant de s’abîmer."},
+  en:{t:'Fermentation', alt:'Fermentation', sub:'A thin white wine, no sulphur',
+   html:"<p>The juice ferments for about three weeks. No added sugar (chaptalisation is forbidden) and no <span class='g' data-g='sulphur'>sulphur</span>: the result is a dry, sharp, light white wine of about 8–10% vol., undrinkable as it is but perfect for distilling.</p>",
+   why:"<b>Why it matters:</b> sulphur would give off-odours once distilled; the wine must be distilled quickly, before it spoils."}},
+ co_still:{ico:'potstill', fr:{t:'L’alambic charentais', alt:'The Charentais pot still', sub:'Cuivre, feu nu, double chauffe',
+   html:"<p>Une <b>chaudière</b> en cuivre chauffée à feu nu, coiffée d’un <b>chapiteau</b> ; le <b>col de cygne</b> conduit les vapeurs vers le <b>serpentin</b>, plongé dans une cuve d’eau froide, où elles redeviennent liquides. Un <span class='g' data-g='chauffe-vin'>chauffe-vin</span> peut préchauffer le vin suivant. La distillation doit être finie le <b>31 mars</b> qui suit la vendange.</p>",
+   why:"<b>Pourquoi c’est important :</b> le cuivre fixe les composés soufrés, et la forme de l’alambic décide du style de l’eau-de-vie."},
+  en:{t:'The Charentais still', alt:'L’alambic charentais', sub:'Copper, open flame, two runs',
+   html:"<p>A copper <b>boiler</b> heated over an open flame and topped by a <b>still-head</b>; the <b>swan neck</b> carries the vapours to the <b>coil</b>, set in a tank of cold water, where they turn back into liquid. A <span class='g' data-g='chauffe-vin'>wine-heater</span> may pre-warm the next batch of wine. Distillation must be finished by <b>31 March</b> after the harvest.</p>",
+   why:"<b>Why it matters:</b> copper traps sulphur compounds, and the shape of the still decides the style of the spirit."}},
+ co_lees:{ico:'settle', fr:{t:'Sur lies', alt:'On the lees', sub:'Plus de gras, plus d’arômes',
+   html:"<p>Le vin est distillé avec ses <span class='g' data-g='lies'>lies</span>, les levures déposées au fond de la cuve.</p>",
+   why:"<b>Pourquoi c’est important :</b> une eau-de-vie plus ronde et plus aromatique, faite pour les longs vieillissements."},
+  en:{t:'On the lees', alt:'Sur lies', sub:'Richer, more aromatic',
+   html:"<p>The wine is distilled with its <span class='g' data-g='lies'>lees</span>, the yeast that settled at the bottom of the tank.</p>",
+   why:"<b>Why it matters:</b> a rounder, more aromatic spirit, built for long ageing."}},
+ co_nolees:{ico:'clarify', fr:{t:'Vin clair', alt:'Without lees', sub:'Plus net, plus floral',
+   html:"<p>Le vin est soutiré de ses lies avant d’entrer dans la chaudière.</p>",
+   why:"<b>Pourquoi c’est important :</b> une eau-de-vie plus fine et plus florale, prête plus tôt."},
+  en:{t:'Clear wine', alt:'Sans lies', sub:'Cleaner, more floral',
+   html:"<p>The wine is racked off its lees before it goes into the boiler.</p>",
+   why:"<b>Why it matters:</b> a finer, more floral spirit, ready sooner."}},
+ co_first:{ico:'flame', fr:{t:'Première chauffe', alt:'First distillation', sub:'Le brouillis, ~30 % vol.',
+   html:"<p>Le vin est porté à ébullition ; l’alcool, plus volatil que l’eau, s’évapore le premier. En une dizaine d’heures on obtient le <span class='g' data-g='brouillis'>brouillis</span>, un liquide laiteux de 28 à 32 % vol. Il faut environ trois volumes de vin pour un volume de brouillis.</p>",
+   why:"<b>Pourquoi c’est important :</b> cette première passe sépare l’alcool et les arômes de l’eau et des résidus du vin."},
+  en:{t:'First distillation', alt:'Première chauffe', sub:'The brouillis, ~30% vol.',
+   html:"<p>The wine is brought to the boil; alcohol, more volatile than water, evaporates first. In about ten hours the run gives the <span class='g' data-g='brouillis'>brouillis</span>, a milky liquid of 28–32% vol. It takes roughly three volumes of wine to make one of brouillis.</p>",
+   why:"<b>Why it matters:</b> this first pass separates the alcohol and aromas from the water and the solids of the wine."}},
+ co_second:{ico:'cuts', fr:{t:'La bonne chauffe', alt:'Second distillation', sub:'Le distillateur fait ses coupes',
+   html:"<p>Le brouillis repasse dans l’alambic : c’est la <span class='g' data-g='bonne chauffe'>bonne chauffe</span>. Le distillateur suit la force du liquide qui coule et le sépare en fractions, les <b>coupes</b>. Seul le cœur deviendra du cognac.</p>",
+   why:"<b>Pourquoi c’est important :</b> le moment exact des coupes est le grand secret de chaque distillateur."},
+  en:{t:'The bonne chauffe', alt:'Deuxième chauffe', sub:'The distiller makes the cuts',
+   html:"<p>The brouillis goes back through the still: this is the <span class='g' data-g='bonne chauffe'>bonne chauffe</span>. The distiller watches the strength of the running spirit and splits it into fractions, the <b>cuts</b>. Only the heart will become Cognac.</p>",
+   why:"<b>Why it matters:</b> the exact timing of the cuts is each distiller’s great secret."}},
+ co_tetes:{ico:'vapor', fr:{t:'Têtes', alt:'Heads', sub:'Les premiers jets, écartés',
+   html:"<p>Les premières gouttes, très fortes et chargées de composés volatils aux odeurs dures.</p>",
+   why:"<b>Pourquoi c’est important :</b> on les écarte : elles rendraient l’eau-de-vie agressive."},
+  en:{t:'Heads', alt:'Têtes', sub:'The first drops, set aside',
+   html:"<p>The very first drops, very strong and full of volatile compounds with harsh smells.</p>",
+   why:"<b>Why it matters:</b> they are set aside: they would make the spirit aggressive."}},
+ co_coeur:{ico:'heart', fr:{t:'Cœur', alt:'Heart', sub:'Le futur cognac, ~70 % vol.',
+   html:"<p>La partie noble, incolore, autour de 70 % vol. (72,4 % au plus). Elle seule ira en fût.</p>",
+   why:"<b>Pourquoi c’est important :</b> le cœur concentre les arômes de fruits et de fleurs."},
+  en:{t:'Heart', alt:'Cœur', sub:'The future Cognac, ~70% vol.',
+   html:"<p>The noble, colourless part, around 70% vol. (72.4% at most). Only this goes into cask.</p>",
+   why:"<b>Why it matters:</b> the heart holds the fruit and flower aromas."}},
+ co_secondes:{ico:'recycle', fr:{t:'Secondes & queues', alt:'Seconds & tails', sub:'Redistillées',
+   html:"<p>Quand la force baisse, les <span class='g' data-g='secondes'>secondes</span> puis les <b>queues</b> sont recueillies à part et remises dans le vin ou le brouillis suivant.</p>",
+   why:"<b>Pourquoi c’est important :</b> rien ne se perd ; le choix de les recycler dans le vin ou dans le brouillis change le style de la maison."},
+  en:{t:'Seconds & tails', alt:'Secondes & queues', sub:'Distilled again',
+   html:"<p>As the strength falls, the <span class='g' data-g='secondes'>seconds</span> and then the <b>tails</b> are collected apart and added back to the next wine or brouillis.</p>",
+   why:"<b>Why it matters:</b> nothing is wasted; whether they go back into wine or brouillis shapes a house’s style."}},
+ co_cask:{ico:'barrique', fr:{t:'Mise en fût', alt:'Into the cask', sub:'Chêne du Limousin ou de Tronçais',
+   html:"<p>L’eau-de-vie, incolore, entre en fûts de chêne de 270 à 450 litres : chêne du <b>Limousin</b>, au grain large et riche en tanins, ou de la forêt de <b>Tronçais</b>, au grain fin. Elle y restera au moins deux ans.</p>",
+   why:"<b>Pourquoi c’est important :</b> tout ce qui fait la couleur ambrée et les notes de vanille, d’épices et de fruits secs vient du bois et du temps."},
+  en:{t:'Into the cask', alt:'Mise en fût', sub:'Limousin or Tronçais oak',
+   html:"<p>The colourless spirit goes into 270–450-litre oak casks: <b>Limousin</b> oak, wide-grained and rich in tannin, or <b>Tronçais</b> oak, fine-grained. It will stay there for at least two years.</p>",
+   why:"<b>Why it matters:</b> the amber colour and the notes of vanilla, spice and dried fruit all come from wood and time."}},
+ co_new:{ico:'barrique', fr:{t:'Fût neuf', alt:'New cask', sub:'Quelques mois, pour le tanin',
+   html:"<p>Les premiers mois en fût neuf donnent couleur, tanins et vanille.</p>",
+   why:"<b>Pourquoi c’est important :</b> trop longtemps, le bois écraserait le fruit."},
+  en:{t:'New cask', alt:'Fût neuf', sub:'A few months, for tannin',
+   html:"<p>The first months in new oak give colour, tannin and vanilla.</p>",
+   why:"<b>Why it matters:</b> too long, and the wood would swamp the fruit."}},
+ co_roux:{ico:'foudre', fr:{t:'Fût roux', alt:'Seasoned cask', sub:'Des années, en douceur',
+   html:"<p>L’eau-de-vie passe ensuite en <b>fûts roux</b>, déjà utilisés, qui laissent l’oxygène travailler sans trop de bois.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est là que naît le <b>rancio</b> des vieux cognacs, notes de noix, de champignon et de cire."},
+  en:{t:'Seasoned cask', alt:'Fût roux', sub:'Years, gently',
+   html:"<p>The spirit then moves into <b>seasoned casks</b>, already used, which let oxygen work without too much wood.</p>",
+   why:"<b>Why it matters:</b> this is where the <b>rancio</b> of old Cognac is born: notes of walnut, mushroom and wax."}},
+ co_angels:{ico:'angels', fr:{t:'La part des anges', alt:'The angels’ share', sub:'2 à 3 % par an qui s’envolent',
+   html:"<p>Chaque année, environ 2 à 3 % de l’eau-de-vie s’évapore à travers le bois : c’est la <span class='g' data-g='part des anges'>part des anges</span>. Elle nourrit un champignon noir qui tapisse les murs des chais charentais. Le degré baisse lentement.</p>",
+   why:"<b>Pourquoi c’est important :</b> l’évaporation concentre et assouplit l’eau-de-vie ; l’humidité du chai décide si elle perd plutôt de l’alcool ou de l’eau."},
+  en:{t:'The angels’ share', alt:'La part des anges', sub:'2–3% a year drifts away',
+   html:"<p>Each year about 2–3% of the spirit evaporates through the wood: this is the <span class='g' data-g='part des anges'>angels’ share</span>. It feeds a black fungus that coats the walls of the Charente cellars. The strength slowly falls.</p>",
+   why:"<b>Why it matters:</b> evaporation concentrates and softens the spirit; the cellar’s humidity decides whether it loses more alcohol or more water."}},
+ co_blend:{ico:'blend', fr:{t:'Assemblage', alt:'Blending', sub:'L’art du maître de chai',
+   html:"<p>Le maître de chai marie des eaux-de-vie d’âges, de crus et de fûts différents, souvent des dizaines. La mention d’âge sur l’étiquette est celle de l’eau-de-vie <b>la plus jeune</b> de l’assemblage.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est l’assemblage qui garde le style d’une maison constant d’une année sur l’autre."},
+  en:{t:'Blending', alt:'Assemblage', sub:'The cellar master’s art',
+   html:"<p>The cellar master marries spirits of different ages, crus and casks, often dozens of them. The age statement on the label is that of the <b>youngest</b> spirit in the blend.</p>",
+   why:"<b>Why it matters:</b> blending keeps a house’s style constant from year to year."}},
+ co_paradis:{ico:'demijohn', fr:{t:'Le paradis', alt:'The paradise', sub:'Les plus vieilles, en dame-jeanne',
+   html:"<p>Les très vieilles eaux-de-vie, quand le bois n’a plus rien à leur apporter, sont mises en dames-jeannes de verre et gardées dans le <span class='g' data-g='paradis'>paradis</span> du chai.</p>",
+   why:"<b>Pourquoi c’est important :</b> dans le verre, elles ne changent plus : un trésor gardé pour les grands assemblages."},
+  en:{t:'The paradise', alt:'Le paradis', sub:'The oldest, in demijohns',
+   html:"<p>Very old spirits, once the wood has nothing left to give, go into glass demijohns kept in the cellar’s <span class='g' data-g='paradis'>paradise</span>.</p>",
+   why:"<b>Why it matters:</b> in glass they stop changing: a treasure kept for the great blends."}},
+ co_reduce:{ico:'reduce', fr:{t:'Réduction', alt:'Reduction', sub:'Descendre lentement à 40 %',
+   html:"<p>On ajoute peu à peu de l’eau distillée, ou des <span class='g' data-g='petites eaux'>petites eaux</span>, pour amener le cognac à sa force de vente : <b>40 % vol. au minimum</b>.</p>",
+   why:"<b>Pourquoi c’est important :</b> trop rapide, la réduction « casse » l’eau-de-vie et la rend dure."},
+  en:{t:'Reduction', alt:'Réduction', sub:'Slowly down to 40%',
+   html:"<p>Distilled water, or <span class='g' data-g='petites eaux'>petites eaux</span>, is added little by little to bring the Cognac to bottling strength: <b>at least 40% vol.</b></p>",
+   why:"<b>Why it matters:</b> done too fast, reduction ‘breaks’ the spirit and makes it harsh."}},
+ co_adjust:{ico:'dosage', opt:true, fr:{t:'Ajustements', alt:'Adjustments', sub:'Caramel, boisé, sucre',
+   html:"<p>La loi permet d’ajuster la couleur au <b>caramel</b>, d’ajouter un peu de <b>boisé</b> (infusion de copeaux de chêne) ou de sucre, dans une limite stricte. Beaucoup de petits producteurs s’en passent.</p>",
+   why:"<b>Pourquoi c’est important :</b> une couleur régulière d’une bouteille à l’autre, ou une touche de rondeur."},
+  en:{t:'Adjustments', alt:'Ajustements', sub:'Caramel, boisé, sugar',
+   html:"<p>The rules allow colour to be adjusted with <b>caramel</b>, a little <b>boisé</b> (an infusion of oak chips) or sugar to be added, within strict limits. Many small growers use none.</p>",
+   why:"<b>Why it matters:</b> consistent colour from bottle to bottle, or a touch of roundness."}},
+ co_bottle:{ico:'snifter', fr:{t:'Mise en bouteille', alt:'Bottling', sub:'VS, VSOP, XO…',
+   html:"<table class='dose'><tr><td>VS · ***</td><td>2 ans de fût au moins</td></tr><tr><td>VSOP · Réserve</td><td>4 ans</td></tr><tr><td>Napoléon</td><td>6 ans</td></tr><tr><td>XO · Hors d’âge</td><td>10 ans</td></tr><tr><td>XXO</td><td>14 ans</td></tr></table><p>Filtré à froid, le cognac est mis en bouteille. Une fois en verre, il ne vieillit plus.</p>",
+   why:"<b>Pourquoi c’est important :</b> l’âge compte à partir du 1<sup>er</sup> avril suivant la vendange, et c’est toujours celui de l’eau-de-vie la plus jeune."},
+  en:{t:'Bottling', alt:'Mise en bouteille', sub:'VS, VSOP, XO…',
+   html:"<table class='dose'><tr><td>VS · ***</td><td>at least 2 years in cask</td></tr><tr><td>VSOP · Réserve</td><td>4 years</td></tr><tr><td>Napoléon</td><td>6 years</td></tr><tr><td>XO · Hors d’âge</td><td>10 years</td></tr><tr><td>XXO</td><td>14 years</td></tr></table><p>Chill-filtered, the Cognac is bottled. Once in glass, it no longer ages.</p>",
+   why:"<b>Why it matters:</b> age is counted from 1 April after the harvest, and is always that of the youngest spirit."}},
+
+ /* ======================= ARMAGNAC ======================= */
+ ar_harvest:{ico:'machine', fr:{t:'Vendange', alt:'Harvest', sub:'En Gascogne, en septembre-octobre',
+   html:"<p>L’Armagnac s’étend sur le Gers, les Landes et le Lot-et-Garonne. Comme à Cognac, on vendange des raisins blancs peu sucrés et très acides.</p>",
+   why:"<b>Pourquoi c’est important :</b> un vin léger et vif donne une eau-de-vie fraîche et aromatique."},
+  en:{t:'Harvest', alt:'Vendange', sub:'In Gascony, Sept–Oct',
+   html:"<p>Armagnac covers the Gers, Landes and Lot-et-Garonne. As in Cognac, the white grapes are picked low in sugar and high in acidity.</p>",
+   why:"<b>Why it matters:</b> a light, lively wine gives a fresh, aromatic spirit."}},
+ ar_grapes:{ico:'whole', fr:{t:'Cépages', alt:'Grape varieties', sub:'Ugni blanc, baco, colombard, folle blanche',
+   html:"<p>Quatre cépages dominent : <b>ugni blanc</b>, <b>baco blanc</b>, colombard et folle blanche ; six autres restent autorisés. Le baco, un hybride né après le phylloxéra, est le seul hybride admis dans une AOC française.</p>",
+   why:"<b>Pourquoi c’est important :</b> le baco donne des eaux-de-vie rondes et fruitées, qui gagnent beaucoup en vieillissant."},
+  en:{t:'Grapes', alt:'Cépages', sub:'Ugni Blanc, Baco, Colombard, Folle Blanche',
+   html:"<p>Four varieties dominate: <b>Ugni Blanc</b>, <b>Baco Blanc</b>, Colombard and Folle Blanche; six others are still allowed. Baco, a hybrid bred after phylloxera, is the only hybrid allowed in a French AOC.</p>",
+   why:"<b>Why it matters:</b> Baco gives round, fruity spirits that improve greatly with age."}},
+ ar_zones:{ico:'crus', fr:{t:'Trois terroirs', alt:'Three areas', sub:'Bas-Armagnac, Ténarèze, Haut-Armagnac',
+   html:"<p>Le <b>Bas-Armagnac</b>, à l’ouest, aux sables fauves, donne les eaux-de-vie les plus fines ; l’<b>Armagnac-Ténarèze</b>, argilo-calcaire, des eaux-de-vie plus corsées ; le <b>Haut-Armagnac</b>, calcaire, ne produit presque plus.</p>",
+   why:"<b>Pourquoi c’est important :</b> le nom du terroir peut figurer sur l’étiquette quand toute l’eau-de-vie en provient."},
+  en:{t:'Three areas', alt:'Trois terroirs', sub:'Bas-Armagnac, Ténarèze, Haut-Armagnac',
+   html:"<p><b>Bas-Armagnac</b>, in the west, on tawny sands, gives the finest spirits; <b>Armagnac-Ténarèze</b>, on clay and limestone, fuller ones; <b>Haut-Armagnac</b>, on limestone, now produces very little.</p>",
+   why:"<b>Why it matters:</b> the area’s name may appear on the label when all the spirit comes from it."}},
+ ar_press:{ico:'press', fr:{t:'Pressurage', alt:'Pressing', sub:'Doux, aussitôt',
+   html:"<p>Les raisins sont pressés dès leur arrivée au chai, en douceur.</p>",
+   why:"<b>Pourquoi c’est important :</b> un jus propre, sans amertume, pour un vin net."},
+  en:{t:'Pressing', alt:'Pressurage', sub:'Gentle, straight away',
+   html:"<p>The grapes are pressed gently as soon as they reach the cellar.</p>",
+   why:"<b>Why it matters:</b> clean juice with no bitterness, for a clean wine."}},
+ ar_ferment:{ico:'ferment', fr:{t:'Fermentation', alt:'Fermentation', sub:'Sans soufre ni sucre ajouté',
+   html:"<p>Le jus fermente naturellement en un vin blanc sec et acide, de 8 à 11 % vol. environ, sans <span class='g' data-g='sulphur'>soufre</span> ni chaptalisation. Il est gardé sur ses <span class='g' data-g='lies'>lies</span> jusqu’à la distillation.</p>",
+   why:"<b>Pourquoi c’est important :</b> les lies nourrissent le vin et ajoutent du gras à l’eau-de-vie."},
+  en:{t:'Fermentation', alt:'Fermentation', sub:'No sulphur, no added sugar',
+   html:"<p>The juice ferments naturally into a dry, sharp white wine of about 8–11% vol., with no <span class='g' data-g='sulphur'>sulphur</span> and no chaptalisation. It is kept on its <span class='g' data-g='lies'>lees</span> until distillation.</p>",
+   why:"<b>Why it matters:</b> the lees feed the wine and add richness to the spirit."}},
+ ar_still:{ico:'column', fr:{t:'Distillation', alt:'Distillation', sub:'Avant le 31 mars',
+   html:"<p>La distillation se fait de la fin des vendanges au <b>31 mars</b> suivant. Deux alambics sont permis ; l’<span class='g' data-g='alambic armagnacais'>alambic armagnacais</span> reste de loin le plus courant.</p>",
+   why:"<b>Pourquoi c’est important :</b> c’est le choix de l’alambic, bien plus que le vin, qui distingue l’armagnac du cognac."},
+  en:{t:'Distillation', alt:'Distillation', sub:'Before 31 March',
+   html:"<p>Distilling runs from the end of the harvest to the following <b>31 March</b>. Two stills are allowed; the <span class='g' data-g='alambic armagnacais'>Armagnac still</span> remains by far the most common.</p>",
+   why:"<b>Why it matters:</b> the choice of still, far more than the wine, is what sets Armagnac apart from Cognac."}},
+ ar_mobile:{ico:'machine', fr:{t:'Alambics ambulants', alt:'Travelling stills', sub:'De ferme en ferme',
+   html:"<p>Beaucoup de petits domaines n’ont pas d’alambic : chaque hiver, des distillateurs ambulants vont de ferme en ferme avec le leur, tiré autrefois par des bœufs.</p>",
+   why:"<b>Pourquoi c’est important :</b> une tradition vivante qui permet à de toutes petites propriétés de faire leur armagnac."},
+  en:{t:'Travelling stills', alt:'Alambics ambulants', sub:'From farm to farm',
+   html:"<p>Many small estates have no still: each winter, travelling distillers go from farm to farm with their own, once drawn by oxen.</p>",
+   why:"<b>Why it matters:</b> a living tradition that lets tiny estates make their own Armagnac."}},
+ ar_column:{ico:'column', fr:{t:'Alambic armagnacais', alt:'Continuous still', sub:'Une seule passe, ~52–60 %',
+   html:"<p>Une colonne en cuivre à plateaux : le vin descend en cascade pendant que la vapeur monte et le dépouille de son alcool et de ses arômes. La distillation est <b>continue</b>, en une seule passe, et l’eau-de-vie sort à 52–60 % vol. environ.</p>",
+   why:"<b>Pourquoi c’est important :</b> à faible degré, l’eau-de-vie garde plus d’arômes du vin : plus rustique jeune, plus riche en vieillissant."},
+  en:{t:'Armagnac still', alt:'Alambic armagnacais', sub:'One pass, ~52–60%',
+   html:"<p>A copper column with plates: the wine trickles down while steam rises and strips it of its alcohol and aromas. Distillation is <b>continuous</b>, in a single pass, and the spirit runs off at about 52–60% vol.</p>",
+   why:"<b>Why it matters:</b> at low strength the spirit keeps more of the wine’s aromas: more rustic when young, richer with age."}},
+ ar_double:{ico:'potstill', opt:true, fr:{t:'Double chauffe', alt:'Double distillation', sub:'À la charentaise, ~70 %',
+   html:"<p>Autorisée depuis 1972 : deux passes en alambic à repasse, comme pour le cognac.</p>",
+   why:"<b>Pourquoi c’est important :</b> une eau-de-vie plus fine, prête plus tôt, souvent assemblée avec de l’armagnacais."},
+  en:{t:'Double distillation', alt:'Double chauffe', sub:'Charentais style, ~70%',
+   html:"<p>Allowed since 1972: two runs in a pot still, as for Cognac.</p>",
+   why:"<b>Why it matters:</b> a finer spirit, ready sooner, often blended with column-still Armagnac."}},
+ ar_cask:{ico:'barrique', fr:{t:'Mise en fût', alt:'Into the cask', sub:'La pièce gasconne de 400 L',
+   html:"<p>L’eau-de-vie entre en <b>pièces</b> de chêne d’environ 400 litres, traditionnellement en chêne noir de Gascogne, aujourd’hui aussi du Limousin. Fût neuf d’abord, puis fûts usagés.</p>",
+   why:"<b>Pourquoi c’est important :</b> le chêne gascon, très tannique, donne à l’armagnac sa couleur profonde et sa puissance."},
+  en:{t:'Into the cask', alt:'Mise en fût', sub:'The 400-litre Gascon pièce',
+   html:"<p>The spirit goes into oak <b>pièces</b> of about 400 litres, traditionally Gascon black oak, now also Limousin. New casks first, then older ones.</p>",
+   why:"<b>Why it matters:</b> tannic Gascon oak gives Armagnac its deep colour and power."}},
+ ar_chai:{ico:'angels', fr:{t:'Vieillissement', alt:'Ageing', sub:'Des années au chai',
+   html:"<p>Au fil des ans, l’eau-de-vie prend couleur et rancio, et perd chaque année une <span class='g' data-g='part des anges'>part des anges</span>. On la change de fût et on la goûte régulièrement.</p>",
+   why:"<b>Pourquoi c’est important :</b> l’armagnac, plus rustique jeune, a besoin de temps : ses grands vieux sont parmi les plus complexes des eaux-de-vie."},
+  en:{t:'Ageing', alt:'Vieillissement', sub:'Years in the cellar',
+   html:"<p>Over the years the spirit gains colour and rancio, and loses an <span class='g' data-g='part des anges'>angels’ share</span> each year. It is moved between casks and tasted regularly.</p>",
+   why:"<b>Why it matters:</b> Armagnac, more rustic when young, needs time: its great old ones are among the most complex spirits."}},
+ ar_reduce:{ico:'reduce', fr:{t:'Réduction', alt:'Reduction', sub:'Avec des petites eaux',
+   html:"<p>La force est abaissée lentement, sur des mois, avec des <span class='g' data-g='petites eaux'>petites eaux</span>. Certains armagnacs sont vendus <b>brut de fût</b>, sans réduction.</p>",
+   why:"<b>Pourquoi c’est important :</b> une réduction douce garde l’eau-de-vie souple et intacte."},
+  en:{t:'Reduction', alt:'Réduction', sub:'With petites eaux',
+   html:"<p>The strength is lowered slowly, over months, with <span class='g' data-g='petites eaux'>petites eaux</span>. Some Armagnacs are sold at <b>cask strength</b>, unreduced.</p>",
+   why:"<b>Why it matters:</b> gentle reduction keeps the spirit supple and whole."}},
+ ar_blendage:{ico:'blend', fr:{t:'Assemblage', alt:'Blend', sub:'Plusieurs âges et années',
+   html:"<p>Le maître de chai marie des eaux-de-vie de plusieurs années ; la mention d’âge est celle de la plus jeune.</p>",
+   why:"<b>Pourquoi c’est important :</b> un style régulier, de bouteille en bouteille."},
+  en:{t:'Blend', alt:'Assemblage', sub:'Several ages and years',
+   html:"<p>The cellar master marries spirits of several years; the age statement is that of the youngest.</p>",
+   why:"<b>Why it matters:</b> a consistent style, bottle after bottle."}},
+ ar_millesime:{ico:'label', fr:{t:'Millésime', alt:'Vintage', sub:'Une seule année',
+   html:"<p>L’eau-de-vie d’une seule récolte, mise en bouteille après de longues années ; l’étiquette indique l’année de vendange et souvent celle de la mise.</p>",
+   why:"<b>Pourquoi c’est important :</b> la grande spécialité de l’Armagnac, bien plus rare à Cognac."},
+  en:{t:'Vintage', alt:'Millésime', sub:'A single year',
+   html:"<p>Spirit from a single harvest, bottled after many years; the label shows the harvest year and often the bottling year.</p>",
+   why:"<b>Why it matters:</b> Armagnac’s great speciality, far rarer in Cognac."}},
+ ar_bottle:{ico:'snifter', fr:{t:'Mise en bouteille', alt:'Bottling', sub:'Blanche, VS, VSOP, XO…',
+   html:"<table class='dose'><tr><td>Blanche</td><td>3 mois de repos, sans bois</td></tr><tr><td>VS · ***</td><td>1 an de fût au moins</td></tr><tr><td>VSOP</td><td>4 ans</td></tr><tr><td>XO · Hors d’âge</td><td>10 ans</td></tr><tr><td>Millésime</td><td>une seule récolte</td></tr></table><p>L’armagnac est mis en bouteille à 40 % vol. au moins, souvent dans la <b>basquaise</b>, la bouteille plate traditionnelle.</p>",
+   why:"<b>Pourquoi c’est important :</b> en bouteille, il ne vieillit plus ; une bouteille entamée se garde longtemps, debout."},
+  en:{t:'Bottling', alt:'Mise en bouteille', sub:'Blanche, VS, VSOP, XO…',
+   html:"<table class='dose'><tr><td>Blanche</td><td>3 months’ rest, no wood</td></tr><tr><td>VS · ***</td><td>at least 1 year in cask</td></tr><tr><td>VSOP</td><td>4 years</td></tr><tr><td>XO · Hors d’âge</td><td>10 years</td></tr><tr><td>Vintage</td><td>a single harvest</td></tr></table><p>Armagnac is bottled at no less than 40% vol., often in the <b>basquaise</b>, the traditional flat bottle.</p>",
+   why:"<b>Why it matters:</b> once bottled it no longer ages; an opened bottle keeps a long time, standing up."}},
+
+ /* ======================= MARC & FINE ======================= */
+ ma_pomace:{ico:'pomace', fr:{t:'Le marc', alt:'Pomace', sub:'Ce qui reste après le pressoir',
+   html:"<p>Peaux, pépins et rafles qui restent après le pressurage : le <span class='g' data-g='marc'>marc</span>. Chaque grande région viticole en tire son eau-de-vie : marc de Bourgogne, de Champagne, du Jura, de Savoie, de Provence, d’Alsace…</p>",
+   why:"<b>Pourquoi c’est important :</b> rien ne se perd au domaine : le marc garde encore de l’alcool ou du sucre, et beaucoup d’arômes."},
+  en:{t:'Pomace', alt:'Le marc', sub:'What is left after pressing',
+   html:"<p>The skins, pips and stalks left after pressing: the <span class='g' data-g='marc'>pomace</span> (marc). Each great wine region makes its own spirit from it: Marc de Bourgogne, de Champagne, du Jura, de Savoie, de Provence, d’Alsace…</p>",
+   why:"<b>Why it matters:</b> nothing is wasted on the estate: pomace still holds alcohol or sugar, and plenty of aroma."}},
+ ma_fine:{ico:'goutte', fr:{t:'Et la fine ?', alt:'Fine', sub:'L’eau-de-vie de vin',
+   html:"<p>La <b>fine</b> est distillée à partir du <b>vin</b> (et de ses lies), non du marc : Fine Bordeaux, Fine de Bourgogne, Fine de la Marne, Fine Faugères… Plus délicate que le marc, elle vieillit en fût.</p>",
+   why:"<b>Pourquoi c’est important :</b> à ne pas confondre avec la <b>Fine Champagne</b>, qui est un cognac."},
+  en:{t:'And fine?', alt:'La fine', sub:'Wine brandy',
+   html:"<p><b>Fine</b> is distilled from <b>wine</b> (and its lees), not from pomace: Fine Bordeaux, Fine de Bourgogne, Fine de la Marne, Fine Faugères… More delicate than marc, it is aged in cask.</p>",
+   why:"<b>Why it matters:</b> not to be confused with <b>Fine Champagne</b>, which is a Cognac."}},
+ ma_rouge:{ico:'vat', fr:{t:'Marc de rouge', alt:'Red pomace', sub:'Déjà fermenté',
+   html:"<p>Le marc pressé après la cuvaison a déjà fermenté avec le vin : il contient de l’alcool et peut être distillé rapidement.</p>",
+   why:"<b>Pourquoi c’est important :</b> un marc plus coloré et plus corsé."},
+  en:{t:'Red pomace', alt:'Marc de rouge', sub:'Already fermented',
+   html:"<p>The pomace pressed after vatting has already fermented with the wine: it holds alcohol and can be distilled soon.</p>",
+   why:"<b>Why it matters:</b> a deeper, fuller marc."}},
+ ma_blanc:{ico:'press', fr:{t:'Marc de blanc', alt:'White pomace', sub:'Frais, encore sucré',
+   html:"<p>Pressé avant fermentation, le marc de blanc contient encore du sucre : il doit fermenter avant d’être distillé.</p>",
+   why:"<b>Pourquoi c’est important :</b> un marc plus fruité et plus floral, comme le marc de gewurztraminer."},
+  en:{t:'White pomace', alt:'Marc de blanc', sub:'Fresh, still sweet',
+   html:"<p>Pressed before fermentation, white pomace still contains sugar: it must ferment before it is distilled.</p>",
+   why:"<b>Why it matters:</b> a fruitier, more floral marc, like Gewurztraminer marc."}},
+ ma_silo:{ico:'silo', fr:{t:'Ensilage', alt:'Storing the pomace', sub:'À l’abri de l’air',
+   html:"<p>Le marc est tassé dans des cuves ou silos fermés, à l’abri de l’air, où il fermente (le marc de blanc) puis attend son tour à l’alambic, quelques semaines à quelques mois.</p>",
+   why:"<b>Pourquoi c’est important :</b> à l’air, le marc tournerait à l’aigre et donnerait une eau-de-vie piquée."},
+  en:{t:'Storing the pomace', alt:'Ensilage', sub:'Away from air',
+   html:"<p>The pomace is packed into closed tanks or silos, away from air, where it ferments (white pomace) and waits its turn at the still, for a few weeks to a few months.</p>",
+   why:"<b>Why it matters:</b> exposed to air, pomace turns sour and gives a vinegary spirit."}},
+ ma_steam:{ico:'column', fr:{t:'Alambic à vapeur', alt:'Steam still', sub:'La vapeur traverse le marc',
+   html:"<p>Le marc, solide, est disposé dans des paniers ou plateaux ; la vapeur le traverse et emporte l’alcool et les arômes vers une petite colonne.</p>",
+   why:"<b>Pourquoi c’est important :</b> le marc ne colle pas et ne brûle pas au fond de la chaudière."},
+  en:{t:'Steam still', alt:'Alambic à vapeur', sub:'Steam through the pomace',
+   html:"<p>The solid pomace is laid in baskets or trays; steam passes through it and carries the alcohol and aromas into a small column.</p>",
+   why:"<b>Why it matters:</b> the pomace cannot stick and scorch at the bottom of the boiler."}},
+ ma_repasse:{ico:'potstill', fr:{t:'Alambic à repasse', alt:'Pot still', sub:'Deux passes',
+   html:"<p>Le marc, mêlé d’eau, est chauffé dans un alambic à repasse ; le premier distillat est redistillé.</p>",
+   why:"<b>Pourquoi c’est important :</b> une eau-de-vie plus ronde, à la façon artisanale."},
+  en:{t:'Pot still', alt:'Alambic à repasse', sub:'Two runs',
+   html:"<p>The pomace, mixed with water, is heated in a pot still; the first distillate is distilled again.</p>",
+   why:"<b>Why it matters:</b> a rounder spirit, the craft way."}},
+ ma_cuts:{ico:'cuts', fr:{t:'Les coupes', alt:'The cuts', sub:'Têtes, cœur, queues',
+   html:"<p>Comme pour toute eau-de-vie, le distillateur écarte les <b>têtes</b>, riches en méthanol et en composés volatils, et les <b>queues</b>, lourdes ; il garde le <b>cœur</b>, autour de 70 % vol.</p>",
+   why:"<b>Pourquoi c’est important :</b> les peaux et les rafles produisent plus de méthanol que le vin : des coupes précises sont indispensables."},
+  en:{t:'The cuts', alt:'Les coupes', sub:'Heads, heart, tails',
+   html:"<p>As for any spirit, the distiller sets aside the <b>heads</b>, rich in methanol and volatile compounds, and the heavy <b>tails</b>, and keeps the <b>heart</b>, around 70% vol.</p>",
+   why:"<b>Why it matters:</b> skins and stalks yield more methanol than wine: precise cuts are essential."}},
+ ma_oak:{ico:'barrique', fr:{t:'Vieilli en fût', alt:'Cask-aged', sub:'Bourgogne, Champagne, Jura…',
+   html:"<p>La plupart des marcs vieillissent en fût de chêne quelques années (au moins deux pour le marc de Bourgogne) et prennent une couleur ambrée.</p>",
+   why:"<b>Pourquoi c’est important :</b> le bois arrondit la rusticité du marc jeune."},
+  en:{t:'Cask-aged', alt:'Vieilli en fût', sub:'Burgundy, Champagne, Jura…',
+   html:"<p>Most marcs age in oak for a few years (at least two for Marc de Bourgogne) and turn amber.</p>",
+   why:"<b>Why it matters:</b> wood rounds off the rusticity of young marc."}},
+ ma_clear:{ico:'demijohn', fr:{t:'Gardé blanc', alt:'Kept clear', sub:'Le marc de gewurztraminer',
+   html:"<p>Les marcs les plus aromatiques, comme le <b>marc d’Alsace Gewurztraminer</b>, reposent en cuve inerte ou en verre et restent incolores.</p>",
+   why:"<b>Pourquoi c’est important :</b> on garde intact le parfum de rose et de litchi du cépage."},
+  en:{t:'Kept clear', alt:'Gardé blanc', sub:'Gewurztraminer marc',
+   html:"<p>The most aromatic marcs, such as <b>Marc d’Alsace Gewurztraminer</b>, rest in inert tanks or glass and stay colourless.</p>",
+   why:"<b>Why it matters:</b> the grape’s rose and lychee scent stays intact."}},
+ ma_bottle:{ico:'snifter', fr:{t:'Réduction & mise', alt:'Reduction & bottling', sub:'Autour de 40–45 % vol.',
+   html:"<p>Réduit lentement à l’eau, le marc est mis en bouteille, le plus souvent entre 40 et 45 % vol.</p>",
+   why:"<b>Pourquoi c’est important :</b> le digestif traditionnel des régions viticoles, et un grand ingrédient de cuisine."},
+  en:{t:'Reduction & bottling', alt:'Réduction & mise', sub:'Around 40–45% vol.',
+   html:"<p>Slowly reduced with water, the marc is bottled, usually at 40–45% vol.</p>",
+   why:"<b>Why it matters:</b> the traditional digestif of the wine regions, and a great cooking ingredient."}}
 };
 
-function stepIcon(st){ return ICONS[st.ic] || ICONS.grape; }
-function iconFor(t){ return ICONS.grape; }
+const GL = {
+ sulphur:{fr:['Soufre (SO₂)','L’antioxydant du vigneron. Interdit dans les vins destinés au cognac et à l’armagnac : distillé, il donnerait des odeurs désagréables.'],en:['Sulphur (SO₂)','The winemaker’s antioxidant. Banned in wines for Cognac and Armagnac: once distilled it would give off-odours.']},
+ lies:{fr:['Lies','Les levures mortes déposées après la fermentation ; distillées avec le vin, elles apportent du gras.'],en:['Lees','The spent yeast left after fermentation; distilled with the wine, they add richness.']},
+ 'chauffe-vin':{fr:['Chauffe-vin','Une cuve où les vapeurs chaudes préchauffent le vin de la chauffe suivante : économie d’énergie, style plus riche.'],en:['Wine-heater','A tank where the hot vapours pre-warm the wine for the next run: saves energy, gives a richer style.']},
+ brouillis:{fr:['Brouillis','Le produit de la première chauffe, laiteux, de 28 à 32 % vol.'],en:['Brouillis','The milky product of the first distillation, 28–32% vol.']},
+ 'bonne chauffe':{fr:['Bonne chauffe','La seconde distillation, celle du brouillis, d’où sort le cœur.'],en:['Bonne chauffe','The second distillation, of the brouillis, which yields the heart.']},
+ secondes:{fr:['Secondes','La fraction qui suit le cœur, moins forte ; elle est redistillée.'],en:['Seconds','The weaker fraction after the heart; it is distilled again.']},
+ 'part des anges':{fr:['Part des anges','L’eau-de-vie qui s’évapore à travers le bois du fût pendant le vieillissement.'],en:['Angels’ share','The spirit that evaporates through the cask wood during ageing.']},
+ paradis:{fr:['Paradis','Le chai, souvent fermé à clé, où dorment en dames-jeannes les plus vieilles eaux-de-vie.'],en:['Paradise','The cellar, often kept locked, where the oldest spirits sleep in demijohns.']},
+ 'petites eaux':{fr:['Petites eaux','Un mélange d’eau et d’eau-de-vie, vieilli en fût, qui sert à réduire le degré en douceur.'],en:['Petites eaux','A mix of water and spirit, aged in cask, used to lower the strength gently.']},
+ 'alambic armagnacais':{fr:['Alambic armagnacais','Alambic à distillation continue : le vin descend une colonne à plateaux à contre-courant de la vapeur.'],en:['Armagnac still','A continuous still: the wine runs down a plate column against the rising steam.']},
+ marc:{fr:['Marc','Les parties solides du raisin — peaux, pépins, rafles — après le pressurage ; aussi le nom de l’eau-de-vie qu’on en tire.'],en:['Marc — pomace','The solid parts of the grape — skins, pips, stalks — after pressing; also the name of the spirit made from them.']}
+};
 
-/* ---------- STEP DATA ---------- */
-const S = {
- cognac:{ label:"Cognac", cls:"cognac", steps:[
-  {t:"Harvest", fr:"Vendange", sub:"Ugni Blanc, picked for acidity", ph:"Step 1", ic:"grape",
-   html:"<p>Cognac begins with tart, thin white wine — almost always from <span class='g'>ugni blanc</span>, picked while acidity is high and sugar low. The best come from the chalky crus around <span class='g'>grande champagne</span>.</p>",
-   why:"<b>Why it matters:</b> a sharp, low-alcohol wine is a poor drink but the ideal raw spirit — clean and neutral enough to reward distillation."},
-  {t:"Fermentation", fr:"Fermentation", sub:"A thin base wine — no sulphur", ph:"Step 2", ic:"ferment",
-   html:"<p>The juice is fermented into a base wine of about 9% alcohol. <b>No sulphur</b> is added — it would carry through to the spirit — and the wine is distilled soon after, often still on its lees.</p>",
-   why:"<b>Why it matters:</b> anything in the wine ends up concentrated in the still, so purity here is everything."},
-  {t:"First Distillation", fr:"Première chauffe", sub:"→ the cloudy brouillis", ph:"Step 3", ic:"potstill",
-   html:"<p>In the copper <span class='g'>alambic charentais</span>, the wine is heated in a first pass — the <span class='g'>première chauffe</span> — giving a cloudy low-strength spirit called the <span class='g'>brouillis</span> (about 28–32%).</p>",
-   why:"<b>Why it matters:</b> Cognac's signature is that it is distilled <b>twice</b> — this is the first of the two passes."},
-  {t:"Second Distillation", fr:"Bonne chauffe", sub:"The cut → the heart", ph:"Step 4", ic:"potstill",
-   html:"<p>The brouillis is distilled again — the <span class='g'>bonne chauffe</span>. Now the distiller makes <span class='g'>the cut</span>, discarding the harsh heads and tails and keeping only the clean <span class='g'>cœur</span> (heart), at around 70% alcohol.</p>",
-   why:"<b>Why it matters:</b> the skill of the cut decides the quality of the whole spirit — keep too much and it turns coarse."},
-  {t:"Oak Ageing", fr:"Vieillissement", sub:"Limousin & Tronçais oak", ph:"Step 5", ic:"barrel",
-   html:"<p>The clear spirit is aged in French oak (Limousin, Tronçais), which gives it colour, spice and roundness. Each year a little evaporates — the <span class='g'>angels' share</span>. Age drives the classifications from <span class='g'>vsop</span> up to XO.</p>",
-   why:"<b>Why it matters:</b> a colourless, fiery spirit becomes amber, mellow Cognac only through years in wood."},
-  {t:"Blending & Reduction", fr:"Assemblage & réduction", sub:"To house style, ~40%", ph:"Step 6", ic:"blend",
-   html:"<p>The cellar master marries many eaux-de-vie of different ages and crus — the <span class='g'>assemblage</span> — then brings the strength down to about 40% by <span class='g'>reduction</span>.</p>",
-   why:"<b>Why it matters:</b> almost all Cognac is a blend; consistency and complexity are built at this table."},
-  {t:"Bottling", fr:"Mise en bouteille", sub:"Ready to pour", ph:"Step 7", ic:"spiritglass",
-   html:"<p>The finished Cognac is bottled — it does not age further once out of the barrel and into glass.</p>",
-   why:"<b>Why it matters:</b> unlike wine, a spirit's age is fixed the day it leaves the cask."}
+/* ================= CHART LAYOUT =================
+   {id} = main step; {fork:[…], label} = branches that rejoin;
+   {acts:[…]} on a step = small action chips inside its card; {note} = info box */
+const PH = {
+  vigne:{fr:'À la vigne', en:'In the vineyard'},
+  wine:{fr:'Au chai — le vin à distiller', en:'In the cellar — the wine for distilling'},
+  double:{fr:'La distillation — double chauffe charentaise', en:'Distillation — the Charentais double run'},
+  dist:{fr:'La distillation', en:'Distillation'},
+  ageing:{fr:'Le vieillissement en fût', en:'Ageing in cask'},
+  mise:{fr:'La mise', en:'Bottling'},
+  press:{fr:'Au pressoir — le marc', en:'At the press — the pomace'},
+  style:{fr:'Blanc ou vieilli', en:'Clear or aged'}
+};
+const NOTES = {
+ charentaise:{fr:'<b>Deux passages dans l’alambic.</b> Le vin donne d’abord le brouillis, puis le brouillis donne l’eau-de-vie : c’est la <b>double distillation</b>, imposée pour le cognac.',
+  en:'<b>Two runs through the still.</b> The wine first gives the brouillis, then the brouillis gives the spirit: this is the <b>double distillation</b> required for Cognac.'},
+ blanche:{fr:'<b>Blanche d’Armagnac</b> — reconnue depuis 2005, elle saute l’étape du fût : après au moins trois mois de repos en cuve inerte, elle est réduite et mise en bouteille, incolore.',
+  en:'<b>Blanche d’Armagnac</b> — recognised since 2005, it skips the cask: after at least three months’ rest in an inert tank it is reduced and bottled, colourless.'}
+};
+const EITHER = n => ({fr:(n?n+' · ':'')+'au choix', en:(n?n+' · ':'')+'either'});
+const H1 = {fr:'Comment se font <em>les eaux-de-vie</em>', en:'How <em>brandy</em> is made'};
+const WINES = {
+ cognac:{short:{fr:'Cognac',en:'Cognac'}, label:{fr:'Cognac',en:'Cognac'}, hash:'cognac', h1:H1,
+  intro:{fr:'Un petit vin blanc de Charente, distillé <b>deux fois</b> dans l’alambic charentais, puis vieilli <b>au moins deux ans</b> en fût de chêne.',
+         en:'A thin white wine from the Charente, distilled <b>twice</b> in the Charentais pot still, then aged <b>at least two years</b> in oak.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'co_harvest', n:1, acts:['co_grapes','co_crus']}]},
+   {phase:PH.wine, items:[{id:'co_press', n:2}, {id:'co_ferment', n:3}]},
+   {phase:PH.double, items:[{note:'charentaise'}, {id:'co_still', n:4}, {fork:['co_lees','co_nolees'], label:{fr:'sur lies ou non : au choix',en:'on the lees or not: either'}},
+     {id:'co_first', n:5}, {id:'co_second', n:6}, {fork:['co_tetes','co_coeur','co_secondes'], label:{fr:'les coupes',en:'the cuts'}}]},
+   {phase:PH.ageing, items:[{id:'co_cask', n:7}, {fork:['co_new','co_roux'], label:{fr:'neuf, puis roux',en:'new, then seasoned'}}, {id:'co_angels', n:8}, {id:'co_blend', n:9, acts:['co_paradis']}]},
+   {phase:PH.mise, items:[{id:'co_reduce', n:10}, {id:'co_adjust', n:11}, {id:'co_bottle', n:12}]}
  ]},
- armagnac:{ label:"Armagnac", cls:"armagnac", steps:[
-  {t:"Harvest", fr:"Vendange", sub:"Four white grapes of Gascony", ph:"Step 1", ic:"grape",
-   html:"<p>France's oldest brandy, from Gascony. The wine is made from <span class='g'>ugni blanc</span> with Baco, Folle Blanche and Colombard — a more aromatic mix than Cognac's.</p>",
-   why:"<b>Why it matters:</b> the grape mix, especially Baco, gives Armagnac its rustic, fuller-flavoured character."},
-  {t:"Fermentation", fr:"Fermentation", sub:"A base wine, no sulphur", ph:"Step 2", ic:"ferment",
-   html:"<p>As for Cognac, a low-alcohol base wine is fermented without sulphur, ready for the still.</p>",
-   why:"<b>Why it matters:</b> a clean base wine keeps the spirit true to its fruit."},
-  {t:"Continuous Distillation", fr:"Distillation continue", sub:"A single pass — column still", ph:"Step 3", ic:"columnstill",
-   html:"<p>Here is the great difference from Cognac: Armagnac is usually distilled <b>once</b>, in a continuous <span class='g'>alambic armagnaçais</span> column still. It comes off at a lower strength (52–60%), keeping more flavour and body.</p>",
-   why:"<b>Why it matters:</b> single, low-strength distillation is why Armagnac tastes richer and more rustic than the doubly-distilled Cognac."},
-  {t:"Oak Ageing", fr:"Vieillissement", sub:"Gascon black oak — vintages common", ph:"Step 4", ic:"barrel",
-   html:"<p>Aged in local black oak, Armagnac evolves with its own <span class='g'>angels' share</span>. Single-vintage bottlings are a proud tradition — while clear, unaged <span class='g'>blanche armagnac</span> is bottled young.</p>",
-   why:"<b>Why it matters:</b> Armagnac's love of vintages lets you drink a spirit from the exact year of a birthday or anniversary."},
-  {t:"Blending or Vintage, & Reduction", fr:"Assemblage / millésime", sub:"Or a single year", ph:"Step 5", ic:"blend",
-   html:"<p>The spirit is either blended (<span class='g'>assemblage</span>) to a house style and age class, or kept as a single vintage — then reduced towards bottling strength.</p>",
-   why:"<b>Why it matters:</b> whether blend or vintage, this sets the final character and age statement."},
-  {t:"Bottling", fr:"Mise en bouteille", sub:"Ready to pour", ph:"Step 6", ic:"spiritglass",
-   html:"<p>Bottled and ready — from crystal-clear Blanche to deep, old Hors d'Âge.</p>",
-   why:"<b>Why it matters:</b> Armagnac offers an unusually wide range, from raw-fruit white to decades-old amber."}
+ armagnac:{short:{fr:'Armagnac',en:'Armagnac'}, label:{fr:'Armagnac',en:'Armagnac'}, hash:'armagnac', h1:H1,
+  intro:{fr:'La plus ancienne eau-de-vie de France : un vin blanc de Gascogne distillé le plus souvent <b>une seule fois</b>, en continu, dans l’alambic armagnacais.',
+         en:'France’s oldest brandy: a white wine from Gascony, usually distilled <b>just once</b>, continuously, in the Armagnac still.'},
+  flow:[
+   {phase:PH.vigne, items:[{id:'ar_harvest', n:1, acts:['ar_grapes','ar_zones']}]},
+   {phase:PH.wine, items:[{id:'ar_press', n:2}, {id:'ar_ferment', n:3}]},
+   {phase:PH.dist, items:[{id:'ar_still', n:4, acts:['ar_mobile']}, {fork:['ar_column','ar_double'], label:{fr:'quel alambic ?',en:'which still?'}}]},
+   {phase:PH.ageing, items:[{note:'blanche'}, {id:'ar_cask', n:5}, {id:'ar_chai', n:6}, {id:'ar_reduce', n:7}, {fork:['ar_blendage','ar_millesime'], label:{fr:'assemblage ou millésime ?',en:'blend or vintage?'}}]},
+   {phase:PH.mise, items:[{id:'ar_bottle', n:8}]}
  ]},
- marc:{ label:"Marc & Eau-de-Vie", cls:"marc", steps:[
-  {t:"The Raw Material", fr:"Marc ou fruit", sub:"Pomace, or whole fruit", ph:"Step 1", ic:"pomace",
-   html:"<p>Two thrifty spirits share one idea — distil what's left, or what's ripe. <span class='g'>Marc</span> is made from the <b>pomace</b> (skins, pips and stalks) left after pressing grapes. A fruit <span class='g'>eau-de-vie</span> instead starts from whole ripe fruit — pear (poire), cherry (kirsch), plum (mirabelle, quetsche) or raspberry (framboise).</p>",
-   why:"<b>Why it matters:</b> marc turns a winemaking by-product into something precious; fruit eaux-de-vie capture a whole orchard in a glass."},
-  {t:"Fermentation", fr:"Fermentation", sub:"Pomace or mashed fruit", ph:"Step 2", ic:"ferment",
-   html:"<p>The pomace (with its residual sugars) or the crushed fruit is fermented into an alcoholic mash — the material the still will concentrate.</p>",
-   why:"<b>Why it matters:</b> only sugar that has fermented into alcohol can be distilled — ripe, sound fruit is essential."},
-  {t:"Distillation", fr:"Distillation", sub:"Pot or column still", ph:"Step 3", ic:"potstill",
-   html:"<p>The mash is distilled — in a pot or column still — and the distiller makes <span class='g'>the cut</span>, keeping only the clean heart of the run.</p>",
-   why:"<b>Why it matters:</b> fruit spirits especially demand a careful cut to stay pure and aromatic."},
-  {t:"Ageing", fr:"Vieillissement", sub:"Optional", ph:"Step 4", opt:true, ic:"barrel",
-   html:"<p>Grape <span class='g'>marc</span> is often oak-aged (Marc de Bourgogne, de Champagne, de Gewurztraminer), turning amber and mellow. Most <b>fruit</b> eaux-de-vie are <b>not</b> aged in wood — they rest in glass or steel to stay crystal-clear and keep their fresh fruit.</p>",
-   why:"<b>Why it matters:</b> wood would mask the delicate fruit of a kirsch or poire — so those stay clear on purpose."},
-  {t:"Bottling", fr:"Mise en bouteille", sub:"Clear or amber", ph:"Step 5", ic:"spiritglass",
-   html:"<p>Bottled at around 40–45% — the clear fruit eaux-de-vie served ice-cold, the aged marcs sipped slowly like a brandy.</p>",
-   why:"<b>Why it matters:</b> serving temperature and glass bring out the best in each style."}
- ]}
+ marc:{short:{fr:'Marc & fine',en:'Marc & fine'}, label:{fr:'Marc & fine',en:'Marc & fine'}, hash:'marc', h1:H1,
+  intro:{fr:'L’eau-de-vie des vignerons, tirée du <b>marc</b> — les peaux, pépins et rafles qui restent après le pressoir. La fine, elle, vient du vin.',
+         en:'The winegrower’s spirit, made from <b>pomace</b> — the skins, pips and stalks left after pressing. Fine, by contrast, comes from wine.'},
+  flow:[
+   {phase:PH.press, items:[{id:'ma_pomace', n:1, acts:['ma_fine']}, {fork:['ma_rouge','ma_blanc'], label:{fr:'marc de rouge ou de blanc ?',en:'red or white pomace?'}}, {id:'ma_silo', n:2}]},
+   {phase:PH.dist, items:[{fork:['ma_steam','ma_repasse'], label:EITHER('3')}, {id:'ma_cuts', n:4}]},
+   {phase:PH.style, items:[{fork:['ma_oak','ma_clear'], label:{fr:'5 · selon le style',en:'5 · depending on style'}}]},
+   {phase:PH.mise, items:[{id:'ma_bottle', n:6}]}
+ ]},
 };
+const ORDER = ['cognac','armagnac','marc'];
 
-/* ---------- FRENCH DATA (2026-10-19) — same keys; `fr` holds the English name in this set ---------- */
-const GLOSS_FR = {
- "eau-de-vie": [
-  "Eau-de-vie",
-  "Un alcool limpide distillé à partir de fruits fermentés ou de vin. Le cognac, l’armagnac, le marc et les eaux-de-vie de fruits sont tous des eaux-de-vie."
- ],
- "alambic charentais": [
-  "Alambic charentais — <i>Charentais pot still</i>",
-  "L’alambic en cuivre du Cognac, conduit par charges successives. Sa forme et la <b>double distillation</b> qu’il permet donnent au cognac sa finesse."
- ],
- "alambic armagnaçais": [
-  "Alambic armagnaçais — <i>Armagnac still</i>",
-  "Un petit alambic <b>à colonne</b>, continu : le vin descend à travers des plateaux chauffés en un seul passage, ce qui donne une eau-de-vie moins forte, plus aromatique et plus rustique que le cognac."
- ],
- "brouillis": [
-  "Brouillis",
-  "La « première eau-de-vie », trouble (environ 28–32 % vol.), issue de la première distillation du cognac ; elle est distillée une seconde fois pour donner l’eau-de-vie finale."
- ],
- "première chauffe": [
-  "Première chauffe — <i>first heating</i>",
-  "La première distillation du cognac, qui transforme le vin de base en brouillis, peu alcoolisé."
- ],
- "bonne chauffe": [
-  "Bonne chauffe — <i>the good heating</i>",
-  "La seconde distillation du cognac, décisive : le distillateur fait la coupe et ne garde que le cœur."
- ],
- "the cut": [
-  "La coupe — <i>the cut</i>",
-  "Séparer le distillat en têtes, cœur et queues. Seul le cœur, net, est gardé pour le vieillissement."
- ],
- "cœur": [
-  "Cœur — <i>the heart</i>",
-  "La fraction centrale, pure, de la distillation — vers 70 % vol. — qui devient l’eau-de-vie. Têtes et queues sont écartées ou redistillées."
- ],
- "angels' share": [
-  "Part des anges — <i>angels’ share</i>",
-  "Le vin et l’eau-de-vie qui s’évaporent chaque année à travers le chêne pendant le vieillissement — une perte réelle et mesurable (c’est aussi le nom du champignon noir qui se nourrit de ces vapeurs dans les chais)."
- ],
- "reduction": [
-  "Réduction — <i>reduction</i>",
-  "Abaisser peu à peu le degré d’une eau-de-vie, sortie de fût, jusqu’au degré de mise en bouteille (environ 40 %), en ajoutant de l’eau distillée ou des « petites eaux »."
- ],
- "assemblage": [
-  "Assemblage — <i>blending</i>",
-  "Marier des eaux-de-vie d’âges, de crus et de fûts différents pour créer le style d’une maison — l’art du maître de chai."
- ],
- "grande champagne": [
-  "Grande Champagne",
-  "Le plus recherché des six crus du Cognac (sols crayeux), qui donne les eaux-de-vie les plus fines et de plus longue garde. Viennent ensuite la Petite Champagne, les Borderies et les Bois."
- ],
- "ugni blanc": [
-  "Ugni blanc",
-  "Le cépage blanc acide, peu alcoolisé (trebbiano), à l’origine de la plupart des cognacs et armagnacs — un piètre vin de table, mais une base idéale pour la distillation."
- ],
- "vsop": [
-  "Les comptes d’âge",
-  "Les eaux-de-vie de raisin sont classées selon l’eau-de-vie la plus jeune de l’assemblage : <b>VS</b> (≥ 2 ans), <b>VSOP</b> (≥ 4 ans), <b>Napoléon</b>, <b>XO</b> (≥ 10 ans), <b>Hors d’âge</b>."
- ],
- "blanche armagnac": [
-  "Blanche d’Armagnac",
-  "Un armagnac non vieilli, limpide comme l’eau, qui ne repose qu’en verre ou en inox — le fruit pur de l’eau-de-vie, avant tout passage sous bois."
- ],
- "marc": [
-  "Marc — <i>pomace brandy</i>",
-  "Une eau-de-vie distillée à partir du <i>marc</i> : les pellicules, pépins et rafles qui restent après le pressurage. Le marc de Bourgogne et le marc de Champagne sont célèbres ; la grappa italienne repose sur la même idée."
- ]
-};
-const S_FR = {
- "cognac": {
-  "label": "Cognac",
-  "cls": "cognac",
-  "steps": [
-   {
-    "t": "Vendange",
-    "fr": "Harvest",
-    "sub": "Ugni blanc, cueilli pour l’acidité",
-    "ph": "Étape 1",
-    "ic": "grape",
-    "html": "<p>Le cognac commence par un vin blanc acide et léger — presque toujours d’<span class=\"g\" data-g=\"ugni blanc\">ugni blanc</span>, cueilli quand l’acidité est élevée et le sucre bas. Les meilleurs viennent des crus crayeux autour de la <span class=\"g\" data-g=\"grande champagne\">Grande Champagne</span>.</p>",
-    "why": "<b>Pourquoi c’est important :</b> un vin vif et peu alcoolisé est une piètre boisson mais la matière idéale pour l’eau-de-vie — assez net et neutre pour se révéler à la distillation."
-   },
-   {
-    "t": "Fermentation",
-    "fr": "Fermentation",
-    "sub": "Un vin de base léger — sans soufre",
-    "ph": "Étape 2",
-    "ic": "ferment",
-    "html": "<p>Le jus fermente en un vin de base d’environ 9 % vol. On n’ajoute <b>pas de soufre</b> — il passerait dans l’eau-de-vie — et le vin est distillé peu après, souvent encore sur ses lies.</p>",
-    "why": "<b>Pourquoi c’est important :</b> tout ce que contient le vin se retrouve concentré dans l’alambic : la pureté est ici essentielle."
-   },
-   {
-    "t": "Première chauffe",
-    "fr": "First Distillation",
-    "sub": "→ le brouillis, trouble",
-    "ph": "Étape 3",
-    "ic": "potstill",
-    "html": "<p>Dans l’<span class=\"g\" data-g=\"alambic charentais\">alambic charentais</span> en cuivre, le vin est chauffé une première fois — la <span class=\"g\" data-g=\"première chauffe\">première chauffe</span> — ce qui donne une eau-de-vie trouble et peu alcoolisée, le <span class=\"g\" data-g=\"brouillis\">brouillis</span> (environ 28–32 %).</p>",
-    "why": "<b>Pourquoi c’est important :</b> la signature du cognac, c’est d’être distillé <b>deux fois</b> — voici le premier des deux passages."
-   },
-   {
-    "t": "Bonne chauffe",
-    "fr": "Second Distillation",
-    "sub": "La coupe → le cœur",
-    "ph": "Étape 4",
-    "ic": "potstill",
-    "html": "<p>Le brouillis est distillé à nouveau — c’est la <span class=\"g\" data-g=\"bonne chauffe\">bonne chauffe</span>. Le distillateur fait alors <span class=\"g\" data-g=\"the cut\">la coupe</span> : il écarte les têtes et les queues, agressives, et ne garde que le <span class=\"g\" data-g=\"cœur\">cœur</span>, net, à environ 70 % vol.</p>",
-    "why": "<b>Pourquoi c’est important :</b> l’art de la coupe décide de la qualité de toute l’eau-de-vie — en garder trop, et elle devient grossière."
-   },
-   {
-    "t": "Vieillissement",
-    "fr": "Oak Ageing",
-    "sub": "Chêne du Limousin et de Tronçais",
-    "ph": "Étape 5",
-    "ic": "barrel",
-    "html": "<p>L’eau-de-vie, incolore, vieillit en chêne français (Limousin, Tronçais), qui lui donne couleur, épices et rondeur. Chaque année, un peu s’évapore — la <span class=\"g\" data-g=\"angels' share\">part des anges</span>. L’âge détermine les comptes, du <span class=\"g\" data-g=\"vsop\">VSOP</span> jusqu’au XO.</p>",
-    "why": "<b>Pourquoi c’est important :</b> une eau-de-vie incolore et brûlante ne devient un cognac ambré et moelleux qu’après des années sous bois."
-   },
-   {
-    "t": "Assemblage & réduction",
-    "fr": "Blending & Reduction",
-    "sub": "Au style de la maison, ~40 %",
-    "ph": "Étape 6",
-    "ic": "blend",
-    "html": "<p>Le maître de chai marie de nombreuses eaux-de-vie d’âges et de crus différents — l’<span class=\"g\" data-g=\"assemblage\">assemblage</span> — puis ramène le degré à environ 40 % par <span class=\"g\" data-g=\"reduction\">réduction</span>.</p>",
-    "why": "<b>Pourquoi c’est important :</b> presque tout le cognac est un assemblage ; la constance et la complexité se construisent ici."
-   },
-   {
-    "t": "Mise en bouteille",
-    "fr": "Bottling",
-    "sub": "Prêt à servir",
-    "ph": "Étape 7",
-    "ic": "spiritglass",
-    "html": "<p>Le cognac terminé est mis en bouteille — il ne vieillit plus une fois sorti du fût et passé en verre.</p>",
-    "why": "<b>Pourquoi c’est important :</b> contrairement au vin, l’âge d’une eau-de-vie est fixé le jour où elle quitte le fût."
-   }
-  ]
- },
- "armagnac": {
-  "label": "Armagnac",
-  "cls": "armagnac",
-  "steps": [
-   {
-    "t": "Vendange",
-    "fr": "Harvest",
-    "sub": "Quatre cépages blancs de Gascogne",
-    "ph": "Étape 1",
-    "ic": "grape",
-    "html": "<p>La plus ancienne eau-de-vie de France, née en Gascogne. Le vin est fait d’<span class=\"g\" data-g=\"ugni blanc\">ugni blanc</span>, avec du baco, de la folle blanche et du colombard — un mélange plus aromatique que celui du cognac.</p>",
-    "why": "<b>Pourquoi c’est important :</b> l’encépagement, surtout le baco, donne à l’armagnac son caractère rustique et plus ample."
-   },
-   {
-    "t": "Fermentation",
-    "fr": "Fermentation",
-    "sub": "Un vin de base, sans soufre",
-    "ph": "Étape 2",
-    "ic": "ferment",
-    "html": "<p>Comme pour le cognac, un vin de base peu alcoolisé fermente sans soufre, prêt pour l’alambic.</p>",
-    "why": "<b>Pourquoi c’est important :</b> un vin de base net garde l’eau-de-vie fidèle à son fruit."
-   },
-   {
-    "t": "Distillation continue",
-    "fr": "Continuous Distillation",
-    "sub": "Un seul passage — alambic à colonne",
-    "ph": "Étape 3",
-    "ic": "columnstill",
-    "html": "<p>Voici la grande différence avec le cognac : l’armagnac est le plus souvent distillé <b>une seule fois</b>, dans un <span class=\"g\" data-g=\"alambic armagnaçais\">alambic armagnaçais</span> à colonne, continu. Il sort à un degré plus bas (52–60 %), et garde plus d’arômes et de corps.</p>",
-    "why": "<b>Pourquoi c’est important :</b> une seule distillation, à bas degré, explique pourquoi l’armagnac est plus riche et plus rustique que le cognac, distillé deux fois."
-   },
-   {
-    "t": "Vieillissement",
-    "fr": "Oak Ageing",
-    "sub": "Chêne noir de Gascogne — millésimes fréquents",
-    "ph": "Étape 4",
-    "ic": "barrel",
-    "html": "<p>Élevé en chêne noir local, l’armagnac évolue avec sa propre <span class=\"g\" data-g=\"angels' share\">part des anges</span>. Les millésimes sont une fierté de la région — tandis que la <span class=\"g\" data-g=\"blanche armagnac\">blanche d’Armagnac</span>, limpide et non vieillie, est mise en bouteille jeune.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le goût de l’armagnac pour les millésimes permet de boire une eau-de-vie de l’année exacte d’une naissance ou d’un anniversaire."
-   },
-   {
-    "t": "Assemblage ou millésime, & réduction",
-    "fr": "Blending or Vintage, & Reduction",
-    "sub": "Ou une seule année",
-    "ph": "Étape 5",
-    "ic": "blend",
-    "html": "<p>L’eau-de-vie est soit assemblée (<span class=\"g\" data-g=\"assemblage\">assemblage</span>) selon le style de la maison et un compte d’âge, soit gardée en millésime — puis réduite vers le degré de mise en bouteille.</p>",
-    "why": "<b>Pourquoi c’est important :</b> assemblage ou millésime, c’est ici que se fixent le caractère final et la mention d’âge."
-   },
-   {
-    "t": "Mise en bouteille",
-    "fr": "Bottling",
-    "sub": "Prêt à servir",
-    "ph": "Étape 6",
-    "ic": "spiritglass",
-    "html": "<p>Mis en bouteille et prêt — de la blanche limpide au vieil hors d’âge, profond.</p>",
-    "why": "<b>Pourquoi c’est important :</b> l’armagnac offre une palette exceptionnellement large, du blanc au fruit brut à l’ambre de plusieurs décennies."
-   }
-  ]
- },
- "marc": {
-  "label": "Marc & eau-de-vie",
-  "cls": "marc",
-  "steps": [
-   {
-    "t": "La matière première",
-    "fr": "The Raw Material",
-    "sub": "Du marc, ou le fruit entier",
-    "ph": "Étape 1",
-    "ic": "pomace",
-    "html": "<p>Deux eaux-de-vie économes partagent une même idée : distiller ce qui reste, ou ce qui est mûr. Le <span class=\"g\" data-g=\"marc\">marc</span> se fait avec le <b>marc</b> (pellicules, pépins et rafles) qui reste après le pressurage. Une <span class=\"g\" data-g=\"eau-de-vie\">eau-de-vie</span> de fruit part au contraire du fruit entier bien mûr — poire, cerise (kirsch), prune (mirabelle, quetsche) ou framboise.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le marc transforme un sous-produit du vin en trésor ; les eaux-de-vie de fruits enferment tout un verger dans un verre."
-   },
-   {
-    "t": "Fermentation",
-    "fr": "Fermentation",
-    "sub": "Du marc ou des fruits écrasés",
-    "ph": "Étape 2",
-    "ic": "ferment",
-    "html": "<p>Le marc (avec ses sucres résiduels) ou les fruits écrasés fermentent en un moût alcoolisé — la matière que l’alambic va concentrer.</p>",
-    "why": "<b>Pourquoi c’est important :</b> seul le sucre transformé en alcool peut être distillé — il faut des fruits sains et mûrs."
-   },
-   {
-    "t": "Distillation",
-    "fr": "Distillation",
-    "sub": "Alambic à repasse ou à colonne",
-    "ph": "Étape 3",
-    "ic": "potstill",
-    "html": "<p>Le moût est distillé — en alambic à repasse ou à colonne — et le distillateur fait <span class=\"g\" data-g=\"the cut\">la coupe</span>, en ne gardant que le cœur, net, du distillat.</p>",
-    "why": "<b>Pourquoi c’est important :</b> les eaux-de-vie de fruits, surtout, exigent une coupe soignée pour rester pures et aromatiques."
-   },
-   {
-    "t": "Vieillissement",
-    "fr": "Ageing",
-    "sub": "Facultatif",
-    "ph": "Étape 4",
-    "ic": "barrel",
-    "html": "<p>Le <span class=\"g\" data-g=\"marc\">marc</span> de raisin est souvent élevé en chêne (marc de Bourgogne, de Champagne, de gewurztraminer) et devient ambré et moelleux. La plupart des eaux-de-vie de <b>fruits</b> ne sont <b>pas</b> vieillies en bois : elles reposent en verre ou en inox pour rester limpides et garder leur fruit frais.</p>",
-    "why": "<b>Pourquoi c’est important :</b> le bois masquerait le fruit délicat d’un kirsch ou d’une poire — c’est pourquoi ils restent limpides, volontairement.",
-    "opt": true
-   },
-   {
-    "t": "Mise en bouteille",
-    "fr": "Bottling",
-    "sub": "Limpide ou ambrée",
-    "ph": "Étape 5",
-    "ic": "spiritglass",
-    "html": "<p>Mises en bouteille vers 40–45 % — les eaux-de-vie de fruits limpides servies glacées, les marcs vieillis dégustés lentement, comme un cognac.</p>",
-    "why": "<b>Pourquoi c’est important :</b> la température de service et le verre révèlent le meilleur de chaque style."
-   }
-  ]
- }
-};
-
-/* ---------- LANGUAGE (2026-10-19): French by default, English via the site menu ---------- */
 const isEN = () => document.documentElement.lang === 'en';
-const SS = () => (isEN() ? S : S_FR);
-const GG = () => (isEN() ? GLOSS : GLOSS_FR);
-const UI = k => ({optional: isEN() ? 'optional' : 'facultatif'})[k];
+const L = o => isEN() ? o.en : o.fr;
+const OPT = () => isEN() ? 'optional' : 'facultatif';
+const chart = document.getElementById('chart');
+let wine = 'cognac', selected = null;
 
-/* ---------- STEP PICTURES ---------- */
-/* one picture per step, keyed by flow (index matches S[key].steps).
-   "" = no picture for that step (e.g. Harvest / Fermentation — none in the Brandy folder). */
-const PICS = {
-  cognac: { dir:"Images/Brandy/", files:[
-    "Harvesting.png",            // 0 Harvest
-    "Maceration : Fermentation.png", // 1 Fermentation
-    "Cognac/Alambic Charentais Distillation Infographic-2.png?v=20261118", // 2 First Distillation (new 2026-11-18)
-    "Cognac/Alambic Charentais Distillation Guide-4.png?v=20261118",       // 3 Second Distillation (new 2026-11-18)
-    "Cognac/Oak Barrel Ageing Infographic-3.png?v=20261118",               // 4 Oak Ageing (new 2026-11-18)
-    "Blending.png",              // 5 Blending & Reduction
-    "Cognac Bottling_ From Tank to Shipment-2.png?v=20261118" // 6 Bottling (new 2026-11-18)
-  ]},
-  armagnac: { dir:"Images/Brandy/", files:[
-    "Harvesting.png",                      // 0 Harvest
-    "Maceration : Fermentation.png",       // 1 Fermentation
-    "Armagnac new pictures/Alambic Armagnacais Distillation Infographic-5.png?v=20261118", // 2 Continuous Distillation (new 2026-11-18)
-    "Armagnac new pictures/Oak Barrel Ageing Armagnac.png?v=20261118", // 3 Oak Ageing (Armagnac wording, 2026-11-18)
-    "Blending.png",                        // 4 Blending or Vintage & Reduction
-    "Bottling.png"                         // 5 Bottling
-  ]},
-  marc: { dir:"Images/Brandy/", files:[
-    "Eau de Vie Marc : Fruit.png",   // 0 The Raw Material
-    "Armagnac new pictures/Eau-de-vie Fermentation Infographic-2.png?v=20261118", // 1 Fermentation (new 2026-11-18)
-    "Armagnac new pictures/Eau-de-Vie Distillation Process-3.png?v=20261118",     // 2 Distillation (new 2026-11-18)
-    "Ageing.png",                  // 3 Ageing
-    "Eau de Vie Bottling.png"      // 4 Bottling
-  ]}
-};
-
-function wireHoverPic(){
-  const pic=document.getElementById('hoverpic');
-  const thumb=pic&&pic.querySelector('img');
-  const cap=pic&&pic.querySelector('figcaption');
-  if(!pic||!thumb) return;
-  pic.style.display='none';
-  document.querySelectorAll('.flow .node').forEach(node=>{
-    const key=node.dataset.key, i=+node.dataset.idx;
-    const set=PICS[key]; if(!set) return;
-    const name=set.files[i]; if(!name) return;
-    node.addEventListener('mouseenter',()=>{
-      const st=SS()[key].steps[i];
-      thumb.src=set.dir+name;          // browser encodes spaces/colons
-      thumb.alt=st.t;
-      if(cap) cap.innerHTML=st.t+' — <i>'+st.fr+'</i>';
-      pic.style.display='block';
+function medal(id){ return '<div class="medal">'+ICO[T[id].ico]+'</div>'; }
+function mainNode(it){
+  const s=T[it.id], x=L(s);
+  let h='<div class="node'+(s.opt?' opt':'')+'" data-id="'+it.id+'">'+(it.n?'<span class="num">'+it.n+'</span>':'')+medal(it.id)+
+    '<div><div class="n-t">'+x.t+(s.opt?' <span class="badge">'+OPT()+'</span>':'')+'</div><div class="n-alt">'+x.alt+'</div><div class="n-sub">'+x.sub+'</div>';
+  if(it.acts){ h+='<div class="acts">'+it.acts.map(a=>'<span class="act" data-id="'+a+'"><i>'+ICO[T[a].ico]+'</i>'+L(T[a]).t+'</span>').join('')+'</div>'; }
+  return h+'</div></div>';
+}
+function fork(it){
+  return '<div class="fork"><span class="fork-lbl">'+L(it.label)+'</span><div class="kids">'+
+    it.fork.map(id=>{const s=T[id],x=L(s); return '<div class="kid'+(s.opt?' opt':'')+'"><div class="ct"></div>'+
+      '<div class="kcard" data-id="'+id+'">'+medal(id)+'<div class="n-t">'+x.t+'</div><div class="n-sub">'+x.sub+'</div>'+(s.opt?'<span class="badge">'+OPT()+'</span>':'')+'</div>'+
+      '<div class="cb"></div></div>';}).join('')+'</div></div>';
+}
+function render(){
+  const W=WINES[wine];
+  document.documentElement.dataset.wine=wine;
+  document.getElementById('h1').innerHTML = L(W.h1);
+  document.title = isEN() ? 'How Brandy Is Made — Flow chart' : 'Comment se font les eaux-de-vie — organigramme';
+  document.getElementById('intro').innerHTML = L(W.intro);
+  document.querySelectorAll('#wines button').forEach(b=>{ const on=b.dataset.w===wine; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=L(WINES[b.dataset.w].short); });
+  let h='';
+  W.flow.forEach((ph,pi)=>{
+    if(pi>0) h+='<div class="vl gap arrow"></div>';
+    h+='<section class="phase"><div class="phase-lbl"><span class="rn">'+['I','II','III','IV','V','VI'][pi]+'</span>'+L(ph.phase)+'</div>';
+    ph.items.forEach((it,i)=>{
+      if(i>0 && !ph.items[i-1].note) h+='<div class="vl'+(it.fork?' short':' arrow')+'"></div>';
+      h+= it.note ? '<div class="note"><span class="ni">i</span><div>'+L(NOTES[it.note])+'</div></div>' : it.fork ? fork(it) : mainNode(it);
     });
+    h+='</section>';
   });
+  chart.innerHTML=h;
+  chart.querySelectorAll('[data-id]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation(); select(el.dataset.id);}));
+  if(selected && chart.querySelector('[data-id="'+selected+'"]')) select(selected,true);
+  else { selected=null; detail.style.display='none'; empty.style.display=''; panel.classList.remove('open'); }
 }
 
-function wireBigPic(){
-  const thumb=document.querySelector('#hoverpic img');
-  const big=document.getElementById('bigpic');
-  const bigImg=big&&big.querySelector('img');
-  const closeBtn=document.getElementById('bigpic-close');
-  if(!thumb||!big||!bigImg) return;
-  const hide=()=>big.classList.remove('show');
-  thumb.addEventListener('mouseenter',()=>{
-    bigImg.src=thumb.src;
-    bigImg.alt=thumb.alt;
-    big.setAttribute('aria-label',thumb.alt||'Brandy step');
-    big.classList.add('show');
-  });
-  if(closeBtn) closeBtn.addEventListener('click',hide);
-  big.addEventListener('click',e=>{ if(e.target===big) hide(); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') hide(); });
+/* ---------- wine toggle ---------- */
+function setWine(w, push){
+  if(!WINES[w] || w===wine && chart.innerHTML) return;
+  wine=w; selected=null;
+  chart.classList.remove('swap'); void chart.offsetWidth; chart.classList.add('swap');
+  render();
+  if(push){ try{ history.replaceState(null,'','#'+WINES[w].hash); }catch(e){} }
 }
-
-/* ---------- RENDER ---------- */
-const flowsEl = document.getElementById('flows');
-const detailEl = document.getElementById('detail');
-const emptyEl = document.getElementById('empty');
-let selected = null; // {key, idx}
-
-function buildFlow(key){
-  const d = SS()[key];
-  const f = document.createElement('div');
-  f.className = 'flow '+d.cls;
-  f.innerHTML = '<h2>'+d.label+'</h2>';
-  d.steps.forEach((st,i)=>{
-    if(i>0){ const a=document.createElement('div'); a.className='arrow'; a.textContent='▼'; f.appendChild(a); }
-    const n=document.createElement('div');
-    n.className='node'; n.dataset.key=key; n.dataset.idx=i;
-    n.innerHTML='<div class="icon">'+stepIcon(st)+'</div>'+
-                '<div class="n-body">'+
-                  '<div class="n-title">'+st.t+(st.opt?' <span class="badge">'+UI('optional')+'</span>':'')+'</div>'+
-                  '<div class="n-fr">'+st.fr+'</div>'+
-                  (st.sub?'<div class="n-sub">'+st.sub+'</div>':'')+
-                '</div>';
-    n.addEventListener('click',()=>select(key,i));
-    f.appendChild(n);
-  });
-  return f;
-}
-
-function select(key,i){
-  document.querySelectorAll('.node.active').forEach(n=>n.classList.remove('active'));
-  const node=document.querySelector('.node[data-key="'+key+'"][data-idx="'+i+'"]');
-  if(node) node.classList.add('active');
-  const st=SS()[key].steps[i];
-  emptyEl.style.display='none'; detailEl.style.display='block';
-  const col={cognac:'var(--co)',armagnac:'var(--ar)',marc:'var(--mc)'}[key]||'var(--co)';
-  detailEl.innerHTML =
-    '<div class="d-head">'+
-      '<div class="hero" style="color:'+col+'">'+stepIcon(st)+'</div>'+
-      '<div><div class="ph">'+SS()[key].label+' · '+st.ph+(st.opt?' · '+UI('optional'):'')+'</div>'+
-      '<h3>'+st.t+'</h3><p class="fr">'+st.fr+'</p></div>'+
-    '</div>'+
-    st.html+
-    '<div class="why">'+st.why+'</div>';
-  wireGloss(detailEl);
-  if(window.innerWidth<=900 && node) document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-
-/* tabs */
-const shown = new Set(['cognac','armagnac']);
-function renderTabs(){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',shown.has(t.dataset.k)));
-}
-function renderFlows(){
-  flowsEl.innerHTML='';
-  ['cognac','armagnac','marc'].forEach(k=>{ if(shown.has(k)) flowsEl.appendChild(buildFlow(k)); });
-  wireGloss(flowsEl);
-  wireHoverPic();
-  // keep selection valid
-  if(selected && shown.has(selected.key)) select(selected.key,selected.idx);
-  else { detailEl.style.display='none'; emptyEl.style.display='block'; }
-}
-document.getElementById('tabs').addEventListener('click',e=>{
-  const t=e.target.closest('.tab'); if(!t) return;
-  const k=t.dataset.k;
-  if(shown.has(k)){ if(shown.size>1) shown.delete(k); }
-  else shown.add(k);
-  renderTabs(); renderFlows();
+document.getElementById('wines').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setWine(b.dataset.w,true); });
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea') || !(e.key==='ArrowLeft'||e.key==='ArrowRight') || !e.target.closest('#wines')) return;
+  const i=ORDER.indexOf(wine), j=(i+(e.key==='ArrowRight'?1:ORDER.length-1))%ORDER.length;
+  setWine(ORDER[j],true); document.querySelector('#wines button[data-w="'+ORDER[j]+'"]').focus();
 });
-// track selection
-const _select=select;
-select=function(key,i){ selected={key,idx:i}; _select(key,i); };
+function fromHash(){ const h=decodeURIComponent(location.hash.slice(1)).toLowerCase(); return ORDER.find(k=>WINES[k].hash===h||k===h); }
+window.addEventListener('hashchange',()=>{ const w=fromHash(); if(w) setWine(w); });
 
-/* ---------- GLOSSARY LIST ---------- */
-const gEl=document.getElementById('glossary');
-function renderGloss(){
-  const G=GG(); gEl.innerHTML='';
-  Object.keys(G).sort((a,b)=>G[a][0].localeCompare(G[b][0],isEN()?'en':'fr')).forEach(k=>{
-    const d=document.createElement('div'); d.className='glitem';
-    d.innerHTML='<dt>'+G[k][0]+'</dt><dd>'+G[k][1]+'</dd>';
-    gEl.appendChild(d);
-  });
+/* ---------- detail panel ---------- */
+const panel=document.getElementById('panel'), detail=document.getElementById('detail'), empty=document.getElementById('empty');
+function select(id,quiet){
+  selected=id;
+  chart.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));
+  const el=chart.querySelector('[data-id="'+id+'"]');
+  if(el){ (el.classList.contains('kcard')?el.parentNode:el).classList.add('active'); }
+  const s=T[id], x=L(s);
+  empty.style.display='none'; detail.style.display='block';
+  detail.innerHTML='<div class="head">'+medal(id)+'<div><div class="ph">'+L(WINES[wine].label)+(s.opt?' · '+OPT():'')+'</div><h3>'+x.t+'</h3><div class="alt">'+x.alt+'</div></div></div>'+x.html+'<div class="why">'+x.why+'</div>';
+  wireGloss(detail);
+  if(!quiet) panel.classList.add('open');
 }
-renderGloss();
+document.getElementById('close').addEventListener('click',()=>panel.classList.remove('open'));
 
-/* ---------- TOOLTIPS on .g terms ---------- */
+/* ---------- glossary tooltips ---------- */
 const tip=document.getElementById('tip');
-function lookup(text){
-  const G=GG();
-  const key=text.toLowerCase().trim().replace(/[.,;:]$/,'');
-  if(G[key]) return G[key];
-  for(const k in G){ if(k.toLowerCase()===key) return G[k]; }
-  // partials
-  if(key.includes('malolactic')) return GLOSS['malolactic fermentation'];
-  if(key.includes('botrytis')) return GLOSS['Botrytis cinerea'];
-  if(key.includes('foudre')) return GLOSS['foudres'];
-  if(key.includes('macerat')) return GLOSS['macerated'];
-  if(key.includes('grand vin')) return GLOSS['grand vin'];
-  return null;
-}
 function wireGloss(scope){
   scope.querySelectorAll('.g').forEach(el=>{
-    if(el.dataset.wired) return; el.dataset.wired='1';
-    el.addEventListener('mouseenter',ev=>{
-      const g=lookup(el.dataset.g||el.textContent); if(!g) return;
-      tip.innerHTML='<b>'+g[0]+'</b><br>'+g[1];
-      tip.style.opacity='1'; moveTip(ev);
-    });
-    el.addEventListener('mousemove',moveTip);
-    el.addEventListener('mouseleave',()=>{tip.style.opacity='0';});
-    el.addEventListener('click',()=>{ // jump to glossary on tap (mobile)
-      document.getElementById('glossary').scrollIntoView({behavior:'smooth'});
-    });
+    const show=ev=>{ const g=GL[el.dataset.g]; if(!g) return; const v=L(g); tip.innerHTML='<b>'+v[0]+'</b><br>'+v[1]; tip.style.opacity='1'; move(ev); };
+    el.addEventListener('mouseenter',show); el.addEventListener('mousemove',move);
+    el.addEventListener('mouseleave',()=>tip.style.opacity='0');
+    el.addEventListener('click',ev=>{ show(ev); setTimeout(()=>tip.style.opacity='0',3500); });
   });
 }
-function moveTip(ev){
-  let x=ev.clientX+14, y=ev.clientY+16;
-  if(x+270>window.innerWidth) x=window.innerWidth-274;
-  if(y+120>window.innerHeight) y=ev.clientY-120;
-  tip.style.left=x+'px'; tip.style.top=y+'px';
-}
+function move(ev){ let x=ev.clientX+14, y=ev.clientY+16; if(x+270>innerWidth) x=innerWidth-274; if(y+120>innerHeight) y=ev.clientY-120; tip.style.left=x+'px'; tip.style.top=y+'px'; }
 
-/* init */
-document.getElementById('deco1').innerHTML=ICONS.grape;
-document.getElementById('deco2').innerHTML=ICONS.grape;
-wireBigPic();
-renderTabs(); renderFlows();
-
-/* redraw the script-built parts when the site menu switches FR/EN (it also swaps the static text) */
-new MutationObserver(() => { renderFlows(); renderGloss(); setTimeout(() => wireGloss(document), 0); })
-  .observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
-
-</script><!--fw-theme:start--><style id="fw-theme-css">
-html[data-theme="dark"] body{color:#ccb4a3;background:#280a11;background-image:radial-gradient(circle at 20% 10%,rgba(58,17,27,0.35),rgba(0,0,0,0) 60%),
-                     radial-gradient(circle at 85% 90%,rgba(180,140,60,0.10),rgba(0,0,0,0) 55%)}
-html[data-theme="dark"] header.top{background:linear-gradient(#3a111b,#280a11)}
-html[data-theme="dark"] .tdeco{color:#e4c68b}
-html[data-theme="dark"] header.top h1{color:#ccb4a3}
-html[data-theme="dark"] header.top p{color:#f1e8d8}
-html[data-theme="dark"] .tab{border:1px solid rgba(217,179,107,0.40);background:#3a111b;color:#f1e8d8}
-html[data-theme="dark"] .tab:hover{box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] .hint{color:#f1e8d8}
-html[data-theme="dark"] .node{background:#3a111b;border:1.5px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] .node .icon{color:#f1e8d8}
-html[data-theme="dark"] .node .n-fr{color:#f1e8d8}
-html[data-theme="dark"] .node .n-sub{color:#f1e8d8}
-html[data-theme="dark"] .badge{background:#280a11;color:#f1e8d8;border:1px solid rgba(217,179,107,0.40)}
-html[data-theme="dark"] .arrow{color:#f1e8d8}
-html[data-theme="dark"] .panel{background:#3a111b;border:1.5px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] .panel .ph{color:#e4c68b}
-html[data-theme="dark"] .panel .fr{color:#f1e8d8}
-html[data-theme="dark"] .panel .why{background:#280a11}
-html[data-theme="dark"] .panel .why b{color:#ed8391}
-html[data-theme="dark"] .panel .empty{color:#f1e8d8}
-html[data-theme="dark"] .g,html[data-theme="dark"] .gdemo{color:#ed8391}
-html[data-theme="dark"] #hoverpic{background:#3a111b;border:1.5px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] #hoverpic figcaption{color:#f1e8d8}
-html[data-theme="dark"] .bigpic-inner img{border:3px solid rgba(217,179,107,0.40);box-shadow:0 10px 40px rgba(0,0,0,0.70)}
-html[data-theme="dark"] #bigpic-close{border:2px solid rgba(217,179,107,0.40);box-shadow:0 2px 6px rgba(0,0,0,0.29)}
-html[data-theme="dark"] details.acc{background:#3a111b;border:1px solid rgba(217,179,107,0.40)}
-html[data-theme="dark"] details.acc>summary::after{color:#e4c68b}
-html[data-theme="dark"] details.acc .body{color:#ccb4a3}
-html[data-theme="dark"] .glitem dt{color:#ed8391}
-html[data-theme="dark"] .glitem dd{color:#ccb4a3}
-html[data-theme="dark"] .glitem dd .en{color:#f1e8d8}
-html[data-theme="dark"] footer{color:#f1e8d8}
-html[data-theme="dark"] #tip{box-shadow:0 4px 14px rgba(0,0,0,0.56)}
-html[data-theme="dark"] #tip b{color:#e7ce88}
-
-</style><!--fw-theme:end-->
-
+wine = fromHash() || 'cognac';
+render();
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+</script>
+</body>
+</html>
