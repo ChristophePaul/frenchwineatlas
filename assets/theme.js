@@ -257,6 +257,9 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wall); else wall();
   }
 
+  // Google Analytics 4 behind a consent banner (assets/analytics.js) — 2026-12-09
+  if (me) { var ga = document.createElement('script'); ga.src = me.replace(/theme\.js(\?.*)?$/, 'analytics.js?v=1'); document.head.appendChild(ga); }
+
   // source pop-ups on superscript references (assets/ref_tips.js)
   if (me) { var rs = document.createElement('script'); rs.src = me.replace(/theme\.js(\?.*)?$/, 'ref_tips.js'); document.head.appendChild(rs); }
 })();

@@ -63,6 +63,7 @@
   .demo{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px dashed var(--hair-hi);font-size:13px;color:var(--muted);}
   .toc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;}
   .toc a{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--gold);border:1px solid var(--hair);border-radius:999px;padding:7px 13px;background:var(--chip);}
+.fw-cookie-btn{font:600 13px/1 inherit;font-family:inherit;padding:9px 18px;border-radius:999px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;}
 </style>
 <!--fw-theme:start--><style id="fw-theme-css">
 html[data-theme="cream"] body{background:radial-gradient(120% 70% at 50% -10%,rgba(155,34,53,.10) 0%,rgba(155,34,53,0) 55%),linear-gradient(180deg,#f8f1e4 0%,#f3e9d6 100%) fixed,#f5eee0}
@@ -146,7 +147,10 @@ html[data-theme="cream"] .toc a{border:1px solid rgba(90,30,40,0.18)}
       <h3>Qui y a accès ?</h3>
       <p>Uniquement l’éditeur du site, ainsi que les prestataires techniques strictement nécessaires (hébergement du site, service d’authentification et d’envoi des e-mails — <b>à préciser</b>, de préférence hébergés dans l’Union européenne). Si un transfert hors de l’UE devait avoir lieu, il serait encadré par les garanties prévues par le RGPD et mentionné ici.</p>
       <h3>Stockage dans votre navigateur</h3>
-      <p>Le site enregistre dans votre navigateur (« stockage local ») vos préférences (thème, langue) et votre session de connexion. Ces éléments sont strictement nécessaires au fonctionnement du site et ne servent à aucun suivi ; le site n’utilise <b>aucun cookie publicitaire ni outil de pistage</b>.</p>
+      <p>Le site enregistre dans votre navigateur (« stockage local ») vos préférences (thème, langue) et votre session de connexion. Ces éléments sont strictement nécessaires au fonctionnement du site et ne servent à aucun suivi ; le site n’utilise <b>aucun cookie publicitaire</b>.</p>
+      <h3 id="cookies">Mesure d’audience (Google Analytics)</h3>
+      <p><b>Uniquement si vous l’acceptez</b> dans le bandeau affiché à votre première visite, le site utilise <b>Google Analytics 4</b> (Google Ireland Ltd) pour mesurer sa fréquentation : pages vues, durée de visite, pays et ville approximatifs, type d’appareil et de navigateur, site d’origine. Ces statistiques servent uniquement à améliorer le site ; les signaux publicitaires et Google Signals sont désactivés, et aucune donnée n’est vendue. Google Analytics dépose des cookies <code>_ga</code> (durée maximale 13 mois) ; certaines données peuvent être traitées aux États-Unis, dans le cadre du Data Privacy Framework UE–États-Unis. Si vous refusez, rien n’est envoyé à Google. Votre choix est conservé 13 mois (acceptation) ou 6 mois (refus).</p>
+      <p><button type="button" class="fw-cookie-btn" onclick="window.fwCookies&&window.fwCookies()">Gérer mes cookies</button></p>
       <h3>Recherche et dictée</h3>
       <p>La recherche du site fonctionne entièrement dans votre navigateur : vos recherches ne sont envoyées à aucun serveur. Les dernières sont gardées dans votre navigateur pour vous les proposer à nouveau. Si vous utilisez la <b>dictée</b> (bouton micro), c’est la reconnaissance vocale de votre navigateur qui transcrit votre voix : dans Chrome et Edge, le son est envoyé aux serveurs de Google ou de Microsoft pour être transcrit ; Safari peut le transcrire sur l’appareil ou via Apple. Le site ne reçoit et ne conserve aucun enregistrement.</p>
       <h3>Sécurité</h3>
@@ -178,7 +182,10 @@ html[data-theme="cream"] .toc a{border:1px solid rgba(90,30,40,0.18)}
       <h3>Who can see it?</h3>
       <p>Only the site’s publisher, plus the strictly necessary technical providers (site hosting, sign-in and e-mail service — <b>to be specified</b>, preferably hosted in the European Union). Any transfer outside the EU would be covered by the safeguards required by the GDPR and listed here.</p>
       <h3>Storage in your browser</h3>
-      <p>The site stores your preferences (theme, language) and your sign-in session in your browser (“local storage”). These are strictly necessary for the site to work and are not used for tracking; the site uses <b>no advertising cookies or tracking tools</b>.</p>
+      <p>The site stores your preferences (theme, language) and your sign-in session in your browser (“local storage”). These are strictly necessary for the site to work and are not used for tracking; the site uses <b>no advertising cookies</b>.</p>
+      <h3 id="cookies-en">Audience measurement (Google Analytics)</h3>
+      <p><b>Only if you accept it</b> in the banner shown on your first visit, the site uses <b>Google Analytics 4</b> (Google Ireland Ltd) to measure its audience: pages viewed, visit length, approximate country and city, device and browser type, referring site. These statistics are only used to improve the site; advertising signals and Google Signals are turned off, and no data is sold. Google Analytics sets <code>_ga</code> cookies (at most 13 months); some data may be processed in the United States under the EU–US Data Privacy Framework. If you refuse, nothing is sent to Google. Your choice is kept for 13 months (accept) or 6 months (refuse).</p>
+      <p><button type="button" class="fw-cookie-btn" onclick="window.fwCookies&&window.fwCookies()">Manage my cookies</button></p>
       <h3>Search and dictation</h3>
       <p>The site search runs entirely in your browser: your searches are not sent to any server. The latest ones are kept in your browser so they can be offered again. If you use <b>dictation</b> (microphone button), your browser’s speech recognition transcribes your voice: in Chrome and Edge the audio is sent to Google’s or Microsoft’s servers for transcription; Safari may transcribe on the device or through Apple. The site receives and keeps no recording.</p>
       <h3>Security</h3>
