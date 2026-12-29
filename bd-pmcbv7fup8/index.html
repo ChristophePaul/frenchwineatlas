@@ -89,6 +89,10 @@ h3{font-size:17px;margin:16px 0 0}h3.done{color:var(--green)}
 .tabs button.on{background:var(--ink);color:var(--card)}
 select{font:600 16px Inter,sans-serif;min-height:48px;padding:0 10px;border:3px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .blist{list-style:none;padding:0;margin:0}
+.az{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 14px}
+.az button{min-width:38px;min-height:40px;padding:0 6px;border-width:2px;border-radius:8px;font:800 15px Inter,sans-serif}
+.az button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.az button:disabled{opacity:.25}
 .blist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;min-height:48px;border-bottom:1px solid light-dark(#ddd3b8,#3d3620);cursor:pointer}
 .blist li:focus-visible{outline:3px solid var(--blue)}
 .blist .c{flex:none;font-size:13px;color:var(--mute)}
@@ -249,7 +253,7 @@ en:{
  noteNoCovers:'Covers are only shown in the vinopedia.wine version of this app; here each album shows a drawn card.',
  back:'‹ Back',nAlbums:n=>`${n} album${n>1?'s':''}`,nothingFilter:'Nothing to show with this filter.',nSeries:n=>`${n} series`,
  ofOwned:(o,n)=>`${o} of ${n} owned`,nAuthors:n=>`${n} authors`,authorCount:(n,s)=>`${n} owned · ${s} series`,
- showMore:n=>`Show more (${n} left)`,ownedBadge:c=>c>1?`✓ Owned ×${c}`:'✓ Owned',missBadge:'Missing',
+ showMore:n=>`Show more (${n} left)`,ownedBadge:c=>c>1?`✓ Owned ×${c}`:'✓ Owned',missBadge:'Missing',azLabel:'Jump to a letter',
  statsGone:n=>` · ${n} removed`,vGone:'Removed from your collection',sell:'I sold or gave it away',putBack:'Put it back in my collection',putBackShort:'Put back',
  goneH:'Removed from my collection',remove:'Remove',removeX:x=>`Remove ${x}`,purchaseRemoved:'Purchase removed.',undo:'Undo',
  selectBtn:'Select albums or series to remove',selHint:'Tip: press and hold an album or a series to select it, then tap the others you want.',
@@ -303,7 +307,7 @@ fr:{
  noteNoCovers:'Les couvertures ne s’affichent que dans la version vinopedia.wine de cette application ; ici chaque album a une carte dessinée.',
  back:'‹ Retour',nAlbums:n=>`${n} album${n>1?'s':''}`,nothingFilter:'Rien à afficher avec ce filtre.',nSeries:n=>`${n} séries`,
  ofOwned:(o,n)=>`${o} sur ${n} possédés`,nAuthors:n=>`${n} auteurs`,authorCount:(n,s)=>`${n} possédés · ${s} séries`,
- showMore:n=>`Afficher plus (encore ${n})`,ownedBadge:c=>c>1?`✓ Possédé ×${c}`:'✓ Possédé',missBadge:'Manquant',
+ showMore:n=>`Afficher plus (encore ${n})`,ownedBadge:c=>c>1?`✓ Possédé ×${c}`:'✓ Possédé',missBadge:'Manquant',azLabel:'Aller à une lettre',
  statsGone:n=>` · ${n} retirés`,vGone:'Retiré de votre collection',sell:'Je l’ai vendu ou donné',putBack:'Le remettre dans ma collection',putBackShort:'Remettre',
  goneH:'Retirés de ma collection',remove:'Retirer',removeX:x=>`Retirer ${x}`,purchaseRemoved:'Achat retiré.',undo:'Annuler',
  selectBtn:'Sélectionner des albums ou séries à retirer',selHint:'Astuce : gardez le doigt sur un album ou une série pour le sélectionner, puis touchez les autres.',
@@ -615,7 +619,12 @@ addEventListener('scroll',()=>{if(covQ.length&&covBusy<5)pump()},{passive:true})
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);const c=e.target,img=c.querySelector('img');wantCover(cardX[+c.dataset.i],u=>{img.src=u},c)}},{rootMargin:'400px'}):null;
 
 // ---- browse
-let bm='series',bSel=null,bPage=1,cardX=[];
+let bm='series',bSel=null,bPage=1,cardX=[],bL='';
+const AZ=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789'];
+const ini=s=>(bare(s)[0]||'').toUpperCase();
+const iniA=s=>(fold(s)[0]||'').toUpperCase();   // author names keep their particle (Le Roy → L)   // first letter, articles (Le, La, Les, L', The, Un, Une) left out
+function azBar(have){return `<nav class="az" aria-label="${esc(t('azLabel'))}"><button data-l="" class="${bL?'':'on'}" aria-pressed="${!bL}">${t('all')}</button>`+AZ.map(l=>`<button data-l="${l}" class="${bL===l?'on':''}" aria-pressed="${bL===l}"${have.has(l)||bL===l?'':' disabled'}>${l}</button>`).join('')+'</nav>'}
+function wireAz(out){out.querySelectorAll('.az button').forEach(b=>b.onclick=()=>{bL=bL===b.dataset.l?'':b.dataset.l;bPage=1;renderBrowse()})}
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const ownOk=x=>{const v=$('bOwn').value;return v==='all'||(v==='own'?copies(x)>0:v==='gone'?isGone(x):copies(x)===0&&!isGone(x))};
 const ttl=x=>x.ti||x.S.s;
@@ -659,22 +668,24 @@ function renderBrowse(){
   out.innerHTML=`<div class="bhead"><button id="bBack">${t('back')}</button><h2>${esc(bSel.name)}</h2><span class="note">${t('nAlbums',list.length)}</span></div>`+(list.length?grid(list,bSel.kind!=='series'):`<p>${t('nothingFilter')}</p>`);
   $('bBack').onclick=()=>{bSel=null;renderBrowse()};wire(out);return}
  if(bm==='series'){
-  const L=D.filter(S=>(!f||fold(S.s).includes(f))&&S.tomes.some(ownOk)).sort((a,b)=>cmp(bare(a.s),bare(b.s)));
-  out.innerHTML=`<p class="note">${t('nSeries',L.length)}</p><ul class="blist">`+L.map((S,i)=>{const o=S.tomes.filter(x=>copies(x)>0).length;return `<li tabindex="0" data-i="${i}"${sel.has('s:'+S.s)?' class="sel"':''}><span>${esc(S.s)}</span><span class="c">${t('ofOwned',o,S.tomes.length)}</span></li>`}).join('')+'</ul>';
-  out.querySelectorAll('li').forEach(li=>{const S0=L[+li.dataset.i];hold(li,()=>toggleSel('s:'+S0.s,li))});
+  const L0=D.filter(S=>(!f||fold(S.s).includes(f))&&S.tomes.some(ownOk)).sort((a,b)=>cmp(bare(a.s),bare(b.s)));
+  const L=bL?L0.filter(S=>ini(S.s)===bL):L0;
+  out.innerHTML=`<p class="note">${t('nSeries',L.length)}</p>${azBar(new Set(L0.map(S=>ini(S.s))))}<ul class="blist">`+L.map((S,i)=>{const o=S.tomes.filter(x=>copies(x)>0).length;return `<li tabindex="0" data-i="${i}"${sel.has('s:'+S.s)?' class="sel"':''}><span>${esc(S.s)}</span><span class="c">${t('ofOwned',o,S.tomes.length)}</span></li>`}).join('')+'</ul>';
+  wireAz(out);out.querySelectorAll('li').forEach(li=>{const S0=L[+li.dataset.i];hold(li,()=>toggleSel('s:'+S0.s,li))});
   out.querySelectorAll('li').forEach(li=>li.onclick=li.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;if(e.type==='click'&&held())return;const S=L[+li.dataset.i];if(selMode){toggleSel('s:'+S.s,li);return}bSel={kind:'series',name:S.s,items:()=>S.tomes};renderBrowse();scrollTo(0,0)})}
  else if(bm==='author'){
   const M=new Map();for(const S of D)for(const a of authorsOf(S)){const k=fold(a);if(!M.has(k))M.set(k,{name:a,ser:[]});M.get(k).ser.push(S)}
-  const L=[...M.values()].filter(A=>(!f||fold(A.name).includes(f))&&A.ser.some(S=>S.tomes.some(ownOk))).sort((a,b)=>cmp(a.name,b.name));
-  out.innerHTML=`<p class="note">${t('nAuthors',L.length)}</p><ul class="blist">`+L.map((A,i)=>{const n=A.ser.reduce((t,S)=>t+S.tomes.filter(x=>copies(x)>0).length,0);return `<li tabindex="0" data-i="${i}"><span>${esc(A.name)}</span><span class="c">${t('authorCount',n,A.ser.length)}</span></li>`}).join('')+'</ul>';
-  out.querySelectorAll('li').forEach(li=>li.onclick=li.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;const A=L[+li.dataset.i];
+  const L0=[...M.values()].filter(A=>(!f||fold(A.name).includes(f))&&A.ser.some(S=>S.tomes.some(ownOk))).sort((a,b)=>cmp(a.name,b.name));
+  const L=bL?L0.filter(A=>iniA(A.name)===bL):L0;
+  out.innerHTML=`<p class="note">${t('nAuthors',L.length)}</p>${azBar(new Set(L0.map(A=>iniA(A.name))))}<ul class="blist">`+L.map((A,i)=>{const n=A.ser.reduce((t,S)=>t+S.tomes.filter(x=>copies(x)>0).length,0);return `<li tabindex="0" data-i="${i}"><span>${esc(A.name)}</span><span class="c">${t('authorCount',n,A.ser.length)}</span></li>`}).join('')+'</ul>';
+  wireAz(out);out.querySelectorAll('li').forEach(li=>li.onclick=li.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;const A=L[+li.dataset.i];
    bSel={kind:'author',name:A.name,items:()=>A.ser.slice().sort((a,b)=>cmp(bare(a.s),bare(b.s))).flatMap(S=>S.tomes)};renderBrowse();scrollTo(0,0)})}
  else{
-  const all=D.flatMap(S=>S.tomes).filter(ownOk).filter(x=>!f||fold(ttl(x)+' '+x.S.s).includes(f)).sort((a,b)=>cmp(bare(ttl(a)),bare(ttl(b))));
-  const list=all.slice(0,bPage*60);
-  out.innerHTML=`<p class="note">${t('nAlbums',all.length)}</p>`+grid(list,true)+(all.length>list.length?`<button id="bMore">${t('showMore',all.length-list.length)}</button>`:'');
-  wire(out);$('bMore')&&($('bMore').onclick=()=>{bPage++;const y=scrollY;renderBrowse();scrollTo(0,y)})}}
-document.querySelectorAll('input[name=bm]').forEach(r=>r.onchange=()=>{bm=r.value;bSel=null;bPage=1;renderBrowse()});
+  const all0=D.flatMap(S=>S.tomes).filter(ownOk).filter(x=>!f||fold(ttl(x)+' '+x.S.s).includes(f)).sort((a,b)=>cmp(bare(ttl(a)),bare(ttl(b))));
+  const all=bL?all0.filter(x=>ini(ttl(x))===bL):all0,list=all.slice(0,bPage*60);
+  out.innerHTML=`<p class="note">${t('nAlbums',all.length)}</p>${azBar(new Set(all0.map(x=>ini(ttl(x)))))}`+grid(list,true)+(all.length>list.length?`<button id="bMore">${t('showMore',all.length-list.length)}</button>`:'');
+  wireAz(out);wire(out);$('bMore')&&($('bMore').onclick=()=>{bPage++;const y=scrollY;renderBrowse();scrollTo(0,y)})}}
+document.querySelectorAll('input[name=bm]').forEach(r=>r.onchange=()=>{bm=r.value;bSel=null;bPage=1;bL='';renderBrowse()});
 $('bq').addEventListener('input',()=>{bPage=1;renderBrowse()});$('bOwn').onchange=()=>{bPage=1;renderBrowse()};
 
 // ---- switching language
