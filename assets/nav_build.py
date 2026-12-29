@@ -31,7 +31,8 @@ def fold(s):
 
 # pages kept out of the menu: drafts not published yet, and the search results page (reached from 🔍)
 HIDDEN = {'Infos/Recherche.html', "Infos/How it's made/How wine is made - Illustrated.html",  # Illustrated retired from menu 2026-12-08
-          'sommelier-e348q57g13r3/index.html'}  # My Sommelier — a separately-developed app, not part of the website
+          'sommelier-e348q57g13r3/index.html',  # My Sommelier — a separately-developed app, not part of the website
+          'bd-pmcbv7fup8/index.html'}  # BD cover check — a separately-developed app, not part of the website
 pages = sorted(str(p.relative_to(SITE)) for p in SITE.rglob('*.html')
                if '_source' not in p.parts and '_backups' not in p.parts and not p.name.startswith('_')
                and str(p.relative_to(SITE)) not in HIDDEN)
