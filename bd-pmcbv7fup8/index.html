@@ -60,6 +60,8 @@ h3{font-size:17px;margin:16px 0 0}h3.done{color:var(--green)}
 .lbl{display:inline-flex;align-items:center;cursor:pointer;background:var(--ink);color:var(--card)}
 .lbl:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 #addMsg{font-weight:600;margin-top:10px}
+.how{margin-top:12px;font-size:15px}.how summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.how ol{margin:4px 0 8px;padding-left:22px}.how li{margin:4px 0}.how p{color:var(--mute);font-size:14px;margin:6px 0 0}
 .ml .nt{color:var(--mute);font-size:13px}
 .srow{display:flex;gap:8px}.srow input{flex:1}
 #offTip{font-size:15px;margin-top:10px}
@@ -86,12 +88,19 @@ h2{font:400 28px/1 Bangers,Impact,sans-serif;letter-spacing:.5px;margin:0 0 10px
 <section class="panel">
  <h2>Or search by name</h2>
  <div class="srow"><input id="q" type="search" placeholder="Series or album title, e.g. Thorgal 43" autocomplete="off" enterkeyhint="search"><button id="clr2" aria-label="Clear search">Clear</button></div>
- <p class="note">No signal? Tap the box, then <b>Scan Text</b> (the camera icon above the keyboard, or long-press the box) and point at the cover: your iPhone reads the title without any connection.</p>
+ <details class="how"><summary>No signal? Let your iPhone read the cover</summary>
+  <ol>
+   <li>Tap the search box once, then tap it again (or press and hold) until the small black menu appears.</li>
+   <li>Choose <b>Scan Text</b>. If you don't see it, tap the <b>›</b> arrow at the end of the menu.</li>
+   <li>Point the camera at the title on the cover. When the text is outlined in yellow, tap <b>Insert</b>.</li>
+  </ol>
+  <p>This uses the iPhone's built-in Live Text and needs no connection. It is not the “Photograph a cover” button, which needs a connection. Live Text works on iPhone XS/XR and newer.</p>
+ </details>
  <ul id="res"></ul>
 </section>
 <section class="panel" id="addPanel">
  <h2>I bought a BD</h2>
- <p class="note" id="addHow">Photograph the cover, check the details, then tap Add. You can also type them, or use Scan Text in each box.</p>
+ <p class="note" id="addHow">Photograph the cover, check the details, then tap Add. You can also type them, or use Scan Text in each box (see “No signal?” above).</p>
  <div class="row" id="addCamRow"><label class="btn lbl" for="camAdd">Read the cover with a photo<input id="camAdd" type="file" accept="image/*" capture="environment"></label></div>
  <div class="form">
   <label for="aS">Series</label><input id="aS" list="serList" autocomplete="off" placeholder="e.g. Thorgal">
@@ -181,9 +190,9 @@ function show(S,x,extra){
 let db=null;
 const LS='bd-bought-v1';
 if(OFF){try{bought=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}applyAdded();stats();
- $('addCamRow').hidden=true;$('addHow').textContent='Type the details, or tap a box and use Scan Text on the cover, then tap Add. If a search shows the album as missing, you can also just tap “I just bought it”.';
+ $('addCamRow').hidden=true;$('addHow').textContent='Type the details, or in each box use Scan Text (see “No signal?” above), then tap Add. If a search shows the album as missing, you can also just tap “I just bought it”.';
  $('shootLabel').hidden=true;const tip=$('offTip');tip.hidden=false;
- tip.innerHTML='<b>Offline version.</b> Everything here works without a connection. To check a cover, use the search box below: tap it, then <b>Scan Text</b> and point your iPhone at the title.'}
+ tip.innerHTML='<b>Offline version.</b> Everything here works without a connection. To check a cover, use the search box below with <b>Scan Text</b>: “No signal?” under the box shows how.'}
 async function save(id,v){
  if(!OFF&&!db)throw new Error('saving is unavailable here (no connection?)');
  if(v)bought[id]=v;else delete bought[id];
