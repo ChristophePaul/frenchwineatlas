@@ -734,7 +734,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .info-tip .tip-li:hover,.info-tip .tip-li.active{background:rgba(201,162,75,.2);border-color:var(--gold);}
   .info-tip .tip-li-dots{display:inline-flex;gap:3px;flex:none;}
   .info-tip .tip-li-name{font-size:12.5px;color:var(--ink);}
-  .mini-dot{width:11px;height:11px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
+  .mini-dot{width:11px;height:11px;border-radius:0;display:inline-flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
+  .cdot.sp,.mini-dot.sp{border-radius:50%;}
+  html:not([data-theme="cream"]) .legend .cdot,html:not([data-theme="cream"]) #listwrap .cdot,html:not([data-theme="cream"]) #listwrap .mini-dot{box-shadow:0 0 0 1px rgba(255,255,255,.6);}
   .info-detail{position:absolute;z-index:701;pointer-events:auto;width:300px;max-width:300px;max-height:calc(100vh - 40px);overflow-y:auto;
     background:rgba(247,242,231,.99);color:var(--ink);border:1px solid var(--gold);border-top:3px solid var(--gold);
     border-radius:3px;padding:13px 15px;box-shadow:0 10px 28px rgba(43,19,22,.26);
@@ -747,7 +749,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .ro-card .tip-row{margin:8px 0;font-size:12px;color:var(--ink);line-height:1.45;}
   .ro-card .tip-k{font-size:9.5px;text-transform:uppercase;letter-spacing:.14em;color:#9a7d2a;margin-bottom:2px;font-weight:700;}
   .ro-card .grape-acc{font-style:italic;color:var(--slate);}
-  .cdot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);}
+  .cdot{width:14px;height:14px;border-radius:0;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);}
   .ro-card .tip-mention{margin-top:10px;padding:7px 10px;font-size:10.5px;line-height:1.45;color:#4a3b2a;background:rgba(74,48,22,.07);border:.5px solid #b59b6a;border-radius:4px;}
   .ro-card .tip-mention-k{font-size:9.5px;text-transform:uppercase;letter-spacing:.14em;color:#9a7d2a;margin-bottom:3px;font-weight:700;}
   .ro-card .tip-desc{margin-top:10px;font-style:italic;font-size:11.5px;line-height:1.5;color:var(--slate);}
@@ -771,11 +773,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .gc-item:hover{background:rgba(201,162,75,.20);}
   .gc-item.active{background:var(--gold);}
   .gc-item.active .gc-item-name,.gc-item.active .gc-item-ha{color:#2b1316;}
-  .gc-item-dots{flex:0 0 auto;display:inline-flex;gap:2px;}
+  .gc-item-dots{flex:0 0 auto;display:inline-flex;gap:4px;}
   .gc-item-name{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Iowan Old Style",Georgia,serif;font-weight:600;letter-spacing:.01em;}
   .gc-item-ha{flex:0 0 auto;font-size:10.5px;color:rgba(201,162,75,.85);font-variant-numeric:tabular-nums;}
   /* red-wine dot is near-invisible on the bordeaux sidebar — give it a hairline white ring */
-  #listwrap .mini-dot[style*="7a1020"]{box-shadow:0 0 0 1px rgba(255,255,255,.9);}
+  #listwrap .mini-dot[style*="6c151d"]{box-shadow:0 0 0 1px rgba(255,255,255,.9);}
   #gc-card{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:640;width:min(340px,86%);
     max-height:76%;overflow:auto;background:#fbf6ea;border:1px solid #c9a24b;border-radius:12px;
     box-shadow:0 16px 40px rgba(43,19,22,.30);padding:14px 16px 12px;display:none;}
@@ -810,7 +812,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .dgc-callout.dgcr{flex-direction:row;}
   .dgc-callout .dgc-name{font-family:"Iowan Old Style",Georgia,serif;font-size:10.5px;font-weight:700;
     color:#2f5a2a;letter-spacing:.02em;text-shadow:0 0 2px #f3ecdd,0 0 2px #f3ecdd;}
-  .dgc-callout .dgc-dots{flex:0 0 auto;display:inline-flex;gap:2px;}
+  .dgc-callout .dgc-dots{flex:0 0 auto;display:inline-flex;gap:4px;}
 </style>
 <!-- fw-plan-links:start -->
 <style id="fw-plan-links-css">
@@ -882,7 +884,7 @@ html[data-theme="cream"] .gc-group{color:#8a5d17;border-bottom:1px solid rgba(15
 html[data-theme="cream"] .gc-item{color:rgba(46,20,25,0.95)}
 html[data-theme="cream"] .gc-item:hover{background:rgba(154,106,31,0.20)}
 html[data-theme="cream"] .gc-item-ha{color:rgba(138,93,23,0.85)}
-html[data-theme="cream"] #listwrap .mini-dot[style*="7a1020"]{box-shadow:0 0 0 1px rgba(255,255,255,0.80)}
+html[data-theme="cream"] #listwrap .mini-dot[style*="6c151d"]{box-shadow:0 0 0 1px rgba(255,255,255,0.80)}
 html[data-theme="cream"] #gc-card{border:1px solid #9a6a1f;box-shadow:0 16px 40px rgba(90,40,30,0.09)}
 html[data-theme="cream"] #gc-card .gc-plan-link{box-shadow:0 3px 10px rgba(90,40,30,0.07)}
 html[data-theme="cream"] #gc-card .gc-plan-link span{color:#8a5d17}
@@ -1084,16 +1086,16 @@ html[data-theme="cream"] [style^="color:#c9a24b"],html[data-theme="cream"] [styl
   // ===== commune-appellation popup (hover info-tip + detail card) — ported from the SML map =====
   const COMMUNE_APPELS=MD.communeAppels||{};
   const APPEL_META=MD.appelMeta||{};
-  const COLORMAP={R:{c:"#7a1020",t:""},W:{c:"#c9a24b",t:""},RO:{c:"#e0918f",t:""},SPW:{c:"#9fb8c4",t:""},SPRO:{c:"#d9a7c7",t:""}};
+  const COLORMAP={R:{c:"#6c151d",t:""},W:{c:"#b3d572",t:""},RO:{c:"#f0a7ae",t:""},SW:{c:"#e8c72b",t:""},SPW:{c:"#b3d572",t:""},SPRO:{c:"#f0a7ae",t:""},SPR:{c:"#6c151d",t:""}};
   const COLORLABEL_FR={R:'Rouge',W:'Blanc',RO:'Rosé',SPW:'Blanc mousseux',SPRO:'Rosé mousseux'};
   const COLORLABEL_EN={R:'Red',W:'White',RO:'Rosé',SPW:'Sparkling white',SPRO:'Sparkling rosé'};
   // appellation -> Set(commune codes), inverted from communeAppels (for row-click highlight)
   const APPEL_CODES={};
   Object.keys(COMMUNE_APPELS).forEach(function(code){ COMMUNE_APPELS[code].forEach(function(a){ (APPEL_CODES[a]=APPEL_CODES[a]||new Set()).add(code); }); });
   function dotsInline(colors){ return (colors||[]).map(function(c){var m=COLORMAP[c]||{c:'#888',t:''};
-    return '<span class="cdot" title="'+((isEN()?COLORLABEL_EN:COLORLABEL_FR)[c]||c)+'" style="background:'+m.c+'">'+m.t+'</span>';}).join(''); }
+    return '<span class="cdot'+(/^SP/.test(c)?' sp':'')+'" title="'+((isEN()?COLORLABEL_EN:COLORLABEL_FR)[c]||c)+'" style="background:'+m.c+'">'+m.t+'</span>';}).join(''); }
   function miniDots(colors){ return (colors||[]).map(function(c){var m=COLORMAP[c]||{c:'#888',t:''};
-    return '<span class="mini-dot" style="background:'+m.c+'">'+m.t+'</span>';}).join(''); }
+    return '<span class="mini-dot'+(/^SP/.test(c)?' sp':'')+'" style="background:'+m.c+'">'+m.t+'</span>';}).join(''); }
   function grapeLine(grapes){ if(!grapes) return ''; var parts=[];
     [['white',T('Blanc','White')],['red',T('Rouge / Rosé','Red / Rosé')]].forEach(function(kv){ var g=grapes[kv[0]]; if(!g) return;
       var main=g[0]||[],acc=g[1]||[]; if(!main.length&&!acc.length) return;

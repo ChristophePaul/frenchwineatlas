@@ -130,7 +130,7 @@ def rename(d, old, new):
 
 
 # ---------------------------------------------------------------- facts (from the cahiers des charges)
-PINEAU = {'colors': ['W', 'RO'], 'year_note': 'AOC 1945 (décret du 12 octobre 1945) · vin de liqueur',
+PINEAU = {'colors': ['SW'], 'year_note': 'AOC 1945 (décret du 12 octobre 1945) · vin de liqueur',
           'grapes': {'white': [['Ugni blanc B', 'Colombard B', 'Folle blanche B', 'Montils B', 'Sémillon B', 'Sauvignon B',
                                 'Merlot blanc B', 'Jurançon blanc B', 'Meslier Saint-François B'], ['Trousseau gris G (≤ 10 %)']],
                      'red': [['Cabernet franc N', 'Cabernet-Sauvignon N', 'Merlot N', 'Cot N'], []]},
@@ -138,7 +138,7 @@ PINEAU = {'colors': ['W', 'RO'], 'year_note': 'AOC 1945 (décret du 12 octobre 1
           'abv': 'Vin de liqueur · 16 à 22 % vol. · mutage à l’eau-de-vie de Cognac (≥ 60 % vol.)',
           'note': 'Blanc, rosé ou rouge. Aire : les communes délimitées pour le Cognac (décret de 1909).',
           'desc': 'Vin de liqueur des Charentes : moût de raisin frais muté à l’eau-de-vie de Cognac rassise. Il se décline en blanc (raisins blancs ou rouges) et en rosé ou rouge.'}
-FLOC = {'colors': ['W', 'RO'], 'year_note': 'AOC 1990 (décret du 27 novembre 1990) · vin de liqueur',
+FLOC = {'colors': ['SW'], 'year_note': 'AOC 1990 (décret du 27 novembre 1990) · vin de liqueur',
         'grapes': {'white': [['Colombard B', 'Gros manseng B', 'Ugni blanc B'], ['Baroque B', 'Folle blanche B', 'Mauzac B', 'Petit manseng B',
                                                                                   'Sauvignon B', 'Sauvignon gris G', 'Sémillon B']],
                    'red': [['Cabernet franc N', 'Cabernet-Sauvignon N', 'Cot N', 'Fer N', 'Merlot N', 'Tannat N (≤ 50 %)'], []]},

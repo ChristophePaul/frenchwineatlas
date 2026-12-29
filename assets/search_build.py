@@ -269,7 +269,7 @@ for path in REGION_MAPS:
             words = alts[0].split(); parent = None
             while len(words) > 1 and not parent:
                 words = words[:-1]; parent = AOC.get(key(' '.join(words)))
-            cols = {'W': 'Blanc', 'R': 'Rouge', 'RO': 'Rosé', 'RS': 'Rosé', 'S': 'Effervescent'}
+            cols = {'W': 'Blanc', 'R': 'Rouge', 'RO': 'Rosé', 'RS': 'Rosé', 'S': 'Effervescent', 'SW': 'Vin doux'}
             d = doc('aoc', path + '#aoc=' + quote(n), alts[0], '', fr, en, clean(m.get('year_note', '')) if m else '', '',
                     a=', '.join(alts[1:]), w=[cols.get(c, c) for c in (m.get('colors') or [])], r=fr,
                     par=parent['t'] if parent else '', L={'cep': parent['L']['cep']} if parent and 'cep' in parent['L'] else {})

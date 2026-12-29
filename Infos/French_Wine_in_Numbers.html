@@ -136,12 +136,13 @@
   /* donut for colours */
   .donut-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
   .donut{width:150px;height:150px;flex:none;border-radius:50%;
-    background:conic-gradient(var(--bordeaux) 0 38%, var(--gold-soft) 38% 76%, #e79ba6 76% 100%);
+    background:conic-gradient(#6c151d 0 38%, #b3d572 38% 76%, #f0a7ae 76% 100%);
     -webkit-mask:radial-gradient(circle 44px at 50% 50%,transparent 98%,#000 100%);
     mask:radial-gradient(circle 44px at 50% 50%,transparent 98%,#000 100%);}
   .legend{display:flex;flex-direction:column;gap:11px;margin:0;padding:0;list-style:none;}
   .legend li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--parchment);}
-  .legend .dot{width:12px;height:12px;border-radius:3px;flex:none;}
+  .legend .dot{width:12px;height:12px;border-radius:0;flex:none;}
+  html:not([data-theme="cream"]) .legend .dot{box-shadow:0 0 0 1px rgba(255,255,255,.45);}
   .legend b{color:var(--gold-soft);font-weight:600;margin-left:auto;font-variant-numeric:tabular-nums;padding-left:14px;}
 
   /* cépage chips */
@@ -543,9 +544,9 @@ html[data-theme="cream"] .disclaimer{color:rgba(46,20,25,0.62)}
       <div class="donut-wrap">
         <div class="donut" role="img" aria-label="38% rouge, 38% blanc, 24% rosé"></div>
         <ul class="legend">
-          <li><span class="dot" style="background:var(--bordeaux)"></span><span data-fr="Vin rouge" data-en="Red wine">Vin rouge</span><b>38 %</b></li>
-          <li><span class="dot" style="background:var(--gold-soft)"></span><span data-fr="Vin blanc" data-en="White wine">Vin blanc</span><b>38 %</b></li>
-          <li><span class="dot" style="background:#e79ba6"></span><span data-fr="Vin rosé" data-en="Rosé wine">Vin rosé</span><b>24 %</b></li>
+          <li><span class="dot" style="background:#6c151d"></span><span data-fr="Vin rouge" data-en="Red wine">Vin rouge</span><b>38 %</b></li>
+          <li><span class="dot" style="background:#b3d572"></span><span data-fr="Vin blanc" data-en="White wine">Vin blanc</span><b>38 %</b></li>
+          <li><span class="dot" style="background:#f0a7ae"></span><span data-fr="Vin rosé" data-en="Rosé wine">Vin rosé</span><b>24 %</b></li>
         </ul>
       </div>
     </div>

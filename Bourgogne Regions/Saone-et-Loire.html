@@ -875,7 +875,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .info-tip .tip-li:hover,.info-tip .tip-li.active{background:rgba(201,162,75,.2);border-color:var(--gold);}
   .info-tip .tip-li-dots{display:inline-flex;gap:3px;flex:none;}
   .info-tip .tip-li-name{font-size:12.5px;color:var(--ink);}
-  .mini-dot{width:11px;height:11px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
+  .mini-dot{width:11px;height:11px;border-radius:0;display:inline-flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
+  .cdot.sp,.mini-dot.sp{border-radius:50%;}
+  html:not([data-theme="cream"]) .legend .cdot,html:not([data-theme="cream"]) #listwrap .cdot,html:not([data-theme="cream"]) #listwrap .mini-dot{box-shadow:0 0 0 1px rgba(255,255,255,.6);}
   .info-detail{position:absolute;z-index:701;pointer-events:auto;width:300px;max-width:300px;max-height:calc(100vh - 40px);overflow-y:auto;
     background:rgba(247,242,231,.99);color:var(--ink);border:1px solid var(--gold);border-top:3px solid var(--gold);
     border-radius:3px;padding:13px 15px;box-shadow:0 10px 28px rgba(43,19,22,.26);
@@ -885,7 +887,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     font-size:9.5px;color:var(--gold);margin:12px 8px 5px;padding-top:2px;}
   .group-label:first-child{margin-top:2px;}
   .appel .dots{margin-left:auto;display:inline-flex;gap:4px;flex:none;}
-  .appel .mini-dot{width:11px;height:11px;border-radius:50%;display:inline-flex;box-shadow:0 0 0 1px rgba(255,255,255,.25);}
+  .appel .mini-dot{width:11px;height:11px;display:inline-flex;box-shadow:0 0 0 1px rgba(255,255,255,.25);}
   .appel .aoc-sw{width:12px;height:12px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.15);}
   .appel .a-name{display:flex;flex-direction:column;gap:1px;}
   .appel .a-sub{font-size:9.5px;color:rgba(243,236,221,.55);font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;}
@@ -907,7 +909,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .ro-card .grape-acc{font-style:italic;color:var(--slate);}
   .ro-card .abv-list{display:flex;flex-direction:column;gap:3px;margin-top:2px;}
   .ro-card .abv-item{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink);font-variant-numeric:tabular-nums;}
-  .cdot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);}
+  .cdot{width:14px;height:14px;border-radius:0;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);}
   .cdot.sm{width:11px;height:11px;font-size:6px;}
   .ro-card .tip-mention{margin-top:10px;padding:7px 10px;font-size:10.5px;line-height:1.45;color:#4a3b2a;background:rgba(74,48,22,.07);border:.5px solid #b59b6a;border-radius:4px;}
   .ro-card .tip-mention-k{font-size:9.5px;text-transform:uppercase;letter-spacing:.14em;color:#9a7d2a;margin-bottom:3px;font-weight:700;}
@@ -1015,10 +1017,12 @@ cahiers des charges de l'INAO.</p>
     <div class="listwrap" id="listwrap"></div>
     <div class="legend">
       <div class="lg-title">Légende des couleurs</div>
-      <div class="lg-row"><span class="cdot" style="background:#7a1020"></span> Rouge</div>
-      <div class="lg-row"><span class="cdot" style="background:#c9a24b"></span> Blanc sec</div>
-      <div class="lg-row"><span class="cdot" style="background:#e0918f"></span> Rosé</div>
-      <div class="lg-row"><span class="cdot" style="background:#6f97ad">SP</span> Effervescent</div>
+      <div class="lg-row"><span class="cdot" style="background:#6c151d"></span> Rouge</div>
+      <div class="lg-row"><span class="cdot" style="background:#b3d572"></span> Blanc sec</div>
+      <div class="lg-row"><span class="cdot" style="background:#f0a7ae"></span> Rosé</div>
+      <div class="lg-row"><span class="cdot sp" style="background:#b3d572"></span> Blanc mousseux</div>
+      <div class="lg-row"><span class="cdot sp" style="background:#f0a7ae"></span> Rosé mousseux</div>
+      <div class="lg-row"><span class="cdot sp" style="background:#6c151d"></span> Rouge mousseux</div>
     </div>
   </aside>
   <main>
@@ -1097,16 +1101,15 @@ Cliquez une zone ou une appellation pour sa fiche.</p>
   function applyFocusPane(){ var hp=map.getPane('hatchPane'); if(hp) hp.style.opacity=focusDim()?'0.1':''; }
 
   // ---- Bordeaux-style card helpers ----
-  const COLORMAP={R:{c:"#7a1020",t:""},W:{c:"#c9a24b",t:""},RO:{c:"#e0918f",t:""},
-    SPW:{c:"#9fb8c4",t:""},SPRO:{c:"#d9a7c7",t:""},SPR:{c:"#a83250",t:""}};
+  const COLORMAP={R:{c:"#6c151d",t:""},W:{c:"#b3d572",t:""},RO:{c:"#f0a7ae",t:""},SW:{c:"#e8c72b",t:""},SPW:{c:"#b3d572",t:""},SPRO:{c:"#f0a7ae",t:""},SPR:{c:"#6c151d",t:""}};
   const COLORLABEL={R:'Rouge',W:'Blanc',RO:'Rosé',SPW:'Blanc mousseux',SPRO:'Rosé mousseux',SPR:'Rouge mousseux'};
   function fmtAbv(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
   function abvRange(p){ return p?(fmtAbv(p[0])+' – '+fmtAbv(p[1])+' % vol'):''; }
   function dotsInline(colors){ return (colors||[]).map(function(c){var m=COLORMAP[c]||{c:'#888',t:''};
-    return '<span class="cdot" style="background:'+m.c+'" title="'+c+'">'+m.t+'</span>';}).join(''); }
+    return '<span class="cdot'+(/^SP/.test(c)?' sp':'')+'" style="background:'+m.c+'" title="'+c+'">'+m.t+'</span>';}).join(''); }
   function abvLine(colors,abv){ if(!abv) return '';
     var rows=(colors||[]).filter(function(c){return abv[c];}).map(function(c){var m=COLORMAP[c]||{c:'#888',t:''};
-      return '<span class="abv-item"><span class="cdot sm" style="background:'+m.c+'"></span>'+(COLORLABEL[c]||c)+' · '+abvRange(abv[c])+'</span>';});
+      return '<span class="abv-item"><span class="cdot sm'+(/^SP/.test(c)?' sp':'')+'" style="background:'+m.c+'"></span>'+(COLORLABEL[c]||c)+' · '+abvRange(abv[c])+'</span>';});
     return rows.length?'<div class="tip-row"><div class="tip-k">Alcool (naturel → total max.)</div><div class="abv-list">'+rows.join('')+'</div></div>':''; }
   function grapeLine(grapes){ if(!grapes) return ''; var parts=[];
     ['red','white'].forEach(function(k){ if(!grapes[k])return; var main=grapes[k][0]||[],acc=grapes[k][1]||[];
@@ -1540,7 +1543,7 @@ function climatHref(p){var k=_ckey(p&&p.appellation);if(k&&CLIMAT_LINKS[k])retur
   const detail=document.createElement('div'); detail.className='info-detail'; mainEl.appendChild(detail);
   let tipCode=null, tipHover=false, detailHover=false, hideTimer=null, pinnedTip=false;
   function miniDots(colors){ return (colors||[]).map(function(c){var m=COLORMAP[c]||{c:'#888',t:''};
-    return '<span class="mini-dot" style="background:'+m.c+'">'+m.t+'</span>';}).join(''); }
+    return '<span class="mini-dot'+(/^SP/.test(c)?' sp':'')+'" style="background:'+m.c+'">'+m.t+'</span>';}).join(''); }
   function kindTag(name){ var k=(META[name]||{}).kind; return k==='village'?'village':(k==='couchois'?'dénom.':'régionale'); }
   function buildTipHTML(nom,list){
     var rows=list.map(function(a){ var m=META[a]||{};
