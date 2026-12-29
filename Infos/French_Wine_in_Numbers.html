@@ -104,13 +104,14 @@
 
   /* bar list */
   .bars{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none;}
-  .bar-row{display:grid;grid-template-columns:150px 1fr 62px;align-items:center;gap:14px;}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 84px;align-items:center;gap:14px;}
   .bar-row .name{font-size:13px;color:var(--parchment);}
   .bar-row .track{height:9px;border-radius:6px;background:rgba(217,179,107,.1);overflow:hidden;}
   .bar-row .fill{height:100%;border-radius:6px;
     background:linear-gradient(90deg,var(--bordeaux),var(--gold));}
   .bar-row .val{font-size:12px;color:var(--gold-soft);text-align:right;font-variant-numeric:tabular-nums;}
-  @media (max-width:520px){.bar-row{grid-template-columns:110px 1fr 50px;gap:9px;}}
+  .bar-row .val small{font-size:.82em;font-weight:400;opacity:.7;margin-left:1px;}
+  @media (max-width:520px){.bar-row{grid-template-columns:110px 1fr 68px;gap:9px;}}
 
   /* world production table */
   .wtbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px;}
@@ -385,16 +386,16 @@ html[data-theme="cream"] .disclaimer{color:rgba(46,20,25,0.62)}
          data-fr="Hectares en production par grand bassin viticole (FranceAgriMer). Le Languedoc-Roussillon reste, de loin, le premier vignoble français en surface."
          data-en="Hectares in production by major wine basin (FranceAgriMer). Languedoc-Roussillon remains by far the largest French vineyard by area.">Hectares en production par grand bassin viticole (FranceAgriMer). Le Languedoc-Roussillon reste, de loin, le premier vignoble français en surface.</p>
       <ul class="bars">
-        <li class="bar-row"><span class="name">Languedoc-Roussillon</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">207 101</span></li>
-        <li class="bar-row"><span class="name" data-fr="Rhône - Provence" data-en="Rhône - Provence">Rhône - Provence</span><span class="track"><span class="fill" style="width:55%"></span></span><span class="val">112 943</span></li>
-        <li class="bar-row"><span class="name" data-fr="Bordelais" data-en="Bordeaux">Bordelais</span><span class="track"><span class="fill" style="width:54%"></span></span><span class="val">111 910</span></li>
-        <li class="bar-row"><span class="name">Charentes-Cognac</span><span class="track"><span class="fill" style="width:47%"></span></span><span class="val">96 963</span></li>
-        <li class="bar-row"><span class="name" data-fr="Val de Loire - Centre" data-en="Loire - Centre">Val de Loire - Centre</span><span class="track"><span class="fill" style="width:27%"></span></span><span class="val">55 270</span></li>
-        <li class="bar-row"><span class="name" data-fr="Bourgogne - Beauj. - Savoie - Jura" data-en="Burgundy - Beauj. - Savoie - Jura">Bourgogne - Beauj. - Savoie - Jura</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="val">52 185</span></li>
-        <li class="bar-row"><span class="name" data-fr="Sud-Ouest" data-en="South-West">Sud-Ouest</span><span class="track"><span class="fill" style="width:21%"></span></span><span class="val">43 318</span></li>
-        <li class="bar-row"><span class="name">Champagne</span><span class="track"><span class="fill" style="width:15%"></span></span><span class="val">31 779</span></li>
-        <li class="bar-row"><span class="name" data-fr="Alsace - Est" data-en="Alsace - East">Alsace - Est</span><span class="track"><span class="fill" style="width:8%"></span></span><span class="val">15 827</span></li>
-        <li class="bar-row"><span class="name">Corse</span><span class="track"><span class="fill" style="width:3%"></span></span><span class="val">6 123</span></li>
+        <li class="bar-row"><span class="name">Languedoc-Roussillon</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">207 101<small> ha</small></span></li>
+        <li class="bar-row"><span class="name" data-fr="Rhône - Provence" data-en="Rhône - Provence">Rhône - Provence</span><span class="track"><span class="fill" style="width:55%"></span></span><span class="val">112 943<small> ha</small></span></li>
+        <li class="bar-row"><span class="name" data-fr="Bordelais" data-en="Bordeaux">Bordelais</span><span class="track"><span class="fill" style="width:54%"></span></span><span class="val">111 910<small> ha</small></span></li>
+        <li class="bar-row"><span class="name">Charentes-Cognac</span><span class="track"><span class="fill" style="width:47%"></span></span><span class="val">96 963<small> ha</small></span></li>
+        <li class="bar-row"><span class="name" data-fr="Val de Loire - Centre" data-en="Loire - Centre">Val de Loire - Centre</span><span class="track"><span class="fill" style="width:27%"></span></span><span class="val">55 270<small> ha</small></span></li>
+        <li class="bar-row"><span class="name" data-fr="Bourgogne - Beauj. - Savoie - Jura" data-en="Burgundy - Beauj. - Savoie - Jura">Bourgogne - Beauj. - Savoie - Jura</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="val">52 185<small> ha</small></span></li>
+        <li class="bar-row"><span class="name" data-fr="Sud-Ouest" data-en="South-West">Sud-Ouest</span><span class="track"><span class="fill" style="width:21%"></span></span><span class="val">43 318<small> ha</small></span></li>
+        <li class="bar-row"><span class="name">Champagne</span><span class="track"><span class="fill" style="width:15%"></span></span><span class="val">31 779<small> ha</small></span></li>
+        <li class="bar-row"><span class="name" data-fr="Alsace - Est" data-en="Alsace - East">Alsace - Est</span><span class="track"><span class="fill" style="width:8%"></span></span><span class="val">15 827<small> ha</small></span></li>
+        <li class="bar-row"><span class="name">Corse</span><span class="track"><span class="fill" style="width:3%"></span></span><span class="val">6 123<small> ha</small></span></li>
       </ul>
   </div>
 
