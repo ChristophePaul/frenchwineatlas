@@ -105,6 +105,8 @@ select{font:600 16px Inter,sans-serif;min-height:48px;padding:0 10px;border:3px 
 .cs{font-size:12px;color:var(--mute);line-height:1.2}
 .bd{font-size:12px;font-weight:800}.card.own .bd{color:var(--green)}.card.miss .bd{color:var(--red)}
 #bMore{margin-top:16px;width:100%}
+.rcov{float:right;width:96px;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--line);border-radius:6px;margin:4px 0 8px 12px;background:#fff}
+#out h3,#out .row{clear:both}
 .ml .nt{color:var(--mute);font-size:13px}
 .srow{display:flex;gap:8px}.srow input{flex:1}
 #offTip{font-size:15px;margin-top:10px}
@@ -384,7 +386,8 @@ function show(S,x,extra,quiet){
  if(S){const ms=S.tomes.filter(y=>copies(y)===0&&!isGone(y));
   ml=ms.length?`<h3>${t('stillMissing',ms.length)}</h3><ul class="ml">`+ms.map(y=>`<li${y===x?' class="on"':''}><span class="t">${esc(y.t===''?'–':y.t)}</span><span>${esc(y.ti||t('titleUnknown'))}</span></li>`).join('')+'</ul>'
    :`<h3 class="done">${t('allTomes')}</h3>`}
- out.innerHTML=`<div class="verdict ${cls}">${v}</div>${line}${act}${ml}${chips}`;
+ out.innerHTML=`<div class="verdict ${cls}">${v}</div>${COVERS&&x?'<img class="rcov" alt="" hidden>':''}${line}${act}${ml}${chips}`;
+ if(COVERS&&x){const im=out.querySelector('.rcov');im.onload=()=>{im.hidden=false};im.onerror=()=>{im.hidden=true};wantCover(x,u=>{if(im.isConnected)im.src=u},null,true)}
  out.querySelectorAll('.chip').forEach(b=>b.onclick=()=>show(S,S.tomes[+b.dataset.i]));
  $('buy')&&($('buy').onclick=()=>mark(S,x,1));
  $('unbuy')&&($('unbuy').onclick=()=>mark(S,x,-1));
@@ -581,7 +584,8 @@ const covQ=[];let covBusy=0;
 const wds=t=>fold(t).split(' ').filter(w=>w.length>=3&&!STOP.has(w));
 async function lookup(x){
  const S=x.S,ti=x.ti&&x.ti!==S.s?x.ti:'',num=/^\d+$/.test(String(x.t))?String(x.t):'';
- const r=await fetch('https://openlibrary.org/search.json?'+new URLSearchParams({q:(S.s+' '+ti).trim(),fields:'title,cover_i,language',limit:'12'}));
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);
+ const r=await fetch('https://openlibrary.org/search.json?'+new URLSearchParams({q:(S.s+' '+ti).trim(),fields:'title,cover_i,language',limit:'12'}),{signal:ac.signal}).finally(()=>clearTimeout(tm));
  if(!r.ok)throw new Error('http '+r.status);
  const d=await r.json(),sw=wds(S.s),tw=wds(ti);let best=null,bs=-1;
  for(const doc of d.docs||[]){if(!doc.cover_i)continue;
@@ -592,12 +596,23 @@ async function lookup(x){
   const ok=tw.length?(tm>=Math.min(2,tw.length)||(nm&&sm>0)):(sm>0&&(nm||!num));
   const sc=sm+tm*1.5+(nm?2:0)+((doc.language||[]).includes('fre')?3:(doc.language||[]).length?-1:0);if(ok&&sc>bs){bs=sc;best=doc}}
  return best?`https://covers.openlibrary.org/b/id/${best.cover_i}-M.jpg`:''}
+const onScreen=el=>{if(!el||!el.isConnected)return false;const b=el.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight};
+// ask for a cover: cb(url) is called when found; el = the element that shows it (on-screen ones go first)
+function wantCover(x,cb,el,urgent){const id=idOf(x);
+ if(id in cov){if(cov[id])cb(cov[id]);return}
+ urgent?covQ.unshift([x,cb,el]):covQ.push([x,cb,el]);pump()}
+const inflight=new Map();
 function pump(){
- while(covBusy<2&&covQ.length){const [x,img]=covQ.shift();if(!img.isConnected)continue;const id=idOf(x);
-  if(id in cov){if(cov[id])img.src=cov[id];continue}
-  covBusy++;lookup(x).then(u=>{cov[id]=u;try{localStorage.setItem(COVK,JSON.stringify(cov))}catch(e){}if(u)img.src=u})
-   .catch(()=>{}).finally(()=>{covBusy--;pump()})}}
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);const c=e.target;covQ.push([cardX[+c.dataset.i],c.querySelector('img')]);pump()}},{rootMargin:'300px'}):null;
+ while(covBusy<5&&covQ.length){
+  let k=covQ.findIndex(q=>!q[2]||onScreen(q[2]));if(k<0)k=0;
+  const [x,cb,el]=covQ.splice(k,1)[0];if(el&&!el.isConnected)continue;const id=idOf(x);
+  if(id in cov){if(cov[id])cb(cov[id]);continue}
+  if(inflight.has(id)){inflight.get(id).push(cb);continue}
+  inflight.set(id,[cb]);covBusy++;
+  lookup(x).then(u=>{cov[id]=u;try{localStorage.setItem(COVK,JSON.stringify(cov))}catch(e){}if(u)for(const f of inflight.get(id))f(u)})
+   .catch(()=>{}).finally(()=>{inflight.delete(id);covBusy--;pump()})}}
+addEventListener('scroll',()=>{if(covQ.length&&covBusy<5)pump()},{passive:true});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);const c=e.target,img=c.querySelector('img');wantCover(cardX[+c.dataset.i],u=>{img.src=u},c)}},{rootMargin:'400px'}):null;
 
 // ---- browse
 let bm='series',bSel=null,bPage=1,cardX=[];
