@@ -89,8 +89,10 @@ h3{font-size:17px;margin:16px 0 0}h3.done{color:var(--green)}
 .tabs button.on{background:var(--ink);color:var(--card)}
 select{font:600 16px Inter,sans-serif;min-height:48px;padding:0 10px;border:3px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .blist{list-style:none;padding:0;margin:0}
-.az{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 14px}
-.az button{min-width:38px;min-height:40px;padding:0 6px;border-width:2px;border-radius:8px;font:800 15px Inter,sans-serif}
+.az{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;max-width:520px;margin:4px 0 14px}
+.az button{min-width:0;min-height:42px;padding:0;border-width:2px;border-radius:8px;font:800 15px Inter,sans-serif;text-align:center}
+.az button[data-l=""]{font-size:12px;letter-spacing:-.2px}
+@media (max-width:340px){.az{gap:3px}.az button{font-size:13px;min-height:38px}}
 .az button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .az button:disabled{opacity:.25}
 .blist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;min-height:48px;border-bottom:1px solid light-dark(#ddd3b8,#3d3620);cursor:pointer}
