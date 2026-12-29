@@ -62,6 +62,15 @@ h3{font-size:17px;margin:16px 0 0}h3.done{color:var(--green)}
 #addMsg{font-weight:600;margin-top:10px}
 .how{margin-top:12px;font-size:15px}.how summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .how ol{margin:4px 0 8px;padding-left:22px}.how li{margin:4px 0}.how p{color:var(--mute);font-size:14px;margin:6px 0 0}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:3px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;font-size:15px}
+.seg input{width:20px;height:20px;margin:0;accent-color:var(--blue)}
+.seg label:has(input:checked){background:var(--ink);color:var(--card)}
+.seg label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.two.one{grid-template-columns:minmax(0,1fr)}
+.opt{font-weight:400;color:var(--mute)}
+#buyList li{align-items:center}
+#buyList .ed{margin-left:auto;flex:none;font-size:14px;padding:0 12px;border-width:2px}
 .ml .nt{color:var(--mute);font-size:13px}
 .srow{display:flex;gap:8px}.srow input{flex:1}
 #offTip{font-size:15px;margin-top:10px}
@@ -103,9 +112,14 @@ h2{font:400 28px/1 Bangers,Impact,sans-serif;letter-spacing:.5px;margin:0 0 10px
  <h2>I bought a BD</h2>
  <p class="note" id="addHow">Photograph the cover, check the details, then tap Add. You can also type them, or use Scan Text in each box (see “No signal?” above).</p>
  <div class="row" id="addCamRow"><label class="btn lbl" for="camAdd">Read the cover with a photo<input id="camAdd" type="file" accept="image/*" capture="environment"></label></div>
+ <div class="seg" role="radiogroup" aria-label="Kind of album">
+  <label><input type="radio" name="kind" id="kSeries" value="series" checked> Part of a series</label>
+  <label><input type="radio" name="kind" id="kSingle" value="single"> Single album / graphic novel</label>
+ </div>
  <div class="form">
-  <label for="aS">Series</label><input id="aS" list="serList" autocomplete="off" placeholder="e.g. Thorgal">
-  <div class="two"><div><label for="aT">Tome</label><input id="aT" inputmode="numeric" autocomplete="off" placeholder="43"></div><div><label for="aTi">Album title</label><input id="aTi" autocomplete="off" placeholder="Optional if you give the tome"></div></div>
+  <div id="serBlock"><label for="aS">Series</label><input id="aS" list="serList" autocomplete="off" placeholder="e.g. Thorgal"></div>
+  <div class="two" id="twoRow"><div id="tomeBox"><label for="aT">Tome</label><input id="aT" inputmode="numeric" autocomplete="off" placeholder="43"></div><div><label for="aTi" id="tiLab">Album title</label><input id="aTi" autocomplete="off" placeholder="Optional if you give the tome"></div></div>
+  <label for="aA">Author(s) <span class="opt">optional, can be added later</span></label><input id="aA" autocomplete="off" placeholder="e.g. Rosinski, Van Hamme">
  </div>
  <datalist id="serList"></datalist>
  <div class="row"><button class="main" id="addGo">Add to my collection</button><button id="addClr">Clear</button></div>
@@ -145,7 +159,8 @@ function applyAdded(){   // albums you added that are not in the list
   let S=D.find(S=>S.s===v.series);
   if(!S){S={s:v.series,a:'',tomes:[],f:bare(v.series),added:true};D.push(S)}
   if(S.tomes.some(y=>idOf(y)===id))continue;
-  const x={t:/^\d+$/.test(v.tome||'')?+v.tome:(v.tome||''),ti:v.title||'',c:0,S,added:true};
+  if(!S.a&&v.author)S.a=v.author;
+  const x={t:/^\d+$/.test(v.tome||'')?+v.tome:(v.tome||''),ti:v.title||'',c:0,S,added:true,au:v.author||''};
   S.tomes.push(x);S.tomes.sort((a,b)=>tk(a)-tk(b));injected.push(x)}}
 for(const S of D)for(const x of S.tomes)x.S=S;
 function stats(){renderBuys();let own=0,miss=0;for(const S of D)for(const x of S.tomes){copies(x)>0?own++:miss++}
@@ -168,7 +183,7 @@ function show(S,x,extra){
  if(!S){v='Not in your collection';cls='none';line=`<div class="ser">${esc(extra?.series||'Unknown series')}</div>${extra?.title?`<div class="alb">${esc(extra.tome?('Tome '+extra.tome+' · '):'')}${esc(extra.title)}</div>`:''}<div class="meta">You don't own any album from this series.</div>`}
  else if(!x){v='Series found — tome?';cls='unk';line=`<div class="ser">${esc(S.s)}</div><div class="meta">${esc(extra?.why||'Could not read which tome this is.')} Tap its number below.</div>`}
  else{const c=copies(x);v=c>0?(c>1?`You have it ×${c}`:'You have it'):'Missing — buy it!';cls=c>0?'own':'miss';
-  line=`<div class="ser">${esc(S.s)}</div><div class="alb">${x.t!==''?'Tome '+esc(x.t)+' · ':''}${esc(x.ti||'')}</div><div class="meta">${esc([S.a,x.added&&'added by you'].filter(Boolean).join(' · '))}</div>`}
+  line=`<div class="ser">${esc(S.s)}</div><div class="alb">${x.t!==''?'Tome '+esc(x.t)+(x.ti&&x.ti!==S.s?' · ':''):''}${x.ti!==S.s?esc(x.ti||''):(x.t===''?'Single album':'')}</div><div class="meta">${esc([x.au||S.a||bought[idOf(x)]?.author,x.added&&'added by you'].filter(Boolean).join(' · '))}</div>`}
  let chips='';
  if(S){chips='<div class="chips">'+S.tomes.map((y,i)=>`<button class="chip ${copies(y)>0?'h':'m'}${y===x?' on':''}" data-i="${i}" title="${esc(y.ti)}">${esc(y.t===''?'•':y.t)}</button>`).join('')+'</div><div class="legend">Green = on your shelves · dashed red = missing</div>'}
  let act='';
@@ -183,7 +198,7 @@ function show(S,x,extra){
  out.querySelectorAll('.chip').forEach(b=>b.onclick=()=>show(S,S.tomes[+b.dataset.i]));
  $('buy')&&($('buy').onclick=()=>mark(S,x,1));
  $('unbuy')&&($('unbuy').onclick=()=>mark(S,x,-1));
- $('addThis')&&($('addThis').onclick=()=>{$('aS').value=S?S.s:(extra?.series||'');$('aT').value=String(extra?.tome??'').replace(/^0+(?=\d)/,'');$('aTi').value=extra?.title||'';
+ $('addThis')&&($('addThis').onclick=()=>{clearForm();setKind(!S&&!!extra?.one_shot);$('aS').value=S?S.s:(extra?.series||'');$('aT').value=String(extra?.tome??'').replace(/^0+(?=\d)/,'');$('aTi').value=extra?.title||'';$('aA').value=extra?.authors||'';
   $('addMsg').textContent='Check the details, then tap “Add to my collection”.';$('addPanel').scrollIntoView({block:'start'})});
  out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
 
@@ -229,7 +244,7 @@ let hits=[];
 function runSearch(){
  const ul=$('res');hits=search($('q').value);
  if(fold($('q').value).length<2){ul.innerHTML='';return}
- ul.innerHTML=hits.map((x,i)=>`<li data-i="${i}"><span class="t">${esc(x.t)}</span><span><b>${esc(x.S.s)}</b> ${esc(x.ti)}</span> <span class="${copies(x)>0?'y':'x'}">${copies(x)>0?'✓':'✗'}</span></li>`).join('')||'<li>Nothing found in your list.</li>';
+ ul.innerHTML=hits.map((x,i)=>`<li data-i="${i}"><span class="t">${esc(x.t)}</span><span><b>${esc(x.S.s)}</b> ${x.ti!==x.S.s?esc(x.ti):''}</span> <span class="${copies(x)>0?'y':'x'}">${copies(x)>0?'✓':'✗'}</span></li>`).join('')||'<li>Nothing found in your list.</li>';
  ul.querySelectorAll('li[data-i]').forEach(li=>li.onclick=()=>{const x=hits[+li.dataset.i];show(x.S,x)})}
 $('q').addEventListener('input',runSearch);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch();if(hits[0]){show(hits[0].S,hits[0]);$('q').blur()}}});
@@ -241,30 +256,58 @@ $('clr1').onclick=()=>{$('prev').style.display='none';$('status').textContent=''
 function renderBuys(){
  const L=Object.entries(bought).filter(([,v])=>v).map(([id,v])=>({id,...(v===true?{}:v)})).sort((a,b)=>(b.ts||0)-(a.ts||0));
  $('buys').hidden=!L.length;
- $('buyList').innerHTML=L.map(b=>`<li><span class="t">${esc(b.tome||'')}</span><span><b>${esc(b.series||b.id)}</b> ${esc(b.title||'')}${(b.n||1)>1?' ×'+esc(b.n):''} <span class="nt">${esc([b.date,b.added&&'new to your list'].filter(Boolean).join(' · '))}</span></span></li>`).join('');
+ $('buyList').innerHTML=L.map(b=>`<li><span class="t">${esc(b.tome||'')}</span><span><b>${esc(b.series||b.id)}</b> ${b.title&&b.title!==b.series?esc(b.title):''}${(b.n||1)>1?' ×'+esc(b.n):''} <span class="nt">${esc([b.author,b.date,b.oneshot?'single album':'',b.added&&'new to your list'].filter(Boolean).join(' · '))}</span></span>${b.series?`<button class="ed" data-id="${esc(b.id)}" aria-label="Edit ${esc(b.title||b.series)}">Edit</button>`:''}</li>`).join('');
+ $('buyList').querySelectorAll('.ed').forEach(e=>e.onclick=()=>editBuy(e.dataset.id));
  return L}
 $('copyBuys').onclick=async()=>{const L=renderBuys();
- const txt='BD bought:\n'+L.map(b=>[b.series||b.id,b.tome&&('tome '+b.tome),b.title,(b.n||1)>1&&('x'+b.n),b.date,b.added&&'(not in list)'].filter(Boolean).join(' — ')).join('\n');
+ const txt='BD bought:\n'+L.map(b=>[b.series||b.id,b.tome&&('tome '+b.tome),b.title,b.author,b.oneshot&&'single album',(b.n||1)>1&&('x'+b.n),b.date,b.added&&'(not in list)'].filter(Boolean).join(' — ')).join('\n');
  try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent='Copied. Paste it to Claude to update your BD List spreadsheet.'}
  catch(e){$('copyMsg').textContent='Copying was blocked here: select the list above and copy it by hand.'}};
 
 // ---- add a purchase
 function fillSer(){$('serList').innerHTML=D.map(S=>`<option value="${esc(S.s)}">`).join('')}
 fillSer();
-function clearForm(m=true){for(const i of ['aS','aT','aTi'])$(i).value='';if(m)$('addMsg').textContent=''}
+let editId=null;
+function setKind(single){$('kSingle').checked=single;$('kSeries').checked=!single;
+ $('serBlock').hidden=single;$('tomeBox').hidden=single;$('twoRow').classList.toggle('one',single);
+ $('tiLab').textContent=single?'Title':'Album title';$('aTi').placeholder=single?'e.g. Maus':'Optional if you give the tome'}
+for(const r of ['kSeries','kSingle'])$(r).onchange=()=>setKind($('kSingle').checked);
+function clearForm(m=true){for(const i of ['aS','aT','aTi','aA'])$(i).value='';if(m)$('addMsg').textContent='';
+ editId=null;$('addGo').textContent='Add to my collection';$('addClr').textContent='Clear';setKind(false)}
 $('addClr').onclick=()=>clearForm();
+function editBuy(id){const v=bought[id];if(!v)return;clearForm();editId=id;
+ setKind(!!v.oneshot);$('aS').value=v.oneshot?'':v.series||'';$('aT').value=v.tome||'';$('aTi').value=v.title||'';$('aA').value=v.author||'';
+ $('addGo').textContent='Save changes';$('addClr').textContent='Cancel';
+ $('addMsg').textContent='Editing this purchase: change what you need, then tap Save changes.';$('addPanel').scrollIntoView({block:'start'})}
+// works out which album the form describes: an album of the list, or a new one
+function resolve(){
+ const single=$('kSingle').checked,au=$('aA').value.trim(),ti=$('aTi').value.trim();
+ let sn=$('aS').value.trim(),tn=$('aT').value.trim().replace(/^0+(?=\d)/,'');
+ if(single){if(!ti)return{err:'Type the title of the album.',focus:'aTi'};sn=ti;tn=''}
+ else{if(!sn)return{err:'Type or scan the series name, or choose “Single album” if it has only one volume.',focus:'aS'};
+  if(!tn&&!ti)return{err:'Add the tome number or the album title.',focus:'aT'}}
+ let S,x;
+ if(single){S=D.find(z=>z.f===bare(ti));x=S&&(S.tomes.length===1?S.tomes[0]:findTome(S,'',ti))}
+ else{S=findSeries(sn);x=S&&findTome(S,tn,ti)}
+ const series=S?S.s:sn;
+ const rec={series,tome:x?String(x.t):tn,title:x?(x.ti||ti):ti,author:au,oneshot:single,added:x?!!x.added:true};
+ return{S,x,rec,id:x?idOf(x):key(series,tn+'|'+ti)}}
 $('addGo').onclick=async()=>{
- const sn=$('aS').value.trim(),tn=$('aT').value.trim().replace(/^0+(?=\d)/,''),ti=$('aTi').value.trim(),msg=$('addMsg');
- if(!sn){msg.textContent='Type or scan the series name first.';$('aS').focus();return}
- if(!tn&&!ti){msg.textContent='Add the tome number or the album title.';$('aT').focus();return}
- const S=findSeries(sn),x=S&&findTome(S,tn,ti);
+ const msg=$('addMsg'),r=resolve();
+ if(r.err){msg.textContent=r.err;$(r.focus).focus();return}
+ const {S,x,rec,id}=r;
  try{
-  if(S&&x){await mark(S,x,1);msg.textContent=`Added: ${S.s}${x.t!==''?' tome '+x.t:''}${x.ti?' · '+x.ti:''}. You now have ${copies(x)}.`;clearForm(false);return}
-  const series=S?S.s:sn,id=key(series,tn+'|'+ti);
-  await save(id,{series,tome:tn,title:ti,n:1,added:true,date:today(),ts:Date.now()});
-  const S2=D.find(z=>z.s===series),y=S2&&S2.tomes.find(z=>idOf(z)===id);
-  msg.textContent=`Added to your collection: ${series}${tn?' tome '+tn:''}${ti?' · '+ti:''}${S?' (was not in your list)':' (new series)'}.`;
-  clearForm(false);if(y)show(S2,y)}
+  if(editId){const old=bought[editId]||{};
+   const n=(old.n||1)+(id!==editId?nOf(bought[id]):0);
+   if(id!==editId)await save(editId,null);
+   await save(id,{...rec,n,date:old.date||today(),ts:old.ts||Date.now()});
+   msg.textContent='Changes saved.'}
+  else{const n=nOf(bought[id])+1;
+   await save(id,{...rec,n,date:today(),ts:Date.now()});
+   const what=`${rec.oneshot?rec.title:rec.series}${!rec.oneshot&&rec.tome?' tome '+rec.tome:''}${!rec.oneshot&&rec.title?' · '+rec.title:''}`;
+   msg.textContent=x?`Added: ${what}. You now have ${copies(x)}.`:`Added to your collection: ${what}${rec.oneshot?' (single album)':S?' (was not in your list)':' (new series)'}.`}
+  clearForm(false);
+  const S2=D.find(z=>z.s===rec.series),y=S2&&S2.tomes.find(z=>idOf(z)===id);if(y)show(S2,y)}
  catch(e){msg.textContent='Could not save: '+(e.message||e.code)}};
 
 // ---- photo
@@ -273,7 +316,7 @@ async function readCover(blob){
   if(!sample)throw new Error('cover reading is unavailable here — use the search box');
   const lim=await sample.limits();if(!lim.images)throw new Error('image reading is unavailable here — use the search box');
   const prompt=`This photo shows the front cover of a French-language comic album (bande dessinée), seen in a bookshop. Read it.
-Return JSON only: {"series": string|null (series name as printed), "tome": string|null (tome/volume number as digits, e.g. "12"; null if none printed), "title": string|null (album title), "authors": string|null, "matched_series": string|null, "notes": string}
+Return JSON only: {"series": string|null (series name as printed), "tome": string|null (tome/volume number as digits, e.g. "12"; null if none printed), "title": string|null (album title), "authors": string|null, "one_shot": boolean (true if this is a standalone album, e.g. a graphic novel or one-shot, not a numbered volume of a series), "matched_series": string|null, "notes": string}
 For "matched_series", pick the ONE exact name from this list that is the same series, or null if the series is not in the list (do not force a match; spin-offs like "Thorgal Saga" or "Blueberry jeunesse" are separate series):
 ${D.map(S=>S.s).join('\n')}`;
   return await sample.json(prompt,{images:[blob],modelTier:'default'})}
@@ -291,15 +334,16 @@ $('cam').addEventListener('change',async e=>{
   let S=(r.matched_series&&D.find(S=>S.s===r.matched_series))||findSeries(r.matched_series)||null;
   if(!S&&r.series){S=findSeries(r.series)}
   $('status').textContent='Done.';
-  if(!S){show(null,null,{series:r.series,title:r.title,tome:r.tome});return}
+  if(!S){show(null,null,{series:r.series,title:r.title,tome:r.tome,authors:r.authors,one_shot:r.one_shot});return}
   const x=findTome(S,r.tome,r.title);
-  show(S,x,{tome:r.tome,title:r.title,why:r.tome?`Tome ${r.tome} isn't in the list for this series.`:'No tome number was readable.'});
+  show(S,x,{tome:r.tome,title:r.title,authors:r.authors,one_shot:r.one_shot,why:r.tome?`Tome ${r.tome} isn't in the list for this series.`:'No tome number was readable.'});
  }catch(err){$('status').textContent=err?.code==='not_granted'?'Cover reading was not allowed. Use the search box.':err?.code==='rate_limited'?'Too many photos just now — wait a minute.':(navigator.onLine===false?'No connection: use the search box below with Scan Text.':'Could not read that photo: '+(err?.message||err))}
 });
 $('camAdd').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;e.target.value='';const msg=$('addMsg');msg.textContent='Reading the cover…';
  try{const r=await readCover(await shrink(f,false));
-  $('aS').value=r.matched_series||r.series||'';$('aT').value=(r.tome||'').replace(/^0+(?=\d)/,'');$('aTi').value=r.title||'';
+  const single=!!r.one_shot&&!r.matched_series&&!r.tome;setKind(single);
+  $('aS').value=single?'':(r.matched_series||r.series||'');$('aT').value=single?'':String(r.tome??'').replace(/^0+(?=\d)/,'');$('aTi').value=single?(r.title||r.series||''):(r.title||'');$('aA').value=r.authors||'';
   msg.textContent=(r.series||r.title)?'Check the details, then tap “Add to my collection”.':'Could not read this cover: type the details instead.'}
  catch(err){msg.textContent=err?.code==='not_granted'?'Cover reading was not allowed: type the details.':navigator.onLine===false?'No connection: type the details or use Scan Text.':'Could not read the cover: '+(err?.message||err)}});
 }
