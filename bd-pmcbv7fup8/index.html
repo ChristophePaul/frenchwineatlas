@@ -217,7 +217,7 @@ function show(S,x,extra){
  let v,cls,line='';
  if(!S){v='Not in your collection';cls='none';line=`<div class="ser">${esc(extra?.series||'Unknown series')}</div>${extra?.title?`<div class="alb">${esc(extra.tome?('Tome '+extra.tome+' · '):'')}${esc(extra.title)}</div>`:''}<div class="meta">You don't own any album from this series.</div>`}
  else if(!x){v='Series found — tome?';cls='unk';line=`<div class="ser">${esc(S.s)}</div><div class="meta">${esc(extra?.why||'Could not read which tome this is.')} Tap its number below.</div>`}
- else{const c=copies(x);v=c>0?(c>1?`You have it ×${c}`:'You have it'):'Missing — buy it!';cls=c>0?'own':'miss';
+ else{const c=copies(x);v=extra?.added&&c>0?(c>1?`Added to your collection (×${c})`:'Added to your collection'):c>0?(c>1?`You have it ×${c}`:'You have it'):'Missing — buy it!';cls=c>0?'own':'miss';
   line=`<div class="ser">${esc(S.s)}</div><div class="alb">${x.t!==''?'Tome '+esc(x.t)+(x.ti&&x.ti!==S.s?' · ':''):''}${x.ti!==S.s?esc(x.ti||''):(x.t===''?'Single album':'')}</div><div class="meta">${esc([x.au||S.a||bought[idOf(x)]?.author,x.added&&'added by you'].filter(Boolean).join(' · '))}</div>`}
  let chips='';
  if(S){chips='<div class="chips">'+S.tomes.map((y,i)=>`<button class="chip ${copies(y)>0?'h':'m'}${y===x?' on':''}" data-i="${i}" title="${esc(y.ti)}">${esc(y.t===''?'•':y.t)}</button>`).join('')+'</div><div class="legend">Green = on your shelves · dashed red = missing</div>'}
@@ -255,7 +255,7 @@ async function mark(S,x,delta){
  const id=idOf(x),n=nOf(bought[id])+delta;
  try{await save(id,n>0?{series:S.s,tome:String(x.t),title:x.ti||'',n,added:!!x.added,date:today(),ts:Date.now()}:null);
   if(!D.includes(S)){clearOut();return}
-  const y=S.tomes.find(y=>idOf(y)===id);show(S,y||null,{why:'Removed from your collection.'})}
+  const y=S.tomes.find(y=>idOf(y)===id);show(S,y||null,{why:'Removed from your collection.',added:delta>0})}
  catch(e){alert0('Could not save: '+(e.message||e.code))}}
 function alert0(m){$('prev').style.display='flex';$('status').textContent=m}
 (async()=>{const c=window.claude;if(!c||OFF)return;db=await c.use('db');if(!db)return;
@@ -342,7 +342,7 @@ $('addGo').onclick=async()=>{
    const what=`${rec.oneshot?rec.title:rec.series}${!rec.oneshot&&rec.tome?' tome '+rec.tome:''}${!rec.oneshot&&rec.title?' · '+rec.title:''}`;
    msg.textContent=x?`Added: ${what}. You now have ${copies(x)}.`:`Added to your collection: ${what}${rec.oneshot?' (single album)':S?' (was not in your list)':' (new series)'}.`}
   clearForm(false);
-  const S2=D.find(z=>z.s===rec.series),y=S2&&S2.tomes.find(z=>idOf(z)===id);if(y)show(S2,y)}
+  const S2=D.find(z=>z.s===rec.series),y=S2&&S2.tomes.find(z=>idOf(z)===id);if(y)show(S2,y,{added:!editId&&msg.textContent.startsWith('Added')})}
  catch(e){msg.textContent='Could not save: '+(e.message||e.code)}};
 
 // ---- photo
