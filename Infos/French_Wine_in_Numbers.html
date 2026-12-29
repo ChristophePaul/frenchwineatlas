@@ -112,6 +112,26 @@
   .bar-row .val{font-size:12px;color:var(--gold-soft);text-align:right;font-variant-numeric:tabular-nums;}
   @media (max-width:520px){.bar-row{grid-template-columns:110px 1fr 50px;gap:9px;}}
 
+  /* world production table */
+  .wtbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px;}
+  .wtbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:540px;}
+  .wtbl thead th{text-transform:uppercase;letter-spacing:.06em;font-size:9px;font-weight:700;
+    color:var(--gold);text-align:right;white-space:nowrap;padding:0 11px 10px;
+    border-bottom:1px solid var(--hair-hi);}
+  .wtbl th.l{text-align:left;} .wtbl th.r{text-align:center;width:26px;padding-left:2px;}
+  .wtbl tbody td{padding:7px 11px;border-bottom:1px solid var(--hair);text-align:right;
+    color:var(--parchment);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .wtbl td.rank{color:var(--faint);text-align:center;font-size:11px;padding-left:2px;}
+  .wtbl td.name{text-align:left;color:#fff;}
+  .wtbl td.name .flag{margin-right:8px;}
+  .wtbl tbody tr:hover td{background:rgba(217,179,107,.06);}
+  .wtbl tbody tr.fr-row td.name{color:var(--gold-soft);font-weight:600;}
+  .wtbl td.prod{position:relative;min-width:92px;}
+  .wtbl td.prod .pbar{position:absolute;left:8px;top:50%;transform:translateY(-50%);
+    height:56%;border-radius:3px;background:linear-gradient(90deg,var(--bordeaux),var(--gold));opacity:.32;}
+  .wtbl td.prod .pval{position:relative;color:var(--gold-soft);font-weight:600;}
+  .wtbl td .mk{color:var(--gold);font-size:.78em;vertical-align:super;margin-left:1px;}
+
   /* donut for colours */
   .donut-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
   .donut{width:150px;height:150px;flex:none;border-radius:50%;
@@ -484,7 +504,7 @@ html[data-theme="cream"] .disclaimer{color:rgba(46,20,25,0.50)}
 
   </div>
 
-  <!-- production by colour + world production -->
+  <!-- production by colour + export partners -->
   <div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
     <div class="panel">
       <h3 data-fr="Production par couleur · 2024" data-en="Production by colour · 2024">Production par couleur · 2024</h3>
@@ -501,24 +521,6 @@ html[data-theme="cream"] .disclaimer{color:rgba(46,20,25,0.50)}
       </div>
     </div>
     <div class="panel">
-      <h3 data-fr="Production mondiale · 2025" data-en="World production · 2025">Production mondiale · 2025</h3>
-      <p class="note"
-         data-fr="Estimations OIV (millions d'hectolitres). Ces trois pays produisent à eux seuls près de la moitié du vin mondial."
-         data-en="OIV estimates (million hectolitres). These three countries alone make nearly half the world's wine.">Estimations OIV (millions d'hectolitres). Ces trois pays produisent à eux seuls près de la moitié du vin mondial.</p>
-      <ul class="bars">
-        <li class="bar-row"><span class="name">🇮🇹 Italie</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">44,4</span></li>
-        <li class="bar-row"><span class="name">🇫🇷 France</span><span class="track"><span class="fill" style="width:81%"></span></span><span class="val">36,1</span></li>
-        <li class="bar-row"><span class="name">🇪🇸 Espagne</span><span class="track"><span class="fill" style="width:65%"></span></span><span class="val">28,7</span></li>
-      </ul>
-      <p class="hint" style="margin-top:12px;color:var(--faint);"
-         data-fr="Unité : millions d'hl. L'Italie reste 1er producteur mondial en 2025 (+0,7 % sur 2024) ; la France est stable mais 15 % sous sa moyenne quinquennale."
-         data-en="Unit: million hl. Italy remains the world's top producer in 2025 (+0.7% on 2024); France is stable but 15% below its five-year average.">Unité : millions d'hl. L'Italie reste 1er producteur mondial en 2025 (+0,7 % sur 2024) ; la France est stable mais 15 % sous sa moyenne quinquennale.</p>
-    </div>
-  </div>
-
-  <!-- export partners + surface by basin -->
-  <div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
-    <div class="panel">
       <h3 data-fr="Principaux partenaires à l'export" data-en="Main export partners">Principaux partenaires à l'export</h3>
       <p class="note"
          data-fr="Part de la valeur des exportations de vin français, 2024 (Douanes / FranceAgriMer). L'Union Européenne reste le premier marché dans son ensemble."
@@ -533,7 +535,34 @@ html[data-theme="cream"] .disclaimer{color:rgba(46,20,25,0.50)}
          data-fr="* L'UE est comptée comme un marché agrégé ; les États-Unis sont le premier pays tiers. Suivent la Belgique, le Japon, les Pays-Bas et la Chine."
          data-en="* The EU is counted as one aggregate market; the US is the leading non-EU country. Then Belgium, Japan, the Netherlands and China.">* L'UE est comptée comme un marché agrégé ; les États-Unis sont le premier pays tiers. Suivent la Belgique, le Japon, les Pays-Bas et la Chine.</p>
     </div>
-    <div class="panel">
+  </div>
+
+  <!-- world production · 2025 — 25-country table (full width) -->
+  <div class="panel" style="margin-top:16px;">
+    <h3 data-fr="Production mondiale · 2025" data-en="World production · 2025">Production mondiale · 2025</h3>
+    <p class="note"
+       data-fr="Les 25 premiers pays producteurs en 2025 (OIV) : surface du vignoble, volume produit et part de la production mondiale (≈ 227 M hl). Le volume rapporté à la surface donne le rendement moyen national."
+       data-en="The top 25 producing countries in 2025 (OIV): vineyard area, volume produced and share of world production (≈ 227 M hl). Volume divided by area gives the national average yield.">Les 25 premiers pays producteurs en 2025 (OIV) : surface du vignoble, volume produit et part de la production mondiale (≈ 227 M hl). Le volume rapporté à la surface donne le rendement moyen national.</p>
+    <div class="wtbl-wrap">
+      <table class="wtbl">
+        <thead><tr>
+          <th class="r">#</th>
+          <th class="l" data-fr="Pays" data-en="Country">Pays</th>
+          <th data-fr="Vignoble (ha)" data-en="Vineyard (ha)">Vignoble (ha)</th>
+          <th data-fr="Production (M hl)" data-en="Production (M hl)">Production (M hl)</th>
+          <th data-fr="Rendement (hl/ha)" data-en="Yield (hl/ha)">Rendement (hl/ha)</th>
+          <th data-fr="% monde" data-en="% world">% monde</th>
+        </tr></thead>
+        <tbody id="world-tbody"></tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:14px;color:var(--faint);"
+       data-fr="Production : OIV — State of the World Wine Sector 2025 (mai 2026) ; total mondial ≈ 227 M hl. † Rangs 21–25 : premières estimations OIV (nov. 2025), le détail final n'étant pas publié séparément. * Vignoble incluant une part importante de raisins de table ou secs (Chine, Espagne…) : le rendement en vin réel est supérieur au ratio affiché. Vignoble : OIV 2024 (sources nationales pour les surfaces marquées ≈). Rendement = production ÷ surface."
+       data-en="Production: OIV — State of the World Wine Sector 2025 (May 2026); world total ≈ 227 M hl. † Ranks 21–25: OIV first estimates (Nov 2025), final detail not published separately. * Vineyard area includes a large share of table/raisin grapes (China, Spain…), so real wine yield is higher than the ratio shown. Vineyard: OIV 2024 (national sources for areas marked ≈). Yield = production ÷ area.">Production : OIV — State of the World Wine Sector 2025 (mai 2026) ; total mondial ≈ 227 M hl. † Rangs 21–25 : premières estimations OIV (nov. 2025), le détail final n'étant pas publié séparément. * Vignoble incluant une part importante de raisins de table ou secs (Chine, Espagne…) : le rendement en vin réel est supérieur au ratio affiché. Vignoble : OIV 2024 (sources nationales pour les surfaces marquées ≈). Rendement = production ÷ surface.</p>
+  </div>
+
+  <!-- surface by basin (full width) -->
+  <div class="panel" style="margin-top:16px;">
       <h3 data-fr="Surface du vignoble par bassin · 2024" data-en="Vineyard area by basin · 2024">Surface du vignoble par bassin · 2024</h3>
       <p class="note"
          data-fr="Hectares en production par grand bassin viticole (FranceAgriMer). Le Languedoc-Roussillon reste, de loin, le premier vignoble français en surface."
@@ -550,7 +579,6 @@ html[data-theme="cream"] .disclaimer{color:rgba(46,20,25,0.50)}
         <li class="bar-row"><span class="name" data-fr="Alsace - Est" data-en="Alsace - East">Alsace - Est</span><span class="track"><span class="fill" style="width:8%"></span></span><span class="val">15 827</span></li>
         <li class="bar-row"><span class="name">Corse</span><span class="track"><span class="fill" style="width:3%"></span></span><span class="val">6 123</span></li>
       </ul>
-    </div>
   </div>
 
   <!-- ============ 03 · CALCULATEURS ============ -->
@@ -937,6 +965,58 @@ html[data-theme="cream"] .disclaimer{color:rgba(46,20,25,0.50)}
 
   function recalcAll(){ t1(); t2(); t3(); t4(); t5(); }
 
+  /* ---------- world production table ---------- */
+  var WORLD_TOTAL = 227; // million hl, OIV 2025
+  var WORLD = [
+    {fl:'🇮🇹',fr:'Italie',en:'Italy',ha:728000,hl:44.4},
+    {fl:'🇫🇷',fr:'France',en:'France',ha:783000,hl:36.1,home:true},
+    {fl:'🇪🇸',fr:'Espagne',en:'Spain',ha:930000,hl:28.7,tg:true},
+    {fl:'🇺🇸',fr:'États-Unis',en:'United States',ha:419000,hl:20.0},
+    {fl:'🇦🇺',fr:'Australie',en:'Australia',ha:159000,hl:11.3},
+    {fl:'🇦🇷',fr:'Argentine',en:'Argentina',ha:200000,hl:10.8},
+    {fl:'🇿🇦',fr:'Afrique du Sud',en:'South Africa',ha:120000,hl:10.2},
+    {fl:'🇨🇱',fr:'Chili',en:'Chile',ha:166000,hl:8.4},
+    {fl:'🇩🇪',fr:'Allemagne',en:'Germany',ha:103000,hl:7.6},
+    {fl:'🇵🇹',fr:'Portugal',en:'Portugal',ha:173000,hl:6.0},
+    {fl:'🇷🇺',fr:'Russie',en:'Russia',ha:108000,hl:5.7},
+    {fl:'🇳🇿',fr:'Nouvelle-Zélande',en:'New Zealand',ha:42000,hl:3.7,approx:true},
+    {fl:'🇷🇴',fr:'Roumanie',en:'Romania',ha:187000,hl:3.3,tg:true},
+    {fl:'🇭🇺',fr:'Hongrie',en:'Hungary',ha:60000,hl:3.0},
+    {fl:'🇧🇷',fr:'Brésil',en:'Brazil',ha:83000,hl:2.8},
+    {fl:'🇬🇪',fr:'Géorgie',en:'Georgia',ha:49000,hl:2.6},
+    {fl:'🇦🇹',fr:'Autriche',en:'Austria',ha:44000,hl:2.5},
+    {fl:'🇨🇳',fr:'Chine',en:'China',ha:753000,hl:2.2,tg:true},
+    {fl:'🇲🇩',fr:'Moldavie',en:'Moldova',ha:115000,hl:1.8,tg:true},
+    {fl:'🇬🇷',fr:'Grèce',en:'Greece',ha:93000,hl:1.6,tg:true},
+    {fl:'🇨🇭',fr:'Suisse',en:'Switzerland',ha:14700,hl:1.0,approx:true,first:true},
+    {fl:'🇸🇮',fr:'Slovénie',en:'Slovenia',ha:15500,hl:0.8,approx:true,first:true},
+    {fl:'🇧🇬',fr:'Bulgarie',en:'Bulgaria',ha:60000,hl:0.6,first:true},
+    {fl:'🇭🇷',fr:'Croatie',en:'Croatia',ha:20000,hl:0.6,approx:true,first:true},
+    {fl:'🇨🇿',fr:'Tchéquie',en:'Czechia',ha:18000,hl:0.5,approx:true,first:true}
+  ];
+  function renderWorldTable(){
+    var tb=$('world-tbody'); if(!tb) return;
+    var max=WORLD[0].hl, html='';
+    for(var i=0;i<WORLD.length;i++){
+      var c=WORLD[i];
+      var yld=Math.round(c.hl*1e6/c.ha);
+      var pct=c.hl/WORLD_TOTAL*100;
+      var w=Math.max(4, c.hl/max*100);
+      var haTxt=(c.approx?'≈ ':'')+fmt(c.ha,0);
+      var pMk=c.first?'<span class="mk">†</span>':'';
+      var yMk=c.tg?'<span class="mk">*</span>':'';
+      html+='<tr'+(c.home?' class="fr-row"':'')+'>'
+        +'<td class="rank">'+(i+1)+'</td>'
+        +'<td class="name"><span class="flag">'+c.fl+'</span>'+c[LANG]+'</td>'
+        +'<td>'+haTxt+'</td>'
+        +'<td class="prod"><span class="pbar" style="width:'+w.toFixed(0)+'%"></span><span class="pval">'+fmt(c.hl,1)+pMk+'</span></td>'
+        +'<td>'+fmt(yld,0)+yMk+'</td>'
+        +'<td>'+fmt(pct,1)+' %</td>'
+      +'</tr>';
+    }
+    tb.innerHTML=html;
+  }
+
   /* ---------- i18n ---------- */
   function applyLang(){
     document.documentElement.lang = LANG;
@@ -954,6 +1034,7 @@ html[data-theme="cream"] .disclaimer{color:rgba(46,20,25,0.50)}
     applyLang();
     buildT5(kf,kt);
     recalcAll();
+    renderWorldTable();
   }
 
   // wire calculators
@@ -968,6 +1049,7 @@ html[data-theme="cream"] .disclaimer{color:rgba(46,20,25,0.50)}
   applyLang();
   buildT5();
   recalcAll();
+  renderWorldTable();
 })();
 </script>
 </body>
