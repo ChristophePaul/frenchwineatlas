@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du raisin au verre — le vin en animation</title>
+<meta name="description" content="Sept films animés pour comprendre comment se fait le vin, étape par étape : rouge, blanc, rosé, liquoreux, champagne et crémant, méthode ancestrale, cuve close.">
+<!--fw-theme:start--><script src="../../assets/theme.js"></script><!--fw-theme:end-->
+<!--fw-favicon:start--><link rel="icon" href="../../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="../../assets/favicon.png" sizes="192x192"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><!--fw-favicon:end-->
+<style>
+:root{--parch:#f4ecd8;--card:#fbf6e9;--ink:#2b2018;--soft:#5c4a38;--gold:#b8892b;--line:#c9b98f;--w:#7a1220}
+html[data-theme="dark"]{--parch:#280a11;--card:#3a111b;--ink:#f1e8d8;--soft:#ccb4a3;--gold:#e4c68b;--line:rgba(217,179,107,.4);--w:#b8394d}
+:root[data-film="white"]{--w:#5f7a16}html[data-theme="dark"][data-film="white"]{--w:#8fa94a}
+:root[data-film="rose"]{--w:#b44a60}html[data-theme="dark"][data-film="rose"]{--w:#d26a80}
+:root[data-film="sweet"]{--w:#8f6206}html[data-theme="dark"][data-film="sweet"]{--w:#c99a2e}
+:root[data-film="champ"]{--w:#7d6212}html[data-theme="dark"][data-film="champ"]{--w:#c9a640}
+:root[data-film="anc"]{--w:#7d6212}html[data-theme="dark"][data-film="anc"]{--w:#c9a640}
+:root[data-film="charmat"]{--w:#7d6212}html[data-theme="dark"][data-film="charmat"]{--w:#c9a640}
+*{box-sizing:border-box}
+body{margin:0;background:var(--parch);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:min(1000px,calc((100vh - var(--off,0px) - 385px)*1.78));min-width:min(100%,760px);margin:0 auto;padding:18px 16px 24px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+h1{margin:0;font-size:clamp(24px,4vw,34px);font-style:italic;font-weight:700;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#stage{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#f6f0dc;cursor:pointer}
+#stage text{font-family:inherit;font-size:22px;fill:#2b2018}
+.cap{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;margin:12px 0 14px;min-height:92px}
+.cap h2{margin:0;font-size:clamp(23px,3vw,30px);line-height:1.15;color:var(--w)}
+.cap p{margin:4px 0 0;font-size:clamp(17px,2vw,20px);max-width:34em}
+.ctl{display:flex;gap:8px;align-items:center}
+.ctl button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}
+.ctl button#play{width:58px;height:58px;background:var(--w);border-color:var(--w);color:#fff}
+.ctl button:disabled{opacity:.4;cursor:default}
+.ctl svg{width:22px;height:22px;fill:currentColor}
+.films{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.films button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:7px 14px 7px 11px;font-size:16px;line-height:1.2;min-height:40px}
+.films button[aria-pressed="true"]{background:var(--w);border-color:var(--w);color:#fff;font-weight:700}
+.films span{flex-basis:100%}
+.films i{width:14px;height:14px;flex:none;border:1px solid rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(43,32,24,.35)}
+.films i.ro{border-radius:50%}
+@media(max-width:640px){.films{gap:5px}.films button{padding:6px 9px 6px 8px;font-size:15px;gap:6px}}
+.rail{margin-top:12px!important;list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0;padding:0}
+.rail button{width:100%;border:0;background:none;padding:6px 0;text-align:left;color:var(--soft);font-size:15px}
+.rail i{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:5px}
+.rail b{display:block;height:100%;width:100%;background:var(--w);transform:scaleX(0);transform-origin:0 0}
+.rail [aria-current] {color:var(--ink);font-weight:700}
+.more{display:grid;grid-template-columns:5fr 7fr;gap:16px 36px;border-top:1.5px solid var(--line);padding-top:16px}
+.more h3{margin:0 0 6px;font-size:19px;line-height:1.2}
+.more p{margin:0;font-size:17px;line-height:1.5}
+.more dl{margin:0;display:grid;gap:12px}
+.more dt{font-weight:700;font-size:17px}
+.more dd{margin:1px 0 0;font-size:16px;line-height:1.45}
+.tag{font-weight:400;font-style:italic;font-size:15px;color:var(--soft);margin-left:8px;white-space:nowrap}
+.tag.o{color:var(--w)}
+.hold{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:16px;cursor:pointer;min-height:32px}
+.hold input{width:20px;height:20px;flex:none;accent-color:var(--w);margin:0}
+#next.go{background:var(--w);border-color:var(--w);color:#fff}
+.note{margin:16px 0 0;font-size:15px;color:var(--soft)}
+@media(max-width:640px){
+ .more{grid-template-columns:1fr}
+ .cap{grid-template-columns:1fr;min-height:200px;align-content:start}.ctl{justify-content:center}
+ .cap>div:first-child{min-height:118px}
+ #stage{aspect-ratio:660/480}.rail span{display:none}.rail button{padding:14px 0}
+}
+.hold{margin:0 0 18px}
+@media(min-width:1000px){
+ .wrap{max-width:1500px;padding:14px 28px 4px}
+ .films{margin-bottom:12px}.films span{display:none}
+ .cols{display:grid;grid-template-columns:minmax(0,min(62vw,(100vh - var(--off,0px) - 318px)*1.778,980px)) minmax(360px,1fr);gap:0 32px;align-items:start}
+ .more{display:block;border-top:0;border-left:1.5px solid var(--line);padding:0 6px 0 28px;height:calc(100vh - var(--off,0px) - 134px);min-height:420px;overflow:auto}
+ .more>div+div{margin-top:18px}
+ .more p{max-width:62ch}.more dd{max-width:66ch}
+ .cap{min-height:88px;margin:8px 0 6px}
+ .hold{margin:0}
+ .rail button{font-size:14px}
+}
+@media(min-width:1000px) and (max-width:1300px){.rail button{font-size:13px}}
+@media(min-width:1000px) and (max-height:760px){.more p{font-size:16px;line-height:1.42}.more dd{font-size:15px;line-height:1.38}.more dl{gap:8px}.more>div+div{margin-top:12px}.cap p{font-size:17px}}
+.chartlink{margin-top:18px!important}
+.chartlink a{color:var(--w);font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+.chartlink a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.more{grid-template-rows:auto auto}.chartlink{grid-column:1/-1}
+@media(min-width:1000px) and (max-height:760px){.chartlink{margin-top:12px!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="page">
+ <div class="head"><h1 id="ttl" data-fr="Du raisin au verre" data-en="From grape to glass">Du raisin au verre</h1></div>
+ <div class="films" id="films" role="group"></div>
+ <div class="cols"><div class="film">
+ <svg id="stage" viewBox="68 42 824 463" role="img" preserveAspectRatio="xMidYMid slice"></svg>
+ <ol class="rail" id="rail"></ol>
+ <div class="cap"><div aria-live="polite"><h2 id="ct"></h2><p id="cp"></p></div>
+  <div class="ctl">
+   <button id="prev"><svg viewBox="0 0 24 24"><path d="M6 5h3v14H6zM20 5v14L10 12z"/></svg></button>
+   <button id="play"></button>
+   <button id="next"><svg viewBox="0 0 24 24"><path d="M15 5h3v14h-3zM4 5v14l10-7z"/></svg></button>
+  </div></div>
+ <label class="hold"><input type="checkbox" id="hold" checked><span id="hl"></span></label>
+ </div>
+ <section class="more" id="more" tabindex="0" aria-labelledby="hw"><div><h3 id="hw"></h3><p id="mw"></p></div><div><h3 id="hv"></h3><dl id="mv"></dl></div><p class="chartlink"><a id="chart" href="How%20wine%20is%20made.html"></a></p></section>
+ </div>
+</main>
+<script>
+(()=>{ // keep our names out of the site scripts' way
+/* ---------- words ---------- */
+const TX={
+en:{chart:'More detail: see the flow chart →',what:'What happens',ways:'What can change',o:'Optional',v:'Can vary',hold:'Stop after each step, so there is time to read',pressure:'Pressure',solids:'Solids',hours:'A few hours',water:'Water',deposit:'Deposit',m:'January February March April May June July August September October November December'.split(' '),title:'From grape to glass',play:'Play',pause:'Pause',replay:'Play again',prev:'Previous step',next:'Next step',
+ sugar:'Sugar',alcohol:'Alcohol',skins:'Skins',yeast:'Yeast',stems:'Stems',cheers:'Cheers!',
+ s:[['Grow','The grapes ripen','From spring to late summer, the sun turns green grapes purple and fills them with sugar.'],
+ ['Pick','The harvest','When they are ripe, the bunches are cut from the vine.'],
+ ['Crush','Crushing','The stems are taken off and the grapes are burst open to free the juice.'],
+ ['Ferment','Juice becomes wine','Yeast eats the sugar and makes alcohol and bubbles. The skins give the red colour.'],
+ ['Press','Pressing','The skins are squeezed to get the last of the wine out.'],
+ ['Age','The wine rests','For months, the wine sleeps in a barrel and becomes smoother.'],
+ ['Bottle','Bottling','Fill, cork, label: the wine is ready to leave the cellar.'],
+ ['Enjoy','Time to share','Pour, clink and enjoy.']]},
+fr:{chart:'Plus de détails : voir l’organigramme →',what:'Ce qui se passe',ways:'Ce qui peut changer',o:'Facultatif',v:'Au choix',hold:'S’arrêter après chaque étape, pour avoir le temps de lire',pressure:'Pression',solids:'Bourbes',hours:'Quelques heures',water:'Eau',deposit:'Dépôt',m:'Janvier Février Mars Avril Mai Juin Juillet Août Septembre Octobre Novembre Décembre'.split(' '),title:'Du raisin au verre',play:'Lecture',pause:'Pause',replay:'Revoir',prev:'Étape précédente',next:'Étape suivante',
+ sugar:'Sucre',alcohol:'Alcool',skins:'Peaux',yeast:'Levures',stems:'Rafles',cheers:'Santé !',
+ s:[['Vigne','Le raisin mûrit','Du printemps à la fin de l’été, le soleil fait passer les grains du vert au violet et les remplit de sucre.'],
+ ['Vendange','La vendange','Quand elles sont mûres, les grappes sont coupées de la vigne.'],
+ ['Foulage','Le foulage','On retire les rafles et on fait éclater les grains pour libérer le jus.'],
+ ['Cuve','Le jus devient vin','Les levures mangent le sucre et font de l’alcool et des bulles. Les peaux donnent la couleur rouge.'],
+ ['Presse','Le pressurage','On presse les peaux pour en tirer le reste du vin.'],
+ ['Fût','Le vin se repose','Pendant des mois, le vin dort en barrique et s’assouplit.'],
+ ['Bouteille','La mise en bouteille','On remplit, on bouche, on étiquette : le vin peut quitter la cave.'],
+ ['Verre','Le partage','On verse, on trinque, on savoure.']]}};
+/* ---------- explanations: [what happens, [[o = optional | v = can vary, name, text]…]] ---------- */
+const MORE={
+en:[
+['The vine wakes up in April, flowers in June and forms small green berries. In August they change colour, a stage called véraison: the sugar rises and the acidity falls. The grapes are usually ripe about 100 days after flowering.',
+ [['o','Green harvest','Some growers cut off a few bunches in summer so that the others ripen better.'],
+  ['o','Leaf removal','Taking leaves away from around the bunches lets in sun and air. In hot years they are left on for shade.']]],
+['The grower chooses the date by tasting the grapes and measuring their sugar and acidity. The grapes are then taken to the cellar quickly, while they are fresh.',
+ [['v','By hand or by machine','A machine is faster. Picking by hand keeps the bunches whole, and some regions, such as Champagne, require it.'],
+  ['o','Sorting','Unripe or damaged grapes can be removed, in the vineyard or on a sorting table.']]],
+['Destemming takes the grapes off their stems, which can taste green and bitter. Crushing then splits the skins so that the juice can run. Juice, skins and pips all go into the vat together.',
+ [['v','Destemming','It can be complete, partial or skipped. Keeping some whole bunches, as is often done in Burgundy and the northern Rhône, can add freshness, spice and structure.'],
+  ['o','Crushing','It can be very light, or left out: whole grapes give a fruitier, softer wine.'],
+  ['v','Whole-bunch fermentation','In Beaujolais, whole bunches often go into a closed vat full of carbon dioxide, and fermentation starts inside the grapes.']]],
+['As the yeast turns sugar into alcohol, it gives off heat and carbon dioxide. The gas pushes the skins to the top, so they are regularly mixed back in to release their colour and tannins. This usually takes one to three weeks.',
+ [['v','Mixing the skins','They can be pushed down into the wine (pigeage), or the wine can be pumped over them (remontage).'],
+  ['v','Yeast','Winemakers use the yeast naturally present on the grapes and in the cellar, or add a selected one.'],
+  ['v','Time on the skins','A few days give a light, fruity wine. Several weeks give a deeper wine that can age.'],
+  ['o','Adding sugar','Called chaptalisation, it raises the alcohol in cool years. It is strictly regulated, and banned in some regions.']]],
+['Most of the wine first runs out of the vat by itself: this is the free-run wine. The skins left behind are then pressed. This press wine is darker and has more tannin.',
+ [['o','Blending in the press wine','It can be added back to the free-run wine in full, in part or not at all.'],
+  ['v','The press','The basket press shown here is the traditional one. Many cellars use a pneumatic press, where an inflating bag squeezes the skins gently.']]],
+['The wine clears, its flavours come together and its tannins soften. Almost all red wines also go through a second, malolactic fermentation, in which bacteria turn a sharp acid into a milder one.',
+ [['v','Barrel, tank or amphora','New oak adds notes of vanilla and toast. Steel, concrete or clay keep the taste of the fruit.'],
+  ['v','How long','A few weeks for a primeur wine such as Beaujolais Nouveau, often 12 to 24 months for a wine meant to age.'],
+  ['o','Blending','In Bordeaux, wines from several grape varieties are usually combined. Red Burgundy is generally made from Pinot Noir alone.']]],
+['The bottles are filled with as little contact with air as possible, then closed and labelled. A small dose of sulphites usually protects the wine.',
+ [['o','Fining and filtering','They make the wine clear and stable. Some winemakers skip them, so a little deposit may form.'],
+  ['o','Added sulphites','Some wines are bottled without any, but they are more fragile.'],
+  ['v','Cork or screw cap','Cork is traditional and lets in a tiny amount of air. A screw cap is simple and avoids cork taint.'],
+  ['o','Rest in bottle','Some wines wait months or years in the cellar before they are sold.']]],
+['Light reds are best slightly cool, around 14 to 16 °C, and fuller ones around 16 to 18 °C.',
+ [['v','Now or later','Most wines are made to be enjoyed within a few years. Some improve for ten years or more in a cool, dark place.'],
+  ['o','Decanting','It gives air to a young, powerful wine, or separates an old one from its deposit.']]]],
+fr:[
+['La vigne se réveille en avril, fleurit en juin et forme de petits grains verts. En août, ils changent de couleur, c’est la véraison : le sucre augmente et l’acidité baisse. Le raisin est en général mûr une centaine de jours après la floraison.',
+ [['o','Vendange en vert','Certains vignerons coupent quelques grappes en été pour que les autres mûrissent mieux.'],
+  ['o','Effeuillage','Retirer des feuilles autour des grappes laisse passer le soleil et l’air. Les années chaudes, on les garde pour faire de l’ombre.']]],
+['Le vigneron choisit la date en goûtant les raisins et en mesurant leur sucre et leur acidité. La récolte est ensuite vite portée au chai, encore fraîche.',
+ [['v','À la main ou à la machine','La machine est plus rapide. La main garde les grappes entières, et certaines régions, comme la Champagne, l’imposent.'],
+  ['o','Tri','On peut écarter les raisins abîmés ou pas assez mûrs, à la vigne ou sur une table de tri.']]],
+['L’éraflage sépare les grains des rafles, qui peuvent donner un goût vert et amer. Le foulage fend ensuite les peaux pour que le jus s’écoule. Jus, peaux et pépins vont ensemble dans la cuve.',
+ [['v','Éraflage','Il peut être total, partiel ou absent. Garder une part de grappes entières, comme souvent en Bourgogne et dans le Rhône nord, peut apporter fraîcheur, épices et structure.'],
+  ['o','Foulage','Il peut être très léger, ou supprimé : des grains entiers donnent un vin plus fruité et plus souple.'],
+  ['v','Grappes entières en cuve fermée','Dans le Beaujolais, on met souvent les grappes entières dans une cuve fermée pleine de gaz carbonique : la fermentation démarre à l’intérieur des grains.']]],
+['En transformant le sucre en alcool, les levures dégagent de la chaleur et du gaz carbonique. Le gaz pousse les peaux vers le haut : on les remélange régulièrement pour en extraire la couleur et les tanins. Cela dure en général d’une à trois semaines.',
+ [['v','Mélanger les peaux','On les enfonce dans le vin (pigeage) ou on les arrose avec le vin pompé en bas de la cuve (remontage).'],
+  ['v','Levures','On utilise celles naturellement présentes sur le raisin et dans le chai, ou on ajoute une levure sélectionnée.'],
+  ['v','Durée avec les peaux','Quelques jours donnent un vin léger et fruité. Plusieurs semaines donnent un vin plus profond, apte à vieillir.'],
+  ['o','Ajout de sucre','La chaptalisation augmente l’alcool les années fraîches. Elle est très encadrée, et interdite dans certaines régions.']]],
+['La plus grande partie du vin s’écoule d’abord toute seule de la cuve : c’est le vin de goutte. Les peaux qui restent sont ensuite pressées. Ce vin de presse est plus foncé et plus tannique.',
+ [['o','Ajouter le vin de presse','On peut le mélanger au vin de goutte en totalité, en partie ou pas du tout.'],
+  ['v','Le pressoir','Le pressoir vertical montré ici est le modèle traditionnel. Beaucoup de chais utilisent un pressoir pneumatique, où une poche gonflable presse les peaux en douceur.']]],
+['Le vin s’éclaircit, ses arômes se fondent et ses tanins s’assouplissent. Presque tous les vins rouges font aussi une seconde fermentation, dite malolactique : des bactéries y transforment un acide vif en un acide plus doux.',
+ [['v','Barrique, cuve ou amphore','Le chêne neuf apporte des notes de vanille et de pain grillé. L’inox, le béton ou l’argile gardent le goût du fruit.'],
+  ['v','Durée','Quelques semaines pour un vin primeur comme le Beaujolais Nouveau, souvent 12 à 24 mois pour un vin de garde.'],
+  ['o','Assemblage','À Bordeaux, on réunit en général des vins de plusieurs cépages. Le bourgogne rouge est le plus souvent issu du seul pinot noir.']]],
+['Les bouteilles sont remplies avec le moins d’air possible, puis bouchées et étiquetées. Une petite dose de sulfites protège en général le vin.',
+ [['o','Collage et filtration','Ils rendent le vin clair et stable. Certains vignerons s’en passent : un léger dépôt peut alors se former.'],
+  ['o','Sulfites ajoutés','Certains vins sont mis en bouteille sans sulfites ajoutés, mais ils sont plus fragiles.'],
+  ['v','Liège ou capsule à vis','Le liège est traditionnel et laisse passer un tout petit peu d’air. La capsule à vis est simple et évite le goût de bouchon.'],
+  ['o','Repos en bouteille','Certains vins attendent des mois ou des années en cave avant d’être vendus.']]],
+['Les rouges légers se servent un peu frais, vers 14 à 16 °C, et les plus puissants vers 16 à 18 °C.',
+ [['v','Maintenant ou plus tard','La plupart des vins sont faits pour être bus dans les quelques années. Certains s’améliorent pendant dix ans ou plus, dans un endroit frais et sombre.'],
+  ['o','Carafer ou décanter','Cela aère un vin jeune et puissant, ou sépare un vin vieux de son dépôt.']]]]};
+/* ---------- texts of the other films: [short name, title, caption, what happens, choices] ---------- */
+const VINE={en:'The vine wakes up in April, flowers in June and forms small green berries. In August they soften and change colour, a stage called véraison: the sugar rises and the acidity falls.',
+ fr:'La vigne se réveille en avril, fleurit en juin et forme de petits grains verts. En août, ils s’assouplissent et changent de couleur, c’est la véraison : le sucre augmente et l’acidité baisse.'};
+const HAND={en:['v','By hand or by machine','A machine is fast and can work in the cool of the night. Picking by hand keeps the bunches whole.'],fr:['v','À la main ou à la machine','La machine est rapide et peut travailler dans la fraîcheur de la nuit. La main garde les grappes entières.']};
+const LEES={en:['o','Stirring the lees','Called bâtonnage, it stirs the spent yeast back into the wine for a rounder, richer taste.'],fr:['o','Bâtonnage','On remue les lies, c’est-à-dire les levures mortes, pour donner un vin plus rond et plus riche.']};
+const MALO={en:['o','Malolactic fermentation','Bacteria turn a sharp acid into a milder one. It gives a round, creamy wine. Many winemakers block it to keep the wine crisp.'],fr:['o','Fermentation malolactique','Des bactéries transforment un acide vif en un acide plus doux. Le vin devient rond et crémeux. Beaucoup la bloquent pour garder de la fraîcheur.']};
+const CORK={en:['v','Cork or screw cap','Cork is traditional and lets in a tiny amount of air. A screw cap keeps the wine fresh and avoids cork taint.'],fr:['v','Liège ou capsule à vis','Le liège est traditionnel et laisse passer un tout petit peu d’air. La capsule à vis garde la fraîcheur et évite le goût de bouchon.']};
+const SO2={en:['o','Added sulphites','A small dose usually protects the wine. Some wines are bottled without any, but they are more fragile.'],fr:['o','Sulfites ajoutés','Une petite dose protège en général le vin. Certains sont mis en bouteille sans, mais ils sont plus fragiles.']};
+const TXT={
+white:{en:[
+['Grow','The grapes ripen','From spring to late summer, the sun turns green grapes golden and fills them with sugar.',VINE.en+' White grapes go from green to pale gold.',
+ [['v','White or black grapes','Most white wine comes from white grapes. Black grapes can also give white wine, because their juice is almost colourless.'],['o','Leaf removal','Taking leaves away from around the bunches lets in sun and air. In hot years they are left on for shade.']]],
+['Pick','The harvest','White grapes are often picked early, in the cool of the morning.','White wine needs freshness, so the grapes are often picked a little earlier than for red, while their acidity is still lively. Heat would spoil their delicate aromas.',
+ [HAND.en,['o','Sorting','Damaged or unripe grapes can be removed. Faults show quickly in a white wine.']]],
+['Press','Pressing comes first','The grapes are pressed at once: only the juice is kept.','This is the big difference from red wine. The skins are set aside before fermentation, so they give the juice almost no colour or tannin.',
+ [['v','Whole bunches or loose grapes','Whole bunches give the purest juice. The grapes can also be destemmed and lightly crushed first.'],['o','A few hours on the skins','Leaving the juice briefly with the skins can add aroma, but too long brings bitterness.']]],
+['Settle','The juice clears','The cloudy juice rests, and the solids sink to the bottom.','The fresh juice is cooled so that bits of skin and pulp fall to the bottom. The clear juice is then drawn off, ready to ferment.',
+ [['v','How clear','Very clear juice gives a pure, precise wine. Keeping some fine solids can add body.']]],
+['Ferment','Juice becomes wine','Yeast eats the sugar and makes alcohol and bubbles, this time without the skins.','The juice ferments cooler than a red, usually between 12 and 18 °C, to keep its scents of flowers and fruit. The gas simply escapes.',
+ [['v','Tank or barrel','A steel tank keeps the wine crisp and fruity. Fermenting in oak, as for many great white Burgundies, adds richness and toasty notes.'],['v','Yeast','Winemakers use the yeast naturally present on the grapes and in the cellar, or add a selected one.'],['v','Dry or not','The yeast can finish all the sugar, or be stopped to leave a little sweetness.']]],
+['Age','The wine rests','The wine sleeps for a few months and becomes rounder.','The wine often rests on its fine lees, the spent yeast, which feed it and protect it from the air. Muscadet “sur lie” spends the winter this way.',
+ [['v','Tank or barrel','Tank keeps the fruit and freshness. Barrel adds roundness and notes of vanilla.'],LEES.en,MALO.en]],
+['Bottle','Bottling','Fill, cork, label: the wine is ready to leave the cellar.','White wines are usually cleared and stabilised first, so that they stay bright in the bottle. Most are bottled young, to capture their freshness.',
+ [['o','Fining and filtering','They stop the wine from turning cloudy. Some winemakers do little or none.'],CORK.en,SO2.en]],
+['Enjoy','Time to share','Serve it cool, clink and enjoy.','Light whites are best around 8 to 10 °C, and richer ones around 10 to 13 °C. Too cold, a wine loses its aromas.',
+ [['v','Now or later','Most whites are made to be drunk young. Some great ones, from Burgundy, Alsace or the Loire for example, improve for many years.']]]],
+fr:[
+['Vigne','Le raisin mûrit','Du printemps à la fin de l’été, le soleil dore les grains verts et les remplit de sucre.',VINE.fr+' Le raisin blanc passe du vert au doré pâle.',
+ [['v','Raisins blancs ou noirs','La plupart des vins blancs viennent de raisins blancs. Les raisins noirs peuvent aussi en donner, car leur jus est presque incolore.'],['o','Effeuillage','Retirer des feuilles autour des grappes laisse passer le soleil et l’air. Les années chaudes, on les garde pour faire de l’ombre.']]],
+['Vendange','La vendange','Le raisin blanc est souvent cueilli tôt, à la fraîche du matin.','Le vin blanc a besoin de fraîcheur : on vendange souvent un peu plus tôt que pour le rouge, tant que l’acidité est vive. La chaleur abîmerait ses arômes délicats.',
+ [HAND.fr,['o','Tri','On peut écarter les raisins abîmés ou pas assez mûrs. Les défauts se remarquent vite dans un vin blanc.']]],
+['Presse','On presse d’abord','Le raisin est pressé tout de suite : on ne garde que le jus.','C’est la grande différence avec le vin rouge. Les peaux sont écartées avant la fermentation : elles ne donnent presque ni couleur ni tanins au jus.',
+ [['v','Grappes entières ou grains','Les grappes entières donnent le jus le plus pur. On peut aussi érafler et fouler légèrement le raisin avant.'],['o','Quelques heures avec les peaux','Laisser un peu le jus avec les peaux peut apporter des arômes, mais trop longtemps rend le vin amer.']]],
+['Repos','Le jus s’éclaircit','Le jus trouble se repose et les particules tombent au fond.','C’est le débourbage : on refroidit le jus pour que les morceaux de peau et de pulpe, les bourbes, tombent au fond. Le jus clair est ensuite soutiré, prêt à fermenter.',
+ [['v','Plus ou moins clair','Un jus très clair donne un vin pur et précis. Garder un peu de fines bourbes peut apporter du corps.']]],
+['Cuve','Le jus devient vin','Les levures mangent le sucre et font de l’alcool et des bulles, cette fois sans les peaux.','Le jus fermente plus au frais qu’un rouge, en général entre 12 et 18 °C, pour garder ses parfums de fleurs et de fruits. Le gaz s’échappe simplement.',
+ [['v','Cuve ou barrique','La cuve en inox garde un vin vif et fruité. La barrique, comme pour beaucoup de grands bourgognes blancs, apporte de la richesse et des notes grillées.'],['v','Levures','On utilise celles naturellement présentes sur le raisin et dans le chai, ou on ajoute une levure sélectionnée.'],['v','Sec ou non','On laisse les levures finir tout le sucre, ou on les arrête pour garder un peu de douceur.']]],
+['Élevage','Le vin se repose','Le vin dort quelques mois et s’arrondit.','Le vin repose souvent sur ses lies fines, les levures mortes, qui le nourrissent et le protègent de l’air. Le muscadet « sur lie » passe ainsi l’hiver.',
+ [['v','Cuve ou barrique','La cuve garde le fruit et la fraîcheur. La barrique apporte de la rondeur et des notes de vanille.'],LEES.fr,MALO.fr]],
+['Bouteille','La mise en bouteille','On remplit, on bouche, on étiquette : le vin peut quitter la cave.','Les vins blancs sont en général clarifiés et stabilisés avant, pour rester limpides en bouteille. La plupart sont mis en bouteille jeunes, pour garder leur fraîcheur.',
+ [['o','Collage et filtration','Ils évitent que le vin se trouble. Certains vignerons en font peu ou pas du tout.'],CORK.fr,SO2.fr]],
+['Verre','Le partage','On le sert frais, on trinque, on savoure.','Les blancs légers se servent vers 8 à 10 °C, les plus riches vers 10 à 13 °C. Trop froid, un vin perd ses arômes.',
+ [['v','Maintenant ou plus tard','La plupart des blancs se boivent jeunes. Certains grands vins, de Bourgogne, d’Alsace ou de Loire par exemple, s’améliorent pendant de longues années.']]]]},
+rose:{en:[
+['Grow','The grapes ripen','From spring to late summer, the sun turns green grapes purple and fills them with sugar.',VINE.en+' Rosé is made from black grapes: its colour will come from their skins.',
+ [['v','Grape varieties','Grenache, Cinsault and Syrah in the south, Cabernet Franc or Gamay in the Loire, and many others.']]],
+['Pick','The harvest','The black grapes are picked while they are still fresh and lively.','Rosé lives on freshness, so the grapes are picked with bright acidity, often at night or early in the morning.',
+ [HAND.en,['o','Sorting','Unripe or damaged grapes can be removed before they reach the cellar.']]],
+['Crush','Crushing','The stems are taken off and the grapes are burst open to free the juice.','At this point the juice is still almost colourless, even though the grapes are black. The colour is in the skins.',
+ [['o','Crushing','For the palest rosés, whole grapes go straight into the press, with no crushing or soaking. This is the usual way in Provence.']]],
+['Soak','A few hours with the skins','The skins tint the juice pink. The longer the wait, the deeper the colour.','This short maceration lasts a few hours, sometimes up to a day or two. It sets the colour, from pale salmon to raspberry. In Europe, still rosé cannot be made by mixing red and white wine; rosé Champagne is the great exception.',
+ [['v','How long','A short time gives a pale, delicate wine. A longer one gives more colour, fruit and body, as in Tavel.'],['v','Bleeding (saignée)','Part of the pink juice can be drawn off a vat that is being made into red wine.']]],
+['Press','Pressing','The grapes are pressed, and the pink juice leaves the skins behind.','From here on, rosé is made like a white wine. The juice is left to settle, so that the solids sink, before it ferments.',
+ [['v','How hard','Gentle pressing keeps the juice pale and delicate. The last, darker juice is often kept apart.']]],
+['Ferment','Juice becomes wine','Yeast eats the sugar and makes alcohol and bubbles, without the skins.','The juice ferments cool, often between 14 and 18 °C, to protect its aromas of red fruit and flowers. The colour turns a little paler.',
+ [['v','Yeast','Winemakers use the yeast naturally present on the grapes and in the cellar, or add a selected one.'],['v','Tank or barrel','Steel tanks are the usual choice. A few rosés made for food ferment in oak.']]],
+['Rest','A short rest','The wine spends just a few months in a tank.','Rosé is not kept waiting: a few months, often on its fine lees, are enough. The second, malolactic fermentation is usually blocked to keep the wine fresh.',
+ [['o','Barrel ageing','A few age-worthy rosés, in Bandol for example, spend time in wood.'],LEES.en]],
+['Bottle','Bottling','Fill, cork, label: the wine is ready for spring.','The wine is cleared so that its colour shines, then bottled early, often in clear glass that shows it off.',
+ [['o','Fining and filtering','They give a bright, stable colour. Some winemakers do little or none.'],CORK.en,SO2.en]],
+['Enjoy','Time to share','Serve it chilled, clink and enjoy.','Rosé is best around 8 to 12 °C. Most are made to be drunk within a year or two, while their fruit is at its brightest.',
+ [['v','Now or later','A few full-bodied rosés, such as Tavel or Bandol, can wait several years.']]]],
+fr:[
+['Vigne','Le raisin mûrit','Du printemps à la fin de l’été, le soleil fait passer les grains du vert au violet et les remplit de sucre.',VINE.fr+' Le rosé se fait avec des raisins noirs : sa couleur viendra de leurs peaux.',
+ [['v','Cépages','Grenache, cinsault et syrah dans le Sud, cabernet franc ou gamay dans la Loire, et bien d’autres.']]],
+['Récolte','La vendange','Les raisins noirs sont cueillis encore frais et vifs.','Le rosé vit de sa fraîcheur : on vendange avec une belle acidité, souvent la nuit ou tôt le matin.',
+ [HAND.fr,['o','Tri','On peut écarter les raisins abîmés ou pas assez mûrs avant le chai.']]],
+['Foulage','Le foulage','On retire les rafles et on fait éclater les grains pour libérer le jus.','À ce stade, le jus est encore presque incolore, même si les raisins sont noirs. La couleur se trouve dans les peaux.',
+ [['o','Foulage','Pour les rosés les plus pâles, le raisin entier va droit au pressoir, sans foulage ni macération. C’est l’usage en Provence.']]],
+['Peaux','Quelques heures avec les peaux','Les peaux teintent le jus en rose. Plus on attend, plus la couleur est soutenue.','Cette courte macération dure quelques heures, parfois jusqu’à un jour ou deux. Elle fixe la couleur, du saumon pâle à la framboise. En Europe, il est interdit de faire un rosé tranquille en mélangeant du vin rouge et du vin blanc ; le champagne rosé est la grande exception.',
+ [['v','Durée','Peu de temps donne un vin pâle et délicat. Plus longtemps, il gagne en couleur, en fruit et en corps, comme à Tavel.'],['v','La saignée','On peut tirer une partie du jus rosé d’une cuve destinée à devenir du vin rouge.']]],
+['Presse','Le pressurage','On presse le raisin : le jus rose se sépare des peaux.','À partir d’ici, le rosé se fait comme un vin blanc. On laisse le jus se reposer pour que les particules tombent au fond, avant la fermentation.',
+ [['v','Force de la presse','Un pressurage doux garde un jus pâle et délicat. Le dernier jus, plus foncé, est souvent mis à part.']]],
+['Cuve','Le jus devient vin','Les levures mangent le sucre et font de l’alcool et des bulles, sans les peaux.','Le jus fermente au frais, souvent entre 14 et 18 °C, pour protéger ses arômes de fruits rouges et de fleurs. La couleur pâlit un peu.',
+ [['v','Levures','On utilise celles naturellement présentes sur le raisin et dans le chai, ou on ajoute une levure sélectionnée.'],['v','Cuve ou barrique','La cuve en inox est la plus courante. Quelques rosés de gastronomie fermentent sous bois.']]],
+['Élevage','Un court repos','Le vin ne passe que quelques mois en cuve.','Le rosé n’attend pas : quelques mois suffisent, souvent sur lies fines. La seconde fermentation, dite malolactique, est en général bloquée pour garder la fraîcheur.',
+ [['o','Élevage sous bois','Quelques rosés de garde, à Bandol par exemple, passent du temps sous bois.'],LEES.fr]],
+['Bouteille','La mise en bouteille','On remplit, on bouche, on étiquette : le vin est prêt pour le printemps.','On clarifie le vin pour que sa couleur brille, puis on le met tôt en bouteille, souvent dans un verre transparent qui la met en valeur.',
+ [['o','Collage et filtration','Ils donnent une couleur nette et stable. Certains vignerons en font peu ou pas du tout.'],CORK.fr,SO2.fr]],
+['Verre','Le partage','On le sert bien frais, on trinque, on savoure.','Le rosé se sert vers 8 à 12 °C. La plupart se boivent dans l’année ou les deux ans, quand le fruit est le plus éclatant.',
+ [['v','Maintenant ou plus tard','Quelques rosés plus corsés, comme à Tavel ou à Bandol, peuvent attendre plusieurs années.']]]]},
+sweet:{en:[
+['Grow','The grapes ripen','From spring to late summer, the sun turns green grapes golden and fills them with sugar.',VINE.en+' For most wines it would now be time to pick. For a sweet wine, the grower waits.',
+ [['v','Grape varieties','Sémillon in Sauternes, Chenin in the Loire, Riesling or Gewurztraminer in Alsace, Petit Manseng in Jurançon.']]],
+['Wait','Noble rot','Misty mornings and sunny afternoons shrivel the grapes and concentrate their sugar.','A tiny fungus, Botrytis cinerea, pierces the skins. Water escapes, and the sugar, acidity and flavour left behind become very concentrated. It adds aromas of honey and apricot.',
+ [['v','Drying','The grapes can simply dry, on the vine as in Jurançon, or after picking, as for the straw wine of the Jura.'],['v','Freezing','For ice wine, frozen grapes are pressed and the water stays behind as ice. It is rare in France.']]],
+['Pick','A patient harvest','Pickers come back several times and take only the grapes that are ready.','The grapes do not shrivel at the same speed. Each pass through the vineyard is called a “trie”. It is slow work, always by hand for noble-rot wines, and gives a tiny crop.',
+ [['v','How many passes','Two or three in some years, six or more in others. In a poor year, some estates make no sweet wine at all.']]],
+['Press','Pressing','The shrivelled grapes slowly give a little very sweet juice.','There is not much water left in the grapes, so the juice comes out thick as syrup, and only a little at a time. The last juice pressed is often the sweetest.',
+ [['v','The press','The basket press shown here is still used for these wines. Many cellars use a gentle pneumatic press.']]],
+['Ferment','The yeast stops early','Yeast eats part of the sugar. The rest stays in the wine and makes it sweet.','There is so much sugar that the yeast tires before it can finish. The winemaker then stops it for good, with cold, sulphites and filtering. A Sauternes often keeps more than 100 grams of sugar per litre.',
+ [['v','Adding spirit','For fortified wines such as Banyuls, Rivesaltes or Muscat de Frontignan, grape spirit is added to stop the yeast. This is called mutage.'],['v','How sweet','The moment chosen to stop decides the balance, from lightly sweet to very sweet.']]],
+['Age','A long rest','The wine sleeps in a barrel, often for more than a year.','Great sweet wines often spend eighteen months or more in barrel. The sugar blends in, and the wine becomes more complex and golden.',
+ [['v','Barrel or tank','Oak adds vanilla and structure. Tank keeps the fruit fresh and pure.'],['o','Ageing in contact with air','Some fortified wines are left in casks or glass jars, even in the sun. They turn brown and taste of walnut and cocoa.']]],
+['Bottle','Bottling','Fill, cork, label: the wine is ready to leave the cellar.','The wine must be perfectly stable: if any yeast woke up in the bottle, it would start to ferment again. This is why it is usually filtered and protected with sulphites.',
+ [['v','Bottle size','Half bottles are common, as a small glass is often enough.'],CORK.en]],
+['Enjoy','Time to share','Pour a small glass, clink and enjoy.','Sweet wines are best around 8 to 10 °C. Try them with blue cheese, foie gras or a fruit tart, or on their own.',
+ [['v','Now or later','They are delicious young. The greatest can improve for decades, because sugar and acidity protect them.']]]],
+fr:[
+['Vigne','Le raisin mûrit','Du printemps à la fin de l’été, le soleil dore les grains verts et les remplit de sucre.',VINE.fr+' Pour la plupart des vins, il serait temps de vendanger. Pour un liquoreux, le vigneron attend.',
+ [['v','Cépages','Sémillon à Sauternes, chenin dans la Loire, riesling ou gewurztraminer en Alsace, petit manseng à Jurançon.']]],
+['Attente','La pourriture noble','Matins brumeux et après-midis ensoleillés flétrissent les grains et concentrent leur sucre.','Un minuscule champignon, Botrytis cinerea, perce la peau des grains. L’eau s’échappe ; le sucre, l’acidité et les goûts qui restent sont très concentrés. Il apporte des arômes de miel et d’abricot.',
+ [['v','Le séchage','Le raisin peut simplement sécher, sur pied comme à Jurançon, ou après la cueillette, comme pour le vin de paille du Jura.'],['v','Le gel','Pour le vin de glace, on presse des raisins gelés : l’eau reste prise en glace. C’est rare en France.']]],
+['Vendange','Une vendange patiente','Les vendangeurs reviennent plusieurs fois et ne prennent que les raisins prêts.','Les grains ne flétrissent pas tous au même rythme. Chaque passage dans la vigne s’appelle une trie. C’est un travail lent, toujours à la main pour la pourriture noble, et la récolte est minuscule.',
+ [['v','Nombre de passages','Deux ou trois certaines années, six ou plus d’autres fois. Les mauvaises années, certains domaines ne font pas de liquoreux.']]],
+['Presse','Le pressurage','Les grains flétris donnent lentement un peu de jus très sucré.','Il reste peu d’eau dans le raisin : le jus coule épais comme un sirop, et en petite quantité. Le dernier jus pressé est souvent le plus sucré.',
+ [['v','Le pressoir','Le pressoir vertical montré ici sert encore pour ces vins. Beaucoup de chais utilisent un pressoir pneumatique, tout en douceur.']]],
+['Cuve','Les levures s’arrêtent tôt','Les levures mangent une partie du sucre. Le reste demeure dans le vin et le rend doux.','Il y a tant de sucre que les levures s’épuisent avant la fin. Le vigneron les arrête ensuite pour de bon, par le froid, les sulfites et la filtration. Un sauternes garde souvent plus de 100 grammes de sucre par litre.',
+ [['v','Ajouter de l’alcool','Pour les vins doux naturels comme le banyuls, le rivesaltes ou le muscat de Frontignan, on ajoute de l’alcool de raisin pour arrêter les levures : c’est le mutage.'],['v','Plus ou moins doux','Le moment choisi pour l’arrêt fixe l’équilibre, du moelleux léger au grand liquoreux.']]],
+['Élevage','Un long repos','Le vin dort en barrique, souvent plus d’un an.','Les grands liquoreux passent souvent dix-huit mois ou plus en barrique. Le sucre se fond, et le vin devient plus complexe et plus doré.',
+ [['v','Barrique ou cuve','Le chêne apporte vanille et structure. La cuve garde un fruit frais et pur.'],['o','Élevage au contact de l’air','Certains vins doux naturels restent en fûts ou en bonbonnes de verre, parfois au soleil. Ils brunissent et prennent un goût de noix et de cacao.']]],
+['Bouteille','La mise en bouteille','On remplit, on bouche, on étiquette : le vin peut quitter la cave.','Le vin doit être parfaitement stable : si des levures se réveillaient en bouteille, il se remettrait à fermenter. C’est pourquoi on le filtre et on le protège en général avec des sulfites.',
+ [['v','Format','Les demi-bouteilles sont courantes, car un petit verre suffit souvent.'],CORK.fr]],
+['Verre','Le partage','On verse un petit verre, on trinque, on savoure.','Les liquoreux se servent vers 8 à 10 °C. Essayez-les avec un fromage bleu, un foie gras, une tarte aux fruits, ou tout seuls.',
+ [['v','Maintenant ou plus tard','Ils sont délicieux jeunes. Les plus grands s’améliorent pendant des décennies, car le sucre et l’acidité les protègent.']]]]},
+champ:{en:[
+['Grow','The grapes ripen','From spring to late summer, the sun turns green grapes golden and fills them with sugar.',VINE.en+' For sparkling wine the grapes must keep plenty of acidity.',
+ [['v','Grape varieties','Mainly Chardonnay, Pinot Noir and Meunier in Champagne. Each crémant region has its own, such as Chenin in the Loire or Pinot Blanc in Alsace.']]],
+['Pick','The harvest','The bunches are picked by hand, early, and kept whole.','The grapes are picked while their acidity is high and their sugar modest. For Champagne and crémant, whole bunches picked by hand are compulsory.',
+ [['o','Sorting','Damaged or unripe bunches can be removed before pressing.']]],
+['Press','Pressing','Whole bunches are pressed very gently to give clear, pale juice.','Even black grapes give a white juice, because the skins are left behind at once. The amount of juice is strictly limited, so that only the best is used.',
+ [['v','First or last juice','The first juice, the cuvée, is the finest. The next, the taille, is fruitier and used in smaller amounts.'],['v','Making it rosé','A little red wine can be added, or black grapes can soak for a few hours.']]],
+['Ferment','A first wine, without bubbles','Yeast turns the juice into a dry, sharp still wine.','The gas escapes, so this base wine does not sparkle yet. Each grape variety and vineyard is usually kept separate, ready for blending.',
+ [['v','Tank or barrel','Most houses use steel tanks. Some ferment in oak for a richer wine.'],['o','Malolactic fermentation','It softens the wine. Most houses do it, while a few block it to keep more edge.']]],
+['Blend','The blend','Several wines are mixed to create the style of the house.','The cellar master can combine dozens of wines from different grapes, villages and years. This is how a Champagne tastes the same year after year.',
+ [['o','Older wines','Reserve wines from past years add depth. A vintage Champagne has none: it comes from a single year.'],['v','One grape or several','A blanc de blancs is made only from white grapes, a blanc de noirs only from black ones.']]],
+['Bubbles','The bubbles are born','Sugar and yeast are added, and the bottle is closed. This time the gas is trapped.','The yeast eats the added sugar and makes a second fermentation inside the bottle. The gas cannot escape, so it dissolves into the wine as bubbles. The spent yeast forms a deposit that gives notes of bread and brioche.',
+ [['v','How long','At least 12 months on the lees for Champagne and 9 for crémant. Vintage Champagne is sold after at least three years, and great bottles wait far longer.']]],
+['Turn','Riddling','The bottle is turned and tipped, little by little, until the deposit slides into the neck.','This is remuage. Each small turn loosens the deposit, and the slope leads it down to the cap.',
+ [['v','By hand or by machine','By hand, on a wooden rack, it takes several weeks. A machine called a gyropalette does it in a few days and is now the most common way.']]],
+['Open','Disgorging','The neck is frozen, the cap comes off, and the pressure shoots the deposit out.','The deposit is caught in a small plug of ice and flies out. The bottle is topped up, usually with a little wine and sugar, called the dosage. It then gets its cork and wire cage.',
+ [['v','How much sugar','It sets the style: brut has less than 12 grams per litre, demi-sec between 32 and 50.'],['o','No added sugar','Brut nature has none added, and less than 3 grams per litre in all.'],['v','Without freezing','A skilled hand can open the bottle and let only the deposit escape: this is called “à la volée”.']]],
+['Enjoy','Time to share','Open it gently, clink and enjoy the bubbles.','Sparkling wine is best around 8 to 10 °C. Ease the cork out with a sigh rather than a bang, to keep the bubbles in the wine.',
+ [['v','Which glass','A tulip-shaped glass shows the aromas better than a narrow flute or a wide coupe.'],['v','Now or later','Most bottles are ready when they are sold. Vintage Champagnes can wait for years.']]]],
+fr:[
+['Vigne','Le raisin mûrit','Du printemps à la fin de l’été, le soleil dore les grains verts et les remplit de sucre.',VINE.fr+' Pour un vin effervescent, le raisin doit garder beaucoup d’acidité.',
+ [['v','Cépages','Surtout chardonnay, pinot noir et meunier en Champagne. Chaque région de crémant a les siens, comme le chenin en Loire ou le pinot blanc en Alsace.']]],
+['Récolte','La vendange','Les grappes sont cueillies à la main, tôt, et gardées entières.','On vendange quand l’acidité est haute et le sucre modéré. Pour le champagne et le crémant, la cueillette à la main en grappes entières est obligatoire.',
+ [['o','Tri','On peut écarter les grappes abîmées ou pas assez mûres avant le pressoir.']]],
+['Presse','Le pressurage','Les grappes entières sont pressées tout en douceur pour un jus clair et pâle.','Même les raisins noirs donnent un jus blanc, car les peaux sont écartées aussitôt. La quantité de jus est strictement limitée, pour ne garder que le meilleur.',
+ [['v','Premier ou dernier jus','Le premier jus, la cuvée, est le plus fin. Le suivant, la taille, est plus fruité et s’utilise en plus petite quantité.'],['v','Pour un rosé','On peut ajouter un peu de vin rouge, ou laisser macérer des raisins noirs quelques heures.']]],
+['Cuve','Un premier vin, sans bulles','Les levures transforment le jus en un vin tranquille, sec et vif.','Le gaz s’échappe : ce vin de base ne pétille pas encore. Chaque cépage et chaque terroir est en général gardé à part, en vue de l’assemblage.',
+ [['v','Cuve ou fût','La plupart des maisons utilisent des cuves en inox. Certaines vinifient sous bois, pour un vin plus riche.'],['o','Fermentation malolactique','Elle assouplit le vin. La plupart des maisons la font, quelques-unes la bloquent pour garder plus de vivacité.']]],
+['Mélange','L’assemblage','On marie plusieurs vins pour créer le style de la maison.','Le chef de cave peut réunir des dizaines de vins, de cépages, de villages et d’années différents. C’est ainsi qu’un champagne garde le même goût d’une année à l’autre.',
+ [['o','Vins plus âgés','Les vins de réserve, des années passées, apportent de la profondeur. Un millésimé n’en contient pas : il vient d’une seule année.'],['v','Un ou plusieurs cépages','Un blanc de blancs ne vient que de raisins blancs, un blanc de noirs que de raisins noirs.']]],
+['Bulles','La naissance des bulles','On ajoute du sucre et des levures, puis on ferme la bouteille. Cette fois, le gaz est prisonnier.','Les levures mangent le sucre ajouté : c’est une seconde fermentation, dans la bouteille même. Le gaz ne peut pas sortir, il se dissout dans le vin et donne les bulles. Les levures mortes forment un dépôt qui apporte des notes de pain et de brioche.',
+ [['v','Durée','Au moins 12 mois sur lies pour le champagne et 9 pour le crémant. Un champagne millésimé est vendu après trois ans au minimum, et les grandes bouteilles attendent bien plus.']]],
+['Remuage','Le remuage','On tourne et on incline la bouteille, peu à peu, jusqu’à ce que le dépôt glisse dans le goulot.','Chaque petit tour décolle le dépôt, et la pente le conduit jusqu’à la capsule.',
+ [['v','À la main ou à la machine','À la main, sur un pupitre en bois, il faut plusieurs semaines. Une machine, la gyropalette, le fait en quelques jours ; c’est aujourd’hui la méthode la plus courante.']]],
+['Dépôt','Le dégorgement','On gèle le goulot, on retire la capsule, et la pression chasse le dépôt.','Le dépôt est pris dans un petit glaçon qui saute. On complète la bouteille, en général avec un peu de vin et de sucre : c’est le dosage. Elle reçoit ensuite son bouchon et son muselet.',
+ [['v','Quantité de sucre','Elle fixe le style : un brut a moins de 12 grammes par litre, un demi-sec entre 32 et 50.'],['o','Sans sucre ajouté','Un brut nature n’en reçoit pas, et contient moins de 3 grammes par litre en tout.'],['v','Sans glace','Une main experte peut ouvrir la bouteille et ne laisser partir que le dépôt : c’est le dégorgement à la volée.']]],
+['Verre','Le partage','On ouvre doucement, on trinque, on savoure les bulles.','Un effervescent se sert vers 8 à 10 °C. Faites sortir le bouchon dans un soupir plutôt que dans un « pop », pour garder les bulles dans le vin.',
+ [['v','Quel verre','Un verre en forme de tulipe révèle mieux les arômes qu’une flûte étroite ou une coupe large.'],['v','Maintenant ou plus tard','La plupart des bouteilles sont prêtes à la vente. Les champagnes millésimés peuvent attendre des années.']]]]},
+anc:{en:[
+['Grow','The grapes ripen','From spring to late summer, the sun turns green grapes golden and fills them with sugar.',VINE.en+' With this method, all the sugar needed for the bubbles comes from the grapes.',
+ [['v','Grape varieties','Mauzac in Limoux and Gaillac, Muscat in Die. Gamay and Poulsard give the rosé of Bugey-Cerdon.']]],
+['Pick','The harvest','The grapes are picked ripe, with enough sugar to make the bubbles.','No sugar will be added later. The grapes must hold enough to make both the alcohol and the bubbles, and often to leave a little sweetness.',
+ [['v','By hand or by machine','It depends on the region and its rules. Picking by hand keeps the bunches whole.'],['o','Sorting','Only healthy grapes are kept, as little is done to correct the wine later.']]],
+['Press','Pressing','The grapes are pressed and only the juice is kept.','The juice is left to settle so that it is very clear. With less yeast and fewer nutrients in it, fermentation will be slower and easier to control.',
+ [['v','Making it rosé','Black grapes can be pressed directly or left to soak for a few hours, as in Bugey-Cerdon.']]],
+['Ferment','A fermentation cut short','Yeast eats part of the sugar. Then the cold slows it down.','The fermentation starts slowly in a cold tank. The winemaker holds it back so that some natural sugar is left for the next step.',
+ [['v','How it is slowed','By cooling the wine, and sometimes also by filtering out part of the yeast.']]],
+['Bottle','Bottled halfway','The wine is bottled while there is still sugar and yeast in it, then capped.','This is the secret of the method: there is only one fermentation, begun in the tank and finished in the bottle. Nothing is added.',
+ [['v','The right moment','Bottled too early, the pressure may be too strong. Too late, and the wine will hardly sparkle.']]],
+['Bubbles','The bubbles are born','The yeast goes on eating the sugar. The gas is trapped and becomes bubbles.','The fermentation ends quietly in the closed bottle. It often stops by itself in the cold, leaving a lightly sweet wine that is low in alcohol: about 7 to 8% for a Clairette de Die or a Cerdon.',
+ [['v','The deposit','It can be left in the bottle, which gives a slightly cloudy “pét-nat”.'],['o','Removing the deposit','The bottles can be disgorged, or emptied under pressure, filtered and refilled, as for Clairette de Die.']]],
+['Enjoy','Time to share','Serve it well chilled, clink and enjoy.','These light, fruity wines are best around 6 to 8 °C. They are made to be drunk young.',
+ [['v','Clear or cloudy','If there is a deposit, keep the bottle upright and pour gently, or turn it softly to mix everything. It is harmless.']]]],
+fr:[
+['Vigne','Le raisin mûrit','Du printemps à la fin de l’été, le soleil dore les grains verts et les remplit de sucre.',VINE.fr+' Avec cette méthode, tout le sucre nécessaire aux bulles vient du raisin.',
+ [['v','Cépages','Mauzac à Limoux et à Gaillac, muscat à Die. Le gamay et le poulsard donnent le rosé du Bugey-Cerdon.']]],
+['Vendange','La vendange','Le raisin est cueilli mûr, avec assez de sucre pour faire les bulles.','On n’ajoutera pas de sucre ensuite. Le raisin doit en contenir assez pour l’alcool et pour les bulles, et souvent pour laisser un peu de douceur.',
+ [['v','À la main ou à la machine','Cela dépend de la région et de ses règles. La main garde les grappes entières.'],['o','Tri','On ne garde que des raisins sains, car on corrige très peu le vin par la suite.']]],
+['Presse','Le pressurage','On presse le raisin et on ne garde que le jus.','On laisse le jus se reposer pour qu’il soit très clair. Avec moins de levures et de nutriments, la fermentation sera plus lente et plus facile à maîtriser.',
+ [['v','Pour un rosé','On peut presser directement des raisins noirs ou les laisser macérer quelques heures, comme au Bugey-Cerdon.']]],
+['Cuve','Une fermentation écourtée','Les levures mangent une partie du sucre. Puis le froid les ralentit.','La fermentation démarre lentement, dans une cuve froide. Le vigneron la retient pour qu’il reste du sucre naturel pour l’étape suivante.',
+ [['v','Comment la ralentir','En refroidissant le vin, et parfois aussi en filtrant une partie des levures.']]],
+['Bouteille','En bouteille à mi-chemin','Le vin est mis en bouteille alors qu’il contient encore du sucre et des levures, puis capsulé.','C’est le secret de la méthode : il n’y a qu’une seule fermentation, commencée en cuve et terminée en bouteille. On n’ajoute rien.',
+ [['v','Le bon moment','Trop tôt, la pression risque d’être trop forte. Trop tard, le vin pétillera à peine.']]],
+['Bulles','La naissance des bulles','Les levures continuent de manger le sucre. Le gaz est prisonnier et devient bulles.','La fermentation se termine doucement dans la bouteille fermée. Elle s’arrête souvent d’elle-même au froid et laisse un vin légèrement doux et peu alcoolisé : environ 7 à 8 % pour une clairette de Die ou un cerdon.',
+ [['v','Le dépôt','On peut le laisser dans la bouteille : c’est le « pét-nat », légèrement trouble.'],['o','Retirer le dépôt','On peut dégorger les bouteilles, ou les vider sous pression, filtrer le vin et les remplir à nouveau, comme pour la clairette de Die.']]],
+['Verre','Le partage','On le sert bien frais, on trinque, on savoure.','Ces vins légers et fruités se servent vers 6 à 8 °C. Ils sont faits pour être bus jeunes.',
+ [['v','Clair ou trouble','S’il y a un dépôt, gardez la bouteille debout et versez doucement, ou retournez-la délicatement pour tout mélanger. Il est sans danger.']]]]},
+charmat:{en:[
+['Grow','The grapes ripen','From spring to late summer, the sun turns green grapes golden and fills them with sugar.',VINE.en+' This method suits grapes with a strong scent of fruit or flowers.',
+ [['v','Grape varieties','Muscat is a classic choice, and Glera is the grape of Prosecco in Italy.']]],
+['Pick','The harvest','The grapes are picked fresh, to keep their fruity scent.','The whole method aims to keep the aroma of the grape, so the harvest is quick and the grapes are kept cool.',
+ [HAND.en]],
+['Press','Pressing','The grapes are pressed and only the juice is kept.','As for a white wine, the skins are set aside at once. The juice is then left to settle and become clear.',
+ [['v','Making it rosé','Black grapes can be pressed directly or left to soak for a few hours.']]],
+['Ferment','A first wine, without bubbles','Yeast turns the juice into a fresh, fruity still wine.','The gas escapes, so the wine does not sparkle yet. It is fermented cool to protect its aromas.',
+ [['v','Blending','Wines from several grapes or vineyards can be combined before the next step.']]],
+['Bubbles','The bubbles are born in a tank','Sugar and yeast are added in a closed tank. The gas is trapped and the pressure rises.','A second fermentation takes place in one large, sealed tank instead of in each bottle. It is also called the Charmat method. It is quicker and costs less, but is not allowed for Champagne or crémant.',
+ [['v','How long','A few weeks keep the wine fruity. Several months on the lees make it creamier.'],['v','Simply adding gas','The cheapest sparkling wines have no second fermentation: gas is added, as in lemonade, and the label must say so.']]],
+['Bottle','Bottling under pressure','The wine is filtered and bottled without losing its bubbles.','The wine is chilled, and the deposit is filtered out for the whole tank at once. The bottles are filled under pressure so that the gas stays in the wine.',
+ [['v','How much sugar','A little wine and sugar can be added to set the style, from brut to demi-sec.']]],
+['Enjoy','Time to share','Serve it well chilled, clink and enjoy the bubbles.','These wines are best around 6 to 8 °C, and young, while their fruit and flowers are at their brightest.',
+ [['v','On its own or mixed','They are lovely as an aperitif, and also work well in cocktails.']]]],
+fr:[
+['Vigne','Le raisin mûrit','Du printemps à la fin de l’été, le soleil dore les grains verts et les remplit de sucre.',VINE.fr+' Cette méthode convient aux raisins très parfumés, aux notes de fruits ou de fleurs.',
+ [['v','Cépages','Le muscat est un grand classique, et le glera est le raisin du prosecco, en Italie.']]],
+['Vendange','La vendange','Le raisin est cueilli frais, pour garder son parfum fruité.','Toute la méthode vise à garder l’arôme du raisin : la vendange est rapide et le raisin reste au frais.',
+ [HAND.fr]],
+['Presse','Le pressurage','On presse le raisin et on ne garde que le jus.','Comme pour un vin blanc, les peaux sont écartées aussitôt. On laisse ensuite le jus se reposer et s’éclaircir.',
+ [['v','Pour un rosé','On peut presser directement des raisins noirs ou les laisser macérer quelques heures.']]],
+['Cuve','Un premier vin, sans bulles','Les levures transforment le jus en un vin tranquille, frais et fruité.','Le gaz s’échappe : le vin ne pétille pas encore. Il fermente au frais pour protéger ses arômes.',
+ [['v','Assemblage','On peut réunir des vins de plusieurs cépages ou terroirs avant l’étape suivante.']]],
+['Bulles','Les bulles naissent en cuve','On ajoute du sucre et des levures dans une cuve fermée. Le gaz est prisonnier et la pression monte.','La seconde fermentation se fait dans une seule grande cuve close, au lieu de chaque bouteille. On parle aussi de méthode Charmat. Elle est plus rapide et moins chère, mais interdite pour le champagne et le crémant.',
+ [['v','Durée','Quelques semaines gardent un vin fruité. Plusieurs mois sur lies le rendent plus crémeux.'],['v','Ajouter simplement du gaz','Les mousseux les moins chers n’ont pas de seconde fermentation : on y ajoute du gaz, comme dans une limonade, et l’étiquette doit le dire.']]],
+['Bouteille','La mise sous pression','Le vin est filtré et mis en bouteille sans perdre ses bulles.','On refroidit le vin et on filtre le dépôt de toute la cuve en une fois. Les bouteilles sont remplies sous pression pour que le gaz reste dans le vin.',
+ [['v','Quantité de sucre','On peut ajouter un peu de vin et de sucre pour fixer le style, du brut au demi-sec.']]],
+['Verre','Le partage','On le sert bien frais, on trinque, on savoure les bulles.','Ces vins se servent vers 6 à 8 °C, et jeunes, quand le fruit et les fleurs sont les plus éclatants.',
+ [['v','Seul ou en cocktail','Ils sont délicieux à l’apéritif, et se marient bien aux cocktails.']]]]}
+};
+TXT.red={};['en','fr'].forEach(l=>TXT.red[l]=TX[l].s.map((x,i)=>[...x,...MORE[l][i]]));
+const NAMES={en:{red:'Red',white:'White',rose:'Rosé',sweet:'Sweet',champ:'Champagne & crémant',anc:'Ancestral method',charmat:'Tank method'},
+ fr:{red:'Rouge',white:'Blanc',rose:'Rosé',sweet:'Liquoreux',champ:'Champagne et crémant',anc:'Méthode ancestrale',charmat:'Cuve close'}};
+let lang='en', film='red';
+
+/* ---------- helpers ---------- */
+let DUR,N,START,TOTAL,S;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez=x=>x*x*(3-2*x);
+const pr=(s,a,b)=>ez(cl((s-a)/(b-a)));      // eased progress of s between a and b
+const ln=(s,a,b)=>cl((s-a)/(b-a));
+const mix=(a,b,p)=>a+(b-a)*p;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const col=(a,b,p)=>{a=hex(a);b=hex(b);return'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],p)))+')'};
+const $=id=>document.getElementById(id);
+const A=(id,o)=>{const e=typeof id==='string'?$(id):id;for(const k in o)e.setAttribute(k,o[k])};
+const T=(id,x,y,r=0,sx=1,sy=sx)=>A(id,{transform:`translate(${x} ${y}) rotate(${r}) scale(${sx} ${sy})`});
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const C={grape:'#5a2142',green:'#a9bf55',leaf:'#6f8b1e',leaf2:'#86a233',wood:'#b98a52',wood2:'#8a6238',steel:'#b9c0bd',steel2:'#8d9693',wine:'#6c151d',juice:'#c9607a',gold:'#dba92f',ink:'#2b2018',skin:'#e2b48c',cream:'#fbf6e9'};
+
+const BER=[];[4,5,4,3,2,1].forEach((n,r)=>{for(let i=0;i<n;i++)BER.push([(i-(n-1)/2)*15,16+r*13])});
+const bunch=(id,fill=P.grape)=>`<g id="${id}"><path d="M0 -4V14" stroke="${C.wood2}" stroke-width="4" stroke-linecap="round"/>${BER.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${fill}" stroke="#fff" stroke-opacity=".22"/>`).join('')}</g>`;
+const leaf=(id,f)=>`<g id="${id}"><path d="M0 0C-6-4-22-4-24-16-16-16-20-30-12-34-8-28-4-38 0-44 4-38 8-28 12-34 20-30 16-16 24-16 22-4 6-4 0 0Z" fill="${f}"/></g>`;
+const LV=[[250,-50],[285,20],[318,-15],[372,30],[405,-30],[440,10],[515,-15],[548,35],[582,-25],[640,15],[672,-20],[705,45]];
+const vine=(p,bx,W=256,g=P.grape,au=0)=>`<path d="M236 440V${W-31}M724 440V${W-31}" stroke="${C.wood2}" stroke-width="9" stroke-linecap="round"/><path d="M236 ${W}H724" stroke="#a89a78" stroke-width="3"/>
+ <path d="M480 442C${472} ${mix(440,W+44,.4)} 492 ${mix(440,W+44,.7)} 480 ${W+44} 476 ${W+14} 440 ${W+2} 380 ${W+1}H262M480 ${W+44}C486 ${W+12} 520 ${W+2} 580 ${W+1}H700" fill="none" stroke="${C.wood2}" stroke-width="13" stroke-linecap="round"/>
+ ${LV.map((l,i)=>leaf(p+'l'+i,au?(i%2?'#c9772a':'#d9a13a'):i%2?C.leaf:C.leaf2)).join('')}${bx.map((x,i)=>bunch(p+'b'+i,g)).join('')}`;
+const hills=`<path d="M0 360Q180 270 420 340T960 300V540H0Z" fill="#dfe0b4"/><path d="M0 400Q260 340 520 390T960 370V540H0Z" fill="#cdd394"/>`;
+const out=`<rect width="961" height="540" fill="#f6f0dc"/>${hills}<rect y="440" width="961" height="100" fill="#b7bf72"/>`;
+const room=(w,f)=>`<rect width="961" height="540" fill="${w}"/><rect y="440" width="961" height="100" fill="${f}"/>`;
+/* person: origin at the feet; arms are drawn by arm() */
+const person=(id,shirt,hat,back='')=>`<g id="${id}"><path id="${id}L" stroke="#4b4038" stroke-width="13" stroke-linecap="round" fill="none"/>${back}
+ <rect x="-21" y="-114" width="42" height="70" rx="19" fill="${shirt}"/><circle cy="-134" r="18" fill="${C.skin}"/>
+ ${hat?`<path d="M-31-141H31" stroke="${C.gold}" stroke-width="7" stroke-linecap="round"/><path d="M-17-142C-17-164 17-164 17-142Z" fill="${C.gold}"/>`:`<path d="M-18-136C-20-160 20-160 18-136 8-146-6-146-18-136Z" fill="${C.wood2}"/>`}</g>`;
+const legs=(id,sw)=>A(id+'L',{d:`M-8-50L${-8+sw}-6M8-50L${8-sw}-6`});
+const arm=(id,x1,y1,x2,y2,b=14)=>A(id,{d:`M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2+b} ${x2} ${y2}`});
+const armEl=(id,shirt)=>`<path id="${id}" fill="none" stroke="${shirt}" stroke-width="11" stroke-linecap="round"/><circle id="${id}h" r="7" fill="${C.skin}"/>`;
+const reach=(id,x1,y1,x2,y2,b)=>{arm(id,x1,y1,x2,y2,b);A(id+'h',{cx:x2,cy:y2})};
+const BOT='M-20 0V-85C-20-106-8-106-8-122V-150H8V-122C8-106 20-106 20-85V0Z';
+
+/* ---------- scenes: [static svg, update(seconds)] ---------- */
+const K={}; let P={}; // K: scene makers, P: colours and options of the current film
+const B1=[345,480,612], tilt=(p,g,y=262)=>LV.forEach((l,i)=>T(p+'l'+i,l[0],y,l[1],g(i)));
+/* ---------- films: colours and scene order ---------- */
+const pale={yeast:'#b5651d',cloudy:'#cdbb82'};
+const FILMS={
+red:{sug:[220,2],hash:'rouge',mk:['sq','#6c151d'],accent:'#7a1220',grape:C.grape,must:C.juice,press:C.wine,skins:1,f0:'#d98a9a',f1:C.wine,wine:C.wine,age0:'#8e1c3f',yeast:C.gold,sea:'SUANS',
+ s:[['grow',12],['pick',9],['crush',8],['ferment',10],['press',8],['age',9],['bottle',9.5],['enjoy',9]]},
+white:{sug:[204,2],hash:'blanc',mk:['sq','#b3d572'],accent:'#5f7a16',...pale,grape:'#c9bd4e',press:'#e8da86',f0:'#ecdf9c',f1:'#e8d25c',wine:'#e8d25c',age0:'#ecdf9c',sea:'ANSU',
+ s:[['grow',12],['pick',9],['press',8],['settle',9],['ferment',10],['age',9],['bottle',9.5],['enjoy',9]]},
+rose:{sug:[212,2],hash:'rose',mk:['sq','#f0a7ae'],accent:'#b44a60',...pale,grape:C.grape,must:'#f3e0c6',press:'#f2aeb0',f0:'#f2aeb0',f1:'#ee9ca6',wine:'#ee9ca6',age0:'#f2aeb0',vat:1,sea:'ANS',glass:'#f0a7ae',
+ s:[['grow',12],['pick',9],['crush',8],['soak',8.5],['press',8],['ferment',10],['age',8],['bottle',9.5],['enjoy',9]]},
+sweet:{sug:[360,125],hash:'liquoreux',mk:['sq','#e8c72b'],accent:'#8f6206',...pale,yeast:'#8a4a12',grape:'#d3bb4a',pick:'#94603a',press:'#e8b84a',f0:'#ecc566',f1:'#e2a52e',wine:'#dd9d24',age0:'#e8b84a',left:.45,autumn:1,sea:'NSUANSU',glass:'#e2ab3c',
+ s:[['grow',12],['rot',10],['pick',9],['press',8],['ferment',9],['age',9.5],['bottle',9.5],['enjoy',9]]},
+champ:{sug:[178,2],hash:'champagne',mk:['ro','#b3d572'],accent:'#7d6212',...pale,grape:'#c9bd4e',press:'#ecdf9c',f0:'#ecdf9c',f1:'#ead988',wine:'#ead674',bub:1,
+ s:[['grow',12],['pick',9],['press',8],['ferment',10],['blend',8.5],['second',10.5],['riddle',9.5],['disgorge',10.5],['enjoy',9]]},
+anc:{sug:[190,100],hash:'ancestrale',mk:['ro','#b3d572'],accent:'#7d6212',...pale,grape:'#c9bd4e',press:'#ecdf9c',f0:'#ecdf9c',f1:'#ead988',wine:'#ead674',left:.45,cap:1,quick:1,bub:1,
+ s:[['grow',12],['pick',9],['press',8],['ferment',9],['bottle',9.5],['second',10],['enjoy',9]]},
+charmat:{sug:[178,2],hash:'cuve-close',mk:['ro','#b3d572'],accent:'#7d6212',...pale,grape:'#c9bd4e',press:'#ecdf9c',f0:'#ecdf9c',f1:'#ead988',wine:'#ead674',bub:1,
+ s:[['grow',12],['pick',9],['press',8],['ferment',10],['tank',10],['bottle',9.5],['enjoy',9]]}};
+const rnd=(i,k=1)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)}; // steady scatter
+/* seasons seen through a round window: S spring, U summer, A autumn, N winter */
+const SEA={S:['#cfe4e6','#9bbf4a','#a9c05e',1],U:['#bfe0ea','#5f8a24','#8fae44',1],A:['#ecd9b4','#c9772a','#c2a75a',1],N:['#d5dbe0','#c9772a','#ffffff',0]};
+const WIN=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k}) translate(-665 -188)"><clipPath id="wc"><circle cx="665" cy="188" r="76"/></clipPath><circle cx="665" cy="188" r="88" fill="${C.wood2}"/><g clip-path="url(#wc)"><rect id="wsky" x="580" y="100" width="170" height="180"/><g id="snow" fill="#fff">${rep(14,i=>`<circle cx="${594+i*41%146}" cy="${i*53%150}" r="4"/>`)}</g><path id="wgr" d="M580 238Q665 218 750 238V280H580Z"/>
+ <path d="M665 240V172M665 200L644 176M665 192L686 168" stroke="${C.wood2}" stroke-width="7" stroke-linecap="round"/><g id="wt"><circle cx="642" cy="172" r="22"/><circle cx="688" cy="170" r="22"/><circle cx="665" cy="150" r="27"/></g></g></g>`;
+const winUpd=(s,a,b,seq)=>{const n=seq.length-1,q=cl((s-a)/(b-a)*n,0,n-.001),k=Math.floor(q),f=ez(cl((q-k-.45)/.55)),u=SEA[seq[k]],v=SEA[seq[k+1]];
+ A('wsky',{fill:col(u[0],v[0],f)});A('wgr',{fill:col(u[2],v[2],f)});A('wt',{fill:col(u[1],v[1],f),opacity:mix(u[3],v[3],f)});
+ A('snow',{opacity:mix(1-u[3],1-v[3],f),transform:`translate(0 ${100+Math.sin(s)*4+(s*14%20)})`})};
+const cellar=()=>room('#dcc9a8','#b99c70')+`<path d="M120 440V250A360 230 0 0 1 840 250V440" fill="#e8d9bb"/>`;
+const yeastPath=m=>`M0 0L11-${m}A13 13 0 1 0 11 ${m}Z`;
+const yeast=(id)=>`<g id="${id}"><path id="${id}m" fill="${P.yeast}"/><circle cx="1" cy="-7" r="2" fill="${C.ink}"/></g>`;
+const cube=id=>`<rect id="${id}" x="-7" y="-7" width="14" height="14" rx="2" fill="#fff" stroke="#a8976a" stroke-width="1.2"/>`;
+
+/* year scale under a scene */
+const MX=180,MW=50;
+const year=y=>`<rect x="${MX}" y="458" width="600" height="8" rx="4" fill="#f6f0dc"/><rect id="${y}p" x="${MX}" y="458" height="8" rx="4" fill="${P.accent}"/>
+ ${rep(12,i=>`<text id="${y}i${i}" data-m="${i}" x="${MX+MW*(i+.5)}" y="497" text-anchor="middle" style="font-size:20px"></text>`)}
+ <g id="${y}c"><rect x="-63" y="-15" width="126" height="30" rx="15" fill="${P.accent}"/><text id="${y}n" y="7" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#fff"></text></g>`;
+const yearUpd=(y,m)=>{const x=MX+m*MW,k=Math.floor(m);A(y+'c',{transform:`translate(${cl(x,232,728)} 462)`});A(y+'p',{width:x-MX});
+ if($(y+'n').textContent!==TX[lang].m[k])$(y+'n').textContent=TX[lang].m[k];
+ for(let q=0;q<12;q++)A(y+'i'+q,{'font-weight':q===k?700:400,opacity:q<=k?1:.6})};
+
+/* fermentation tank. o.skins: skins floating; o.left: share of sugar kept; o.closed: pressure tank */
+const SUG=[[420,300],[470,350],[520,290],[440,380],[545,350],[490,265],[410,345],[530,385],[455,310],[505,325],[425,262],[555,300]];
+const YS=[0,1,2,3].map(y=>[[390+y*55,400],...[0,1,2].map(k=>SUG[(y*4+k*5)%12])]);
+const ferm=(p,o)=>{const L=o.left||0,TE=L?6:8.6,wall=o.closed?26:16;return[room('#efe3cc','#d3bd96')
+ +`<path d="M400 420L388 440M566 420L578 440" stroke="${C.steel2}" stroke-width="12" stroke-linecap="round"/><rect x="470" y="96" width="26" height="42" fill="${C.steel2}"/>
+ ${o.closed?`<path d="M452 96H514" stroke="${P.accent}" stroke-width="12" stroke-linecap="round"/>`:''}
+ <rect x="${382-wall}" y="${146-wall}" width="${202+wall*2}" height="${262+wall*2-4}" rx="${10+wall}" fill="${o.closed?C.steel2:C.steel}"/>
+ ${o.closed?rep(5,i=>`<circle cx="369" cy="${175+i*50}" r="5" fill="${C.steel}"/><circle cx="597" cy="${175+i*50}" r="5" fill="${C.steel}"/>`):''}
+ <clipPath id="${p}c"><rect x="382" y="146" width="202" height="262" rx="16"/></clipPath>
+ <g clip-path="url(#${p}c)"><rect x="382" y="146" width="202" height="262" fill="#f8f3e4"/><rect id="${p}l" x="382" y="${o.skins?212:206}" width="202" height="210"/>
+ ${SUG.map((_,i)=>cube(p+'s'+i)).join('')}
+ ${rep(o.closed?34:16,i=>`<circle id="${p}b${i}" fill="#fff" fill-opacity="${o.skins?.55:.8}"/>`)}
+ ${o.skins?`<g id="${p}k">${rep(3,r=>rep(14,i=>`<circle cx="${388+i*15+(r%2)*7}" cy="${200+r*11}" r="9" fill="${P.grape}" stroke="#fff" stroke-opacity=".18"/>`))}</g>`:''}</g>
+ ${rep(4,i=>yeast(p+'y'+i))}${rep(4,i=>`<circle id="${p}f${i}" fill="none" stroke="${C.steel2}" stroke-width="3"/>`)}
+ ${o.skins?`<path d="M300 208H392" stroke="${C.ink}" stroke-width="2"/><text data-t="skins" x="292" y="215" text-anchor="end"></text>`:''}
+ <path transform="translate(312 320)" d="M0 0L11-7A13 13 0 1 0 11 7Z" fill="${P.yeast}"/><text data-t="yeast" x="292" y="327" text-anchor="end"></text>
+ `+(o.closed?`<circle cx="712" cy="270" r="58" fill="${C.cream}" stroke="${C.steel2}" stroke-width="8"/>${rep(7,i=>`<path d="M0-48V-38" transform="translate(712 270) rotate(${-120+i*40})" stroke="${C.ink}" stroke-width="3"/>`)}<path id="${p}n" d="M0 8V-36" stroke="${P.accent}" stroke-width="6" stroke-linecap="round"/><circle cx="712" cy="270" r="7" fill="${C.ink}"/><path d="M610 270H650" stroke="${C.steel2}" stroke-width="10"/><text data-t="pressure" x="712" y="362" text-anchor="middle"></text>`
+ :`<rect x="660" y="180" width="34" height="200" rx="8" fill="#fbf6e9"/><rect id="${p}S" x="660" width="34" rx="8" fill="#fff" stroke="${C.steel2}" stroke-width="2"/><rect x="745" y="180" width="34" height="200" rx="8" fill="#fbf6e9"/><rect id="${p}A" x="745" width="34" rx="8" fill="${P.accent}"/>
+ <text id="${p}gv" x="677" y="146" text-anchor="middle" style="font-size:27px;font-weight:700"></text><text x="677" y="169" text-anchor="middle" style="font-size:20px">g/L</text><text id="${p}av" x="762" y="146" text-anchor="middle" style="font-size:27px;font-weight:700"></text><text x="762" y="169" text-anchor="middle" style="font-size:20px">% vol</text>
+ <text data-t="sugar" x="677" y="410" text-anchor="middle"></text><text data-t="alcohol" x="762" y="410" text-anchor="middle"></text>`),
+ s=>{const g=ln(s,1.2,TE),quiet=L?pr(s,TE-.4,TE+.6):pr(s,8.8,10);
+  A(p+'l',{fill:col(o.f0,o.f1,pr(s,1.2,8.4))});if(o.skins)A(p+'k',{transform:`translate(0 ${Math.sin(s*2)*2.5})`});
+  if(o.closed)A(p+'n',{transform:`translate(712 270) rotate(${mix(-118,95,pr(s,1.5,8.6))+Math.sin(s*9)*1.5})`});
+  else{const g0=P.sug[0],sg=mix(g0,P.sug[1],g),al=(g0-sg)/16.8; // about 16.8 g of sugar per litre make 1 % of alcohol
+   $(p+'gv').textContent=Math.round(sg);$(p+'av').textContent=al.toFixed(1).replace('.',lang==='fr'?',':'.');
+   const h1=Math.max(3,180*sg/g0),h2=Math.max(3,180*al/15);A(p+'S',{y:380-h1,height:h1});A(p+'A',{y:380-h2,height:h2})}
+  const eaten={};
+  YS.forEach((Q,y)=>{const t0=1.2+y*.35,leg=2.2;let q=cl((s-t0)/leg,0,L?1.999:2.999),k=Math.floor(q),f=ez(cl((q-k)*1.25));
+   const a=Q[k],b=Q[k+1],sl=L?quiet:0,x=mix(mix(a[0],b[0],f),410+y*48,sl),yy=mix(mix(a[1],b[1],f)+Math.sin(s*3+y)*2,394,sl),m=mix(5+4*Math.sin(s*12+y),.6,sl);
+   T(p+'y'+y,x,yy,0,b[0]<a[0]?-1:1,1);A(p+'y'+y+'m',{d:yeastPath(m)});
+   for(let j=0;j<(L?2:3);j++)eaten[(y*4+j*5)%12]=t0+leg*(j+.76)});
+  SUG.forEach((c,i)=>T(p+'s'+i,c[0],c[1],Math.sin(s+i)*12,i in eaten?1-ln(s,eaten[i]-.1,eaten[i]+.1):L?1:1-ln(s,5+i*.2,5.3+i*.2)));
+  const nb=o.closed?34:16;
+  for(let i=0;i<nb;i++){const q=(s*(o.closed?.3:.55)+rnd(i,7))%1;A(p+'b'+i,{cx:392+rnd(i,8)*184+Math.sin(q*9+i)*4,cy:mix(405,o.skins?232:210,q),r:3+i%4,opacity:o.closed?pr(s,1.5+i*.18,2.3+i*.18):pr(s,1.5,2.6)*(1-quiet)})}
+  for(let i=0;i<4;i++){const q=(s*.5+i/4)%1;A(p+'f'+i,{cx:483+Math.sin(q*6+i)*9,cy:mix(92,40,q),r:4+q*7,opacity:o.closed?0:pr(s,2,3)*(1-q)*(1-quiet)})}
+ }]};
+K.ferment=()=>ferm('f',{skins:P.skins,left:P.left,f0:P.f0,f1:P.f1});
+K.tank=()=>ferm('x',{closed:1,f0:P.f1,f1:P.wine});
+
+/* settling: the solids sink, the clear juice is drawn off */
+K.settle=()=>[room('#efe3cc','#d3bd96')
+ +`<path d="M352 420L340 440M518 420L530 440" stroke="${C.steel2}" stroke-width="12" stroke-linecap="round"/><rect x="320" y="124" width="230" height="300" rx="26" fill="${C.steel}"/><path d="M546 344H606" stroke="${C.steel2}" stroke-width="16" stroke-linecap="round"/><path d="M572 322V344M560 320H584" stroke="${P.accent}" stroke-width="8" stroke-linecap="round"/>
+ <clipPath id="stc"><rect x="336" y="140" width="198" height="268" rx="16"/></clipPath><g clip-path="url(#stc)"><rect x="336" y="140" width="198" height="268" fill="#f8f3e4"/><rect id="stl" x="336" width="198" height="280"/>
+ ${rep(70,i=>`<circle id="sp${i}" r="${4+i%3*1.5}" fill="${['#8d7a45','#a08c50','#75683c'][i%3]}"/>`)}</g>
+ <path id="sts" stroke="${P.press}" stroke-width="9" stroke-linecap="round"/><path d="M584 378H694V440H584Z" fill="#f8f3e4"/><rect id="stt" x="584" width="110" fill="${P.press}"/><path d="M580 374V440H698V374" fill="none" stroke="${C.wood2}" stroke-width="8" stroke-linejoin="round"/>
+ <g id="stk"><path d="M268 394H342" stroke="${C.ink}" stroke-width="2"/><text data-t="solids" x="260" y="401" text-anchor="end"></text></g>`,
+ s=>{A('stl',{y:mix(176,268,ln(s,5.6,8.4)),fill:col(P.cloudy,P.press,pr(s,1.5,5))});
+  for(let i=0;i<70;i++){const x=342+rnd(i)*186,y0=190+rnd(i,2)*200,y1=405-rnd(i,3)*20,a=1.2+rnd(i,4)*1.4,p=ez(ln(s,a,a+2.6));T('sp'+i,x+Math.sin(s*2+i)*(1-p)*5,mix(y0+Math.sin(s+i)*4,y1,p))}
+  A('stk',{opacity:pr(s,4,4.8)});const lv=mix(438,390,ln(s,5.8,8.4));A('stt',{y:lv,height:440-lv});
+  A('sts',{d:`M610 350V${mix(350,lv,ln(s,5.5,5.8))}`,opacity:s>5.5?1-pr(s,8.4,8.7):0})}];
+
+/* short skin contact for rosé, with a clock */
+K.soak=()=>[room('#efe3cc','#d3bd96')
+ +`<clipPath id="skc"><rect x="330" y="190" width="240" height="246"/></clipPath><rect x="330" y="190" width="240" height="250" fill="#f8f3e4"/><g clip-path="url(#skc)"><rect id="skl" x="330" y="222" width="240" height="220"/>
+ ${rep(12,i=>`<circle id="skw${i}" fill="${P.wine}"/>`)}${rep(44,i=>`<circle id="skb${i}" r="10" fill="${P.grape}" stroke="#fff" stroke-opacity=".2"/>`)}</g><path d="M324 184V440H576V184" fill="none" stroke="${C.wood2}" stroke-width="12" stroke-linejoin="round"/><path d="M330 250H570M330 390H570" stroke="${C.wood2}" stroke-width="3" opacity=".25"/>
+ <circle cx="690" cy="230" r="66" fill="${C.cream}" stroke="${C.wood2}" stroke-width="9"/>${rep(12,i=>`<path d="M0-54V-${i%3?48:42}" transform="translate(690 230) rotate(${i*30})" stroke="${C.ink}" stroke-width="3"/>`)}<path id="skh" d="M0 0V-28" stroke="${P.accent}" stroke-width="7" stroke-linecap="round"/><path id="skm" d="M0 0V-44" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/><circle cx="690" cy="230" r="6" fill="${C.ink}"/><text data-t="hours" x="690" y="334" text-anchor="middle"></text>`,
+ s=>{const h=6*ln(s,1.2,7);A('skh',{transform:`translate(690 230) rotate(${h*30})`});A('skm',{transform:`translate(690 230) rotate(${h*360})`});
+  A('skl',{fill:col(P.must,P.press,pr(s,1.2,7))});
+  for(let i=0;i<44;i++){const r=i<26?0:1,x=r?347+((i%7)+rnd(i))*29:340+(i%13)*18.5+(i>12?8:0),y=r?272+(Math.floor((i-26)/6)+rnd(i,2))*48:226+(i>12?15:0);A('skb'+i,{cx:x+Math.sin(s*1.1+i)*3,cy:y+Math.sin(s*1.5+i*2)*4})}
+  for(let i=0;i<12;i++){const q=(s*.35+i/12)%1;A('skw'+i,{cx:345+rnd(i,5)*212,cy:255+rnd(i,6)*160,r:10+q*26,opacity:.4*(1-q)*pr(s,1.2,2)})}}];
+
+/* noble rot: misty mornings, sunny afternoons */
+K.rot=()=>[out+`<g id="rsun">${rep(12,i=>`<path d="M0-52V-66" transform="rotate(${i*30})" stroke="${C.gold}" stroke-width="7" stroke-linecap="round"/>`)}<circle r="40" fill="${C.gold}"/></g>
+ <path d="M180 116Q480 92 780 118" fill="none" stroke="${C.wood2}" stroke-width="15" stroke-linecap="round"/>${[[250,-20],[320,25],[600,-25],[670,20],[735,-10]].map((l,i)=>`<g transform="translate(${l[0]} 116) rotate(${l[1]+180}) scale(1.5)">${leaf('rl'+i,i%2?'#c9772a':'#d9a13a')}</g>`).join('')}
+ ${rep(6,i=>`<path id="rd${i}" d="M0-9C5-2 7 2 7 5A7 7 0 0 1-7 5C-7 2-5-2 0-9Z" fill="#7fb4c8"/>`)}<g transform="translate(480 118) scale(2.35)">${bunch('rb')}</g>
+ <text id="rwt" data-t="water" x="610" y="250"></text>
+ <g id="mist" fill="#fff">${rep(5,i=>`<ellipse id="mi_${i}" rx="${190+i%2*50}" ry="24"/>`)}</g>`+year('q'),
+ s=>{yearUpd('q',mix(8.6,10.6,ln(s,.8,9)));const day=.5-.5*Math.cos((s-1)*Math.PI*2/2.7),d=s<1?0:day,p=ln(s,1.4,8.6);
+  T('rsun',235,mix(250,215,d),s*12,mix(.75,1,d));$('rsun').style.opacity=mix(.25,1,d);
+  for(let i=0;i<5;i++){T('mi_'+i,300+i*95+Math.sin(s*.8+i*2)*36,185+i*46);$('mi_'+i).style.opacity=.5*(1-d)}
+  $('rb').querySelectorAll('circle').forEach((c,k)=>{const u=ez(cl(p*1.6-(k*7%19)*.032));c.setAttribute('fill',col(P.grape,P.pick,u));c.setAttribute('r',mix(9,6.2,u)*(1+.05*Math.sin(k*3)*u));c.setAttribute('stroke-opacity',mix(.22,.6,u))});
+  for(let i=0;i<6;i++){const q=(s*.45+i/6)%1;T('rd'+i,480+(i%2?1:-1)*(75+q*50)+Math.sin(q*5+i)*6,mix(300-i*22,190-i*16,q));$('rd'+i).style.opacity=Math.sin(q*Math.PI)*d*pr(s,1.4,2)}
+  $('rwt').style.opacity=pr(s,1.8,2.4)*(1-pr(s,8.4,9))}];
+
+/* blending base wines */
+K.blend=()=>{const X=[270,480,690],F=['#ecdc84','#dfbf62','#f3eab4'];return[room('#efe3cc','#d3bd96')
+ +`<path d="M270 236V276Q270 296 300 296H480M690 236V276Q690 296 660 296H480M480 236V330" fill="none" stroke="${C.steel2}" stroke-width="14"/>
+ ${X.map((x,i)=>`<clipPath id="blc${i}"><rect x="${x-52}" y="102" width="104" height="124" rx="10"/></clipPath><rect x="${x-62}" y="92" width="124" height="146" rx="18" fill="${C.steel}"/><g clip-path="url(#blc${i})"><rect x="${x-52}" y="102" width="104" height="124" fill="#f8f3e4"/><rect id="bll${i}" x="${x-52}" width="104" height="130" fill="${F[i]}"/></g>`).join('')}
+ <clipPath id="blv"><rect x="370" y="330" width="220" height="104"/></clipPath><rect x="370" y="326" width="220" height="112" fill="#f8f3e4"/><g clip-path="url(#blv)"><rect id="blf" x="370" width="220" height="110"/>${rep(3,i=>`<path id="blw${i}" fill="none" stroke="${F[i]}" stroke-width="9" stroke-linecap="round"/>`)}</g><path id="bls" d="M480 332V430" stroke="${P.wine}" stroke-width="10"/><path d="M364 322V440H596V322" fill="none" stroke="${C.wood2}" stroke-width="11" stroke-linejoin="round"/>`,
+ s=>{let tot=0,on=0;X.forEach((x,i)=>{const a=1.3+i*1.7,p=ln(s,a,a+1.6);tot+=p;if(s>a&&s<a+1.6){on=1;A('bls',{stroke:F[i]})}A('bll'+i,{y:mix(118,214,p)})});
+  const y=mix(440,346,tot/3);A('blf',{y,fill:tot<1?F[0]:tot<2?col(F[0],'#e6ce74',tot-1):col('#e6ce74',P.wine,tot-2)});A('bls',{d:`M480 332V${y}`,opacity:on});
+  const m=pr(s,3,4)*(1-pr(s,6.6,8.2));for(let i=0;i<3;i++){const f=s*2.4+i*2.1;A('blw'+i,{d:`M${400+Math.sin(f)*14} ${385+i*17}Q${450} ${365+i*17+Math.sin(f+1)*12} 480 ${385+i*17}T${560+Math.sin(f+2)*14} ${385+i*17}`,opacity:m*.8})}}]};
+
+/* second fermentation: a big bottle lying in the cellar */
+const DEP='#b59a6a';
+K.second=()=>[cellar()
+ +(P.quick?'':WIN(690,150,.78))+`<path d="M200 398H660" stroke="${C.wood2}" stroke-width="16" stroke-linecap="round"/><path d="M250 406V440M610 406V440" stroke="${C.wood2}" stroke-width="16"/><path d="M572 352V398" stroke="${C.wood2}" stroke-width="14"/>
+ <clipPath id="sec"><path d="${BOT}" transform="translate(215 332) rotate(90) scale(2.85)"/></clipPath><path d="${BOT}" transform="translate(215 332) rotate(90) scale(2.85)" fill="#b9c9a2" stroke="#8a9f75" stroke-width="2"/>
+ <g clip-path="url(#sec)"><rect x="221" y="281" width="415" height="102" fill="${P.f1}"/><ellipse cx="330" cy="280" rx="70" ry="9" fill="#eef0dc"/>
+ ${rep(46,i=>`<circle id="seb${i}" fill="#fff" fill-opacity=".85"/>`)}${rep(P.quick?5:7,i=>cube('ses'+i))}${rep(40,i=>`<circle id="sed${i}" r="4.5" fill="${DEP}"/>`)}</g>
+ ${rep(3,i=>yeast('sey'+i))}<path d="M236 294Q330 284 440 294" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+ <path d="M643 305V359" stroke="${C.steel2}" stroke-width="13" stroke-linecap="round"/><g id="set"><path d="M330 384V418" stroke="${C.ink}" stroke-width="2"/><rect x="272" y="414" width="116" height="30" rx="6" fill="${C.cream}"/><text data-t="deposit" x="330" y="436" text-anchor="middle"></text></g>`,
+ s=>{if(!P.quick)winUpd(s,1,9.6,'SUANS');
+  const n=P.quick?5:7,pt=i=>[265+i*(P.quick?56:40),330+(i%2?16:-14)];
+  const eat=i=>1.8+i*.62;
+  for(let i=0;i<n;i++){const c=pt(i);T('ses'+i,c[0],c[1]+Math.sin(s*1.5+i)*2,Math.sin(s+i)*12,1-ln(s,eat(i)-.1,eat(i)+.1))}
+  for(let y=0;y<3;y++){const mine=[];for(let i=y;i<n;i+=3)mine.push(i);let x=240,yy=350-y*16;
+   mine.forEach(i=>{const c=pt(i),f=pr(s,eat(i)-.9,eat(i));x=mix(x,c[0],f);yy=mix(yy,c[1],f)});
+   const d=pr(s,6.6,7.8);T('sey'+y,x,mix(yy+Math.sin(s*3+y)*2,368,d));A('sey'+y+'m',{d:yeastPath(mix(5+4*Math.sin(s*12+y),.6,d))});$('sey'+y).style.opacity=1-pr(s,7.8,8.6)}
+  for(let i=0;i<46;i++){const x=235+rnd(i,9)*375,a=2+i*.12,q=(s*.16+rnd(i,10))%1;A('seb'+i,{cx:x+Math.sin(s*1.3+i)*4,cy:mix(372,292,q),r:2.2+i%4,opacity:pr(s,a,a+.7)*Math.sin(q*Math.PI)})}
+  for(let i=0;i<40;i++){const a=4.5+(i*17%40)*.09,p=pr(s,a,a+1);A('sed'+i,{cx:234+i*6.5,cy:mix(345,381-rnd(i,11)*7,p),opacity:p})}
+  A('set',{opacity:pr(s,7.2,8)})}];
+
+/* riddling: turn and tip until the deposit is in the neck */
+K.riddle=()=>[cellar()+`<path d="M452 440L556 178L660 440" fill="none" stroke="${C.wood2}" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+ <g id="rib"><clipPath id="ric"><path d="${BOT}"/></clipPath><path d="${BOT}" fill="#b9c9a2" stroke="#8a9f75" stroke-width="2"/><g clip-path="url(#ric)"><rect x="-20" y="-150" width="40" height="148" fill="${P.wine}"/>${rep(26,i=>`<circle id="rip${i}" r="2.6" fill="${DEP}"/>`)}</g><rect id="rim" y="-14" height="11" fill="#fff"/><rect x="-11" y="-156" width="22" height="7" rx="2" fill="${C.steel2}"/>
+ <g id="ria" fill="none" stroke="${P.accent}" stroke-width="3" stroke-linecap="round"><path d="M-15 10Q0 22 15 10"/><path d="M15 10L13 18M15 10L7 10"/></g></g>
+ <path d="M484 372L509 310" stroke="${C.wood2}" stroke-width="8" stroke-linecap="round"/><g id="rit"><path d="M534 372H590" stroke="${C.ink}" stroke-width="2"/><rect x="590" y="357" width="110" height="30" rx="6" fill="${C.cream}"/><text data-t="deposit" x="645" y="379" text-anchor="middle"></text></g>`,
+ s=>{const u=cl((s-1.2)/.95,0,7),n=Math.floor(u),f=ez(cl((u-n)/.5)),st=n===7?7:n+f,p=st/7,a=mix(92,166,p);
+  T('rib',498,336,a,1.85);$('rib').setAttribute('transform',$('rib').getAttribute('transform')+' translate(0 128)');
+  const ph=st*Math.PI/4+.4,c=Math.cos(ph);A('rim',{x:15*Math.sin(ph)-4*Math.abs(c),width:8*Math.abs(c),opacity:c>0?1:0});
+  A('ria',{opacity:n<7&&s>1.2?Math.sin(f*Math.PI):0});
+  for(let i=0;i<26;i++){const q=ez(cl(p*1.7-(i*11%26)/26*.7)),y0=-8-(i*2.9),x0=17.5-(i%2)*2.5;A('rip'+i,{cx:q<.5?mix(x0,9,q*2):mix(9,-5+(i%5)*2.6,q*2-1),cy:mix(y0,-147+Math.floor(i/5)*3.6,q)})}
+  A('rit',{opacity:pr(s,7.9,8.5)})}];
+
+/* disgorging, dosage, cork */
+K.disgorge=()=>[room('#efe3cc','#d3bd96')+`<g id="dib"><rect x="396" y="372" width="168" height="68" rx="10" fill="${C.steel2}"/><rect x="406" y="382" width="148" height="52" rx="6" fill="#a9d3e4"/>${rep(6,i=>`<rect x="${412+i*24}" y="${392+i%2*14}" width="15" height="15" rx="3" fill="#e3f3f9" transform="rotate(${i*17} ${420+i*24} ${400+i%2*14})"/>`)}</g>
+ ${rep(9,i=>`<circle id="dif${i}" fill="#fff"/>`)}<path id="dis" stroke="${C.gold}" stroke-width="6" stroke-linecap="round"/>
+ <g id="dig"><clipPath id="dic"><path d="${BOT}"/></clipPath><path d="${BOT}" fill="#b9c9a2" stroke="#8a9f75" stroke-width="2"/><g clip-path="url(#dic)"><rect id="diw" x="-20" width="40" height="150" fill="${P.wine}"/>${rep(10,i=>`<circle id="diu${i}" r="1.7" fill="#fff" fill-opacity=".85"/>`)}</g><path d="M-13-10V-82" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/></g>
+ <g id="dip"><rect x="-11" y="-4" width="22" height="30" rx="3" fill="#cfe7ef"/><rect x="-9" y="-2" width="18" height="12" rx="2" fill="${DEP}"/></g><rect id="dik" x="-18" y="-6" width="36" height="12" rx="3" fill="${C.steel2}"/>
+ <g id="dij"><path d="M-20-40H20L26 0H-26Z" fill="${C.cream}" stroke="${C.steel2}" stroke-width="4"/><path d="M-23-20H23L26 0H-26Z" fill="${C.gold}"/></g>
+ <g id="dio"><path d="M-17-26C-19-42 19-42 17-26L12-14V22H-12V-14Z" fill="${C.wood}"/></g><g id="diy"><path d="M-22 58L-17-10C-24-34 24-34 17-10L22 58Q0 66-22 58Z" fill="${C.gold}"/><path d="M-20 22H20" stroke="#fff" stroke-opacity=".6" stroke-width="3"/></g>`,
+ s=>{const fl=pr(s,2.6,3.7),a=mix(180,0,fl),cy=mix(292,313,fl);T('dig',480,cy,a,1.7);$('dig').setAttribute('transform',$('dig').getAttribute('transform')+' translate(0 75)');
+  A('dib',{transform:`translate(0 ${pr(s,2.5,3.2)*140})`,opacity:1-pr(s,2.6,3.1)});
+  const pop=s>4.2,lv=mix(mix(-150,-112,ln(s,4.2,4.5)),-128,ln(s,5.7,7));A('diw',{y:lv});
+  for(let i=0;i<10;i++){const q=(s*.4+i/10)%1;A('diu'+i,{cx:-14+(i*37%29),cy:mix(-4,lv+6,q)})}
+  const r=a*Math.PI/180,nx=480+Math.sin(r)*127,ny=cy-Math.cos(r)*127,q=ln(s,4.2,5.1);
+  if(!pop){T('dik',nx+Math.sin(r)*5,ny-Math.cos(r)*5,a);T('dip',nx-Math.sin(r)*0,ny,a);A('dip',{opacity:pr(s,1.2,2.2)})}
+  else{T('dik',480+q*190,186-Math.sin(q*2.6)*110+q*60,q*500);T('dip',480+q*120,170-Math.sin(q*2.4)*130+q*50,q*260);A('dip',{opacity:1-ln(q,.75,1)})}
+  A('dik',{opacity:pop?1-ln(q,.75,1):1});
+  for(let i=0;i<9;i++){const g=ln(s,4.2+i*.03,4.9+i*.05);A('dif'+i,{cx:480+(i-4)*g*15,cy:184-Math.sin(g*2.6)*(34+i%3*16),r:4+i%3*3,opacity:pop&&g<1?1-g:0})}
+  const jt=pr(s,5.1,5.6)*(1-pr(s,7,7.4));T('dij',546,mix(60,132,jt),mix(0,-68,jt));A('dij',{opacity:jt>.02?1:0});
+  A('dis',{d:`M500 128Q481 132 481 ${mix(190,250,.5)}`,fill:'none',opacity:s>5.65&&s<7?1:0});
+  T('dio',480,mix(60,186,pr(s,7.4,8.1)));A('dio',{opacity:pr(s,7.3,7.5)});T('diy',480,mix(150,178,pr(s,8.4,9)));A('diy',{opacity:pr(s,8.4,8.9)})}];
+/* 1 grow */
+K.grow=()=>([out+`<g id="cloud" fill="#fff"><circle r="24"/><circle cx="30" cy="-12" r="30"/><circle cx="64" r="24"/><rect y="0" x="0" width="64" height="24"/></g><g id="sun">${rep(12,i=>`<path d="M0-62V-78" transform="rotate(${i*30})" stroke="${C.gold}" stroke-width="7" stroke-linecap="round"/>`)}<circle r="46" fill="${C.gold}"/></g>
+`+vine('a',B1)+year('m'),
+ s=>{const m=mix(.3,8.6,ln(s,.8,11)), x=MX+m*MW;           // m = month, 0 is the start of January
+  T('sun',x,128+80*((m-5.5)/5.5)**2,s*12);T('cloud',mix(640,300,ln(s,0,12)),88);
+  tilt('a',i=>1.15*pr(m,3+i*.07,5+i*.07));                              // leaves: April to June
+  B1.forEach((bx,i)=>{const o=i*.12;
+   T('ab'+i,bx,264,Math.sin(s*1.6+i)*2,.35*pr(m,4.8+o,5.4+o)+.7*pr(m,5.7+o,7.2+o)); // flower in June, then swell
+   $('ab'+i).querySelectorAll('circle').forEach((c,k)=>{const d=(k*7%19)*.045;
+    c.setAttribute('fill',m<6.9?col('#f3ecc4',C.green,pr(m,5.5+o,6.1+o)):col(C.green,P.grape,pr(m,7.1+d,7.6+d)))})}); // August: green to purple
+  yearUpd('m',m)}]);
+
+/* 2 pick */
+const B2=[300,412,560], W2=308;
+K.pick=()=>([out+`<g fill="${C.gold}"><circle cx="640" cy="152" r="46"/></g>`+vine('b',B2,W2,P.pick||P.grape,P.autumn)+armEl('pa2','#3f6076')+person('pk','#4d7288',true)
+ +`<g id="bk"><g id="bkm">${[[-20,0],[-7,-3],[7,-3],[20,0],[-13,-12],[1,-14],[14,-12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${P.pick||P.grape}" stroke="#fff" stroke-opacity=".22"/>`).join('')}</g><path d="M-34 0H34L26 42H-26Z" fill="${C.wood}"/><path d="M-32 13H32M-29 27H29" stroke="${C.wood2}" stroke-width="3"/></g>`+armEl('pa1','#4d7288')
+ +`<g id="snip" stroke="${C.steel2}" stroke-width="4" stroke-linecap="round"><path id="sn1" d="M0 0L-20 0"/><path id="sn2" d="M0 0L-20 0"/></g>`,
+ s=>{tilt('b',()=>1.15,W2+6);
+  const w=[[.2,1.2],[2.9,3.8],[5.3,6.3]], gap=64; let x=B2[0]+gap+80, mv=0;
+  x=mix(x,B2[0]+gap,pr(s,...w[0]));x=mix(x,B2[1]+gap,pr(s,...w[1]));x=mix(x,B2[2]+gap,pr(s,...w[2]));x=mix(x,790,pr(s,8,9.6));
+  [...w,[8,9.6]].forEach(([a,b])=>{if(s>a&&s<b)mv=1});
+  T('pk',x,440);legs('pk',mv?Math.sin(s*13)*13:0);
+  const bx=x-gap, by=394; let up=0,cut=0,got=0;
+  w.forEach(([,e],i)=>{up=Math.max(up,pr(s,e,e+.45)-pr(s,e+1.05,e+1.45)); cut=Math.max(cut,ln(s,e+.5,e+.7)-ln(s,e+.7,e+.8));
+   const f=ln(s,e+.75,e+1.25), y=mix(W2+8,by-6,f*f), sc=mix(.74,.5,f);
+   T('bb'+i,B2[i],y,0,sc);$('bb'+i).style.opacity=f>=1?0:1; got+=pr(s,e+1.15,e+1.35)});
+  T('bk',bx,by);A('bkm',{transform:`translate(0 ${mix(26,0,got/3)})`});$('bkm').style.opacity=got>0?1:0;
+  const hx=mix(x-26,bx+22,up), hy=mix(352,W2+8,up);
+  reach('pa1',x-10,340,hx,hy,10);reach('pa2',x+4,340,bx+32,by+20,16);
+  T('snip',hx-4,hy);$('snip').style.opacity=up;A('sn1',{transform:`rotate(${mix(20,0,cut)})`});A('sn2',{transform:`rotate(${mix(-20,0,cut)})`})}]);
+
+/* 3 crush */
+const stem=`<path d="M0-14V14M0-6L-9-12M0-6L9-12M0 3L-8-3M0 3L8-3" stroke="#7f9140" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+K.crush=()=>([room('#efe3cc','#d3bd96')
+ +`<path d="M212 400L398 150" stroke="${C.steel2}" stroke-width="20" stroke-linecap="round"/><path id="belt" d="M205 390L391 140" stroke="${C.cream}" stroke-width="4" stroke-dasharray="12 14"/><path d="M250 440V352M330 440V244" stroke="${C.steel2}" stroke-width="9"/>`
+ +rep(7,i=>bunch('cb'+i))
+ +rep(14,i=>`<circle id="cd${i}" r="${i%2?8:5}" fill="${i%2?P.grape:P.must}"/>`)
+ +`<path d="M574 262L650 300" stroke="${C.steel2}" stroke-width="16" stroke-linecap="round"/>`+rep(6,i=>`<g id="cs${i}">${stem}</g>`)
+ +`<rect x="396" y="215" width="180" height="110" rx="12" fill="${C.steel}"/><rect x="410" y="227" width="152" height="86" rx="8" fill="#f8f3e4"/>`
+ +rep(4,i=>`<g id="cg${i}"><circle r="8" fill="${P.grape}"/></g>`)
+ +['L','R'].map(k=>`<g id="r${k}"><circle r="31" fill="${P.accent}"/><path d="M-31 0H31M0-31V31M-22-22L22 22M-22 22L22-22" stroke="#fff" stroke-opacity=".35" stroke-width="4"/></g>`).join('')
+ +`<path d="M366 150H606L562 217H410Z" fill="${C.steel2}"/><path d="M410 325V440M562 325V440" stroke="${C.steel2}" stroke-width="9"/>
+ <clipPath id="cv"><path d="M428 362H544V438H428Z"/></clipPath><rect x="428" y="362" width="116" height="78" fill="#f8f3e4"/><g clip-path="url(#cv)"><g id="cf"><rect x="420" width="140" height="90" fill="${P.must}"/>${rep(8,i=>`<circle cx="${434+i*15}" cy="${3+i%3*3}" r="8" fill="${P.grape}"/>`)}</g></g><path d="M424 358V440H548V358" fill="none" stroke="${C.wood2}" stroke-width="8" stroke-linejoin="round"/>
+ <text id="tStems" data-t="stems" x="700" y="372" text-anchor="middle"></text>`,
+ s=>{A('belt',{'stroke-dashoffset':-s*52});
+  for(let i=0;i<7;i++){const a=i*.95-.4,p=ln(s,a,a+2.2),f=ln(s,a+2.2,a+2.6);
+   T('cb'+i,mix(204,386,p)+f*66,mix(366,102,p)+f*f*70,0,.5);$('cb'+i).style.opacity=f>=1?0:Math.min(1,p*8)}
+  const run=ln(s,2.4,2.8);
+  T('rL',452,270,s*110);T('rR',520,270,-s*110);
+  for(let i=0;i<4;i++){const q=(s*1.3+i/4)%1;T('cg'+i,486+(i%2?5:-5),mix(222,264,q));$('cg'+i).style.opacity=run*(q<.9?1:0)}
+  for(let i=0;i<14;i++){const q=(s*1.2+i*.137)%1,o=s>2.7&&s-q/1.2>2.6;T('cd'+i,486+Math.sin(i*5)*22,mix(318,400,q*q));$('cd'+i).style.opacity=o?1:0}
+  A('cf',{transform:`translate(0 ${mix(446,382,ln(s,3,7.6))})`});
+  for(let i=0;i<6;i++){const a=2.9+i*.75,p=ln(s,a,a+.5),f=ln(s,a+.5,a+.85);T('cs'+i,mix(mix(572,652,p),672+i%3*28,f),mix(mix(248,286,p),424-(i>2?14:0),f*f),mix(80,i*47,f));$('cs'+i).style.opacity=s>a?1:0}
+  $('tStems').style.opacity=pr(s,3.6,4.2)}]);
+
+/* 5 press */
+K.press=()=>([room('#efe3cc','#d3bd96')
+ +`<path d="M390 348L376 440M570 348L584 440" stroke="${C.wood2}" stroke-width="14" stroke-linecap="round"/>
+ <path d="M480 78V340" stroke="${C.steel2}" stroke-width="16"/><path d="M473 90L487 84M473 104L487 98M473 118L487 112M473 132L487 126M473 146L487 140M473 160L487 154" stroke="#fff" stroke-width="3"/>
+ <clipPath id="pc"><rect x="398" y="170" width="164" height="160"/></clipPath><g id="sk">${rep(11,r=>rep(11,i=>`<circle cx="${405+i*15+(r%2)*5-2}" cy="${-8-r*14}" r="9" fill="${P.pick||P.grape}" stroke="#fff" stroke-opacity=".2"/>`))}</g>
+ ${rep(16,i=>`<circle id="pd${i}" r="4" fill="${P.press}"/>`)}
+ <g id="pl"><rect x="400" y="-16" width="160" height="16" rx="4" fill="${C.wood2}"/><rect x="462" y="-34" width="36" height="20" fill="${C.steel2}"/><path id="ph" stroke="${C.wood2}" stroke-width="10" stroke-linecap="round"/></g>
+ ${rep(9,i=>`<rect x="${392+i*20.6}" y="168" width="11" height="164" rx="3" fill="${C.wood}"/>`)}<path d="M388 194H572M388 304H572" stroke="${C.steel2}" stroke-width="9" stroke-linecap="round"/>
+ <path d="M372 332H588V350H372Z" fill="${C.wood2}"/><path d="M586 341H640" stroke="${C.wood2}" stroke-width="16" stroke-linecap="round"/>
+ <path id="ps" stroke="${P.press}" stroke-width="9" stroke-linecap="round"/><path d="M596 378H696V440H596Z" fill="#f8f3e4"/><rect id="pt" x="596" width="100" fill="${P.press}"/><path d="M592 374V440H700V374" fill="none" stroke="${C.wood2}" stroke-width="8" stroke-linejoin="round"/>`,
+ s=>{const p=pr(s,1.3,7),y=mix(172,264,p),h=332-y-2;
+  T('pl',0,y);A('sk',{transform:`translate(0 332) scale(1 ${h/160})`});
+  const c=Math.cos(p*Math.PI*8)*92;A('ph',{d:`M${480-c}-26H${480+c}`});
+  const on=pr(s,1.7,2)*(1-pr(s,7.3,7.8));
+  for(let i=0;i<16;i++){const q=(s*1.1+i*.31)%1,side=i%2?573:387;A('pd'+i,{cx:i<8?side:404+(i-8)*21,cy:mix(i<8?230:268,330,q*q),opacity:on})}
+  const lv=mix(438,388,ln(s,2.1,7.6));A('pt',{y:lv,height:440-lv});A('ps',{d:`M644 346V${mix(346,lv,ln(s,1.9,2.2))}`,opacity:s>1.9?1-pr(s,7.4,7.8):0})}]);
+
+/* 6 age */
+K.age=()=>([cellar()+WIN(665,188,1)
+ +(P.vat?`<path d="M300 420L288 440M490 420L502 440" stroke="${C.steel2}" stroke-width="12" stroke-linecap="round"/><rect x="376" y="146" width="38" height="30" rx="5" fill="${C.steel2}"/><rect x="268" y="168" width="254" height="256" rx="30" fill="${C.steel}"/><path d="M268 222H522M268 392H522" stroke="${C.steel2}" stroke-width="4"/><path d="M290 240V376" stroke="#fff" stroke-opacity=".5" stroke-width="8" stroke-linecap="round"/><ellipse cx="395" cy="310" rx="62" ry="52" fill="${C.steel2}"/>`
+ :`<path d="M280 440L300 404H330L350 440ZM440 440L460 404H490L510 440Z" fill="${C.wood2}"/>
+ <path d="M230 252Q395 208 560 252Q580 330 560 408Q395 452 230 408Q210 330 230 252Z" fill="${C.wood}"/><path d="M222 290Q395 264 568 290M219 330H571M222 370Q395 396 568 370" fill="none" stroke="${C.wood2}" stroke-width="2.5" opacity=".6"/>
+ <path d="M262 244Q246 330 262 416M306 236Q294 330 306 425M484 236Q496 330 484 425M528 244Q544 330 528 416" fill="none" stroke="#6d6a66" stroke-width="11"/>
+ <ellipse cx="395" cy="330" rx="62" ry="52" fill="${C.wood2}"/><rect x="383" y="214" width="24" height="20" rx="4" fill="${C.wood2}"/>`)
+ +`<g ${P.vat?'transform="translate(0 -20)"':''}><clipPath id="bc"><ellipse cx="395" cy="330" rx="54" ry="44"/></clipPath><g clip-path="url(#bc)"><rect x="335" y="280" width="120" height="100" fill="#f8f3e4"/><path id="bw"/></g></g>
+ ${rep(3,i=>`<text id="z${i}" style="font-size:34px;font-style:italic;font-weight:700;fill:${P.accent}">z</text>`)}`,
+ s=>{winUpd(s,1,P.sea.length>5?9:8.2,P.sea);
+  A('bw',{d:`M330 ${314+Math.sin(s*1.5)*3}Q365 ${308+Math.sin(s*1.5+1)*4} 395 314T460 314V400H330Z`,fill:col(P.age0,P.wine,ln(s,1,8))});
+  for(let i=0;i<3;i++){const u=(s*.32+i/3)%1;A('z'+i,{x:400+u*80+Math.sin(u*8)*8,y:mix(P.vat?142:212,P.vat?62:95,u),opacity:pr(s,.8,1.4)*Math.sin(u*Math.PI)})}}]);
+
+/* 7 bottle */
+const ST=[330,480,630],STEP=1.25,NB=9;
+K.bottle=()=>([room('#efe3cc','#d3bd96')+`<path d="M0 410H961" stroke="${C.steel2}" stroke-width="20"/><path id="cv7" d="M0 402H961" stroke="${C.cream}" stroke-width="3" stroke-dasharray="16 14"/>${[210,370,590,750].map(x=>`<path d="M${x} 420V440" stroke="${C.steel2}" stroke-width="12"/>`).join('')}
+ <rect x="270" y="110" width="420" height="60" rx="14" fill="${C.steel}"/><path d="M282 170V400M678 170V400" stroke="${C.steel}" stroke-width="10" opacity=".55"/>
+ <circle cx="330" cy="140" r="15" fill="${P.wine}"/><rect x="471" y="125" width="18" height="30" rx="4" fill="${P.cap?C.steel2:C.wood}"/>${P.cap?"":`<rect x="615" y="127" width="30" height="26" rx="3" fill="${C.cream}"/>`}
+ <path id="fs" stroke="${P.wine}" stroke-width="7"/>`
+ +rep(NB,i=>`<g id="bt${i}"><clipPath id="bcl${i}"><path d="${BOT}"/></clipPath><path d="${BOT}" fill="#c4d1ae"/><rect id="bf${i}" x="-21" width="42" fill="${P.wine}" clip-path="url(#bcl${i})"/><path d="M-13-10V-82" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/><rect id="bk${i}" x="-6" width="12" height="18" rx="2" fill="${P.cap?C.steel2:C.wood}"/><g id="lab${i}"><rect x="-20" y="-68" width="40" height="40" fill="${C.cream}"/><circle cy="-53" r="6" fill="${P.accent}"/><path d="M-11-38H11" stroke="${C.gold}" stroke-width="3"/></g></g>`)
+ +`<rect id="nz" x="323" width="14" height="60" rx="3" fill="${C.steel2}"/><rect id="ck" x="468" width="24" height="60" rx="3" fill="${C.steel2}"/><g id="lb" ${P.cap?'display="none"':""}><rect x="622" y="0" width="16" height="60" fill="${C.steel2}"/></g>`,
+ s=>{const u=s/STEP,n=Math.floor(u),fr=u-n,mv=ez(cl(fr/.4)),a=cl((fr-.42)/.5),pos=n-1+mv,press=Math.sin(a*Math.PI);
+  A('cv7',{'stroke-dashoffset':-(pos*150)});
+  for(let i=0;i<NB;i++){const k=pos+2-i,x=ST[0]+k*150;T('bt'+i,x,400);$('bt'+i).style.opacity=x<-40||x>1000?0:1;
+   const at=(j)=>{const c=n+2-i-1+1; return c>j?1:c<j?0:a}; /* station index after this step's move */
+   const fl=at(0)*118;A('bf'+i,{y:-fl,height:fl});
+   const c=at(1);A('bk'+i,{y:mix(-190,-153,cl(c*2)),opacity:c>0?1:0});
+   const l=at(2);A('lab'+i,{opacity:l>.45&&!P.cap?1:0})}
+  A('nz',{y:mix(166,178,cl(a*8)-cl((a-.9)*10))});A('fs',{d:'M330 236V300',opacity:a>.05&&a<.92?1:0});
+  A('ck',{y:mix(150,184,cl(a*2)-cl((a-.6)*3))});A('lb',{transform:`translate(0 ${mix(150,272,press)})`})}]);
+
+/* 8 enjoy */
+const GL=`<path d="M-17 0H17M0 0V-34" stroke="#8fa0a3" stroke-width="5" stroke-linecap="round"/><path d="M-20-86C-26-50-14-34 0-34S26-50 20-86Z" fill="#fff" fill-opacity=".75"/>`;
+const glass=(k)=>`<g id="g${k}">${GL}<clipPath id="gc${k}"><path d="M-20-86C-26-50-14-34 0-34S26-50 20-86Z"/></clipPath><rect id="gf${k}" x="-28" width="56" fill="${P.wine}" clip-path="url(#gc${k})"/>${P.bub?`<g clip-path="url(#gc${k})">${rep(9,i=>`<circle id="gb${k}_${i}" r="1.6" fill="#fff"/>`)}</g>`:""}<path d="M-20-86C-26-50-14-34 0-34S26-50 20-86Z" fill="none" stroke="#8fa0a3" stroke-width="3"/></g>`;
+K.enjoy=()=>([out.replace(hills,`<circle cx="480" cy="272" r="92" fill="#eec06a"/>`+hills)
+ +armEl('qb','#8d3b46')+person('A8','#4d7288',true)+person('B8','#a44a57',false)
+ +`<path d="M384 336V440M560 336V440" stroke="${C.wood2}" stroke-width="12"/>`+glass(0)+glass(1)
+ +`<path id="pour" stroke="${P.wine}" stroke-width="6" fill="none" stroke-linecap="round"/><g id="b8"><path d="${BOT}" fill="${P.glass||'#3d4a2a'}"/>${P.bub?`<path d="M-9-150H9V-122C9-108 17-104 19-94H-19C-17-104-9-108-9-122Z" fill="${C.gold}"/>`:""}<rect x="-20" y="-68" width="40" height="40" fill="${C.cream}"/><circle cy="-50" r="7" fill="${P.accent}"/></g>`
+ +`<rect x="358" y="328" width="228" height="14" rx="5" fill="${C.wood}"/>`+armEl('qa','#4d7288')
+ +`<g id="sp">${rep(10,i=>`<path d="M0-24V-46" transform="rotate(${i*36})" stroke="${C.gold}" stroke-width="6" stroke-linecap="round"/>`)}</g><text id="tCheers" data-t="cheers" x="480" y="118" text-anchor="middle" style="font-size:54px;font-style:italic;font-weight:700;fill:${P.accent}"></text>`,
+ s=>{const G=[446,528],sc=1.42;
+  T('A8',298,440,0,sc);T('B8',650,440,0,sc);legs('A8',0);legs('B8',0);
+  /* bottle: stand -> pour right glass -> pour left glass -> stand */
+  const p1=pr(s,.8,1.6),p2=pr(s,2.7,3.3),p3=pr(s,4.4,5.1);
+  const rest=[388,328,0],a=[416,216,100],b=[334,212,100];
+  const mixv=(u,v,p)=>u.map((q,i)=>mix(q,v[i],p));let v=mixv(mixv(mixv(rest,a,p1),b,p2),rest,p3);
+  T('b8',v[0],v[1],v[2],.7);
+  const r=v[2]*Math.PI/180,hx=v[0]+Math.sin(r)*32,hy=v[1]-Math.cos(r)*32,mx=v[0]+Math.sin(r)*106,my=v[1]-Math.cos(r)*106;
+  const f=[ln(s,3.35,4.35),ln(s,1.65,2.65)],on=(s>1.6&&s<2.65)||(s>3.3&&s<4.35);
+  const up=pr(s,5.4,6.3),back=Math.sin(ln(s,6.3,7)*Math.PI)*8;
+  [0,1].forEach(i=>{const d=i?1:-1;T('g'+i,mix(G[i],480+d*(29+back),up),mix(328,268,up),d*-9*up*(1-ln(s,6.3,7)*.4));A('gf'+i,{y:-34-f[i]*28,height:f[i]*28+1})});
+  if(P.bub)[0,1].forEach(g=>{for(let i=0;i<9;i++){const q=(s*.7+i*.23)%1;A(`gb${g}_${i}`,{cx:-14+(i*11%29),cy:mix(-37,-34-f[g]*28,q),opacity:f[g]>.2?1:0})}});
+  A('pour',{d:`M${mx} ${my}Q${mx+4} ${my+6} ${mx+4} 288`,opacity:on?1:0});
+  const g0x=mix(G[0],480-29-back,up),g1x=mix(G[1],480+29+back,up),gy=mix(312,252,up);
+  const la=pr(s,5,5.5),bottleHand=pr(s,.3,.8);
+  reach('qa',314,300,mix(mix(326,hx,bottleHand),g0x-4,la),mix(mix(362,hy,bottleHand),gy,la),16);
+  reach('qb',634,300,mix(620,g1x+4,la),mix(364,gy,la),16);
+  const k=ln(s,6.3,7.1);T('sp',480,196,0,mix(.3,1.35,ez(k)));$('sp').style.opacity=k>0?1-pr(s,6.8,7.4):0;
+  const e=pr(s,6.4,7);$('tCheers').style.opacity=e}]);
+
+/* ---------- stage ---------- */
+const stage=$('stage');
+for(const k in FILMS){const i=FILMS[k].s.findIndex(x=>x[0]==='ferment');TXT[k].en[i][3]+=' The figures above the columns are a typical example.';TXT[k].fr[i][3]+=' Les chiffres au-dessus des colonnes sont un exemple typique.'}
+function loadFilm(k){film=k;P=FILMS[k];DUR=P.s.map(x=>x[1]);N=DUR.length;START=DUR.map((_,i)=>DUR.slice(0,i).reduce((a,b)=>a+b,0));TOTAL=DUR.reduce((a,b)=>a+b,0);
+ S=P.s.map(x=>K[x[0]]());document.documentElement.dataset.film=k;t=0;held=false;
+ stage.innerHTML='<g id="world">'+S.map((x,i)=>`<g id="sc${i}" transform="translate(${i*960} 0)">${x[0]}</g>`).join('')+'</g>';
+ const d={};stage.querySelectorAll('[id]').forEach(e=>{if(d[e.id])console.error('dup id',k,e.id);d[e.id]=1});setLang(lang)}
+let held=false,t=0,playing=false,last=0,cur=-1;
+const PAN=1;
+function sceneAt(t){let i=N-1;while(i&&t<START[i])i--;return i}
+function render(){
+ const i=sceneAt(t),s=t-START[i],p=i?pr(s,0,PAN):1,cam=i-1+p;
+ $('world').setAttribute('transform',`translate(${-cam*960} 0)`);
+ for(let k=0;k<N;k++){const vis=k===i||(k===i-1&&p<1);$('sc'+k).style.display=vis?'':'none';if(vis)S[k][1](t-START[k])}
+ document.querySelectorAll('#rail b').forEach((b,k)=>b.style.transform=`scaleX(${cl((t-START[k])/DUR[k])})`);
+ if(i!==cur){cur=i;caption()}
+}
+function caption(){const L=TX[lang],x=TXT[film][lang][cur];$('ct').textContent=x[1];$('cp').textContent=x[2];
+ $('more').scrollTop=0;const M=[x[3],x[4]];$('mw').textContent=M[0];$('mv').innerHTML=M[1].map(([k,n,d])=>`<div><dt>${n}<span class="tag ${k}">${L[k]}</span></dt><dd>${d}</dd></div>`).join('');stage.setAttribute('aria-label',x[1]+'. '+x[2]);
+ document.querySelectorAll('#rail button').forEach((b,k)=>k===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ $('prev').disabled=cur===0;$('next').disabled=cur===N-1}
+function icon(){const L=TX[lang],end=t>=TOTAL,b=$('play');
+ b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(playing?'M6 4h4v16H6zM14 4h4v16h-4z':end?'M12 5V1L6 6l6 5V7a5.5 5.5 0 1 1-5.5 5.5H4A8 8 0 1 0 12 5z':'M7 4v16l13-8z')+'"/></svg>';
+ $('next').classList.toggle('go',held);
+ b.setAttribute('aria-label',playing?L.pause:end?L.replay:L.play)}
+function frame(n){if(!playing)return;const end=START[cur]+DUR[cur];t=Math.min(TOTAL,t+cl((n-last)/1000,0,.1));last=n;
+ if($('hold').checked&&t>=end&&end<TOTAL){t=end-.001;held=true;playing=false}if(t>=TOTAL)playing=false;render();if(!playing)icon();else requestAnimationFrame(frame)}
+function play(on){if(on&&t>=TOTAL)t=0;if(on&&held)t=START[cur+1];held=false;if(on&&!playing){playing=true;last=performance.now();requestAnimationFrame(frame)}else if(!on)playing=false;render();icon()}
+function go(i){if(held)playing=true,last=performance.now(),requestAnimationFrame(frame);held=false;t=START[cl(i,0,N-1)];if(!playing)t+=reduce?DUR[i]*.8:PAN;render();icon()}
+function setLang(l){lang=l;const L=TX[l];document.title=L.title+(l==='fr'?' — le vin en animation':' — wine making, animated');$('ttl').textContent=L.title;$('hw').textContent=L.what;$('chart').textContent=L.chart;$('chart').href=(FILMS[film].bub?'How%20sparkling%20wine%20is%20made.html#':'How%20wine%20is%20made.html#')+FILMS[film].hash;$('hv').textContent=L.ways;$('hl').textContent=L.hold;
+ $('rail').style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;$('rail').innerHTML=TXT[film][l].map((x,i)=>`<li><button data-i="${i}" aria-label="${i+1}. ${x[1]}"><i><b></b></i><span>${x[0]}</span></button></li>`).join('');
+ stage.querySelectorAll('[data-t]').forEach(e=>e.textContent=L[e.dataset.t]);stage.querySelectorAll('[data-m]').forEach(e=>e.textContent=L.m[e.dataset.m][0]);
+ $('films').innerHTML=Object.keys(FILMS).map(k=>`${k==='champ'?'<span></span>':''}<button data-f="${k}" aria-pressed="${k===film}"><i class="${FILMS[k].mk[0]}" style="background:${FILMS[k].mk[1]}"></i>${NAMES[l][k]}</button>`).join('');
+ $('prev').setAttribute('aria-label',L.prev);$('next').setAttribute('aria-label',L.next);
+ cur=-1;render();icon()}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mq=matchMedia('(max-width:640px)'),vb=()=>stage.setAttribute('viewBox',mq.matches?'150 50 660 480':'68 42 824 463');mq.addEventListener('change',vb);vb();
+$('play').onclick=()=>play(!playing);stage.onclick=()=>play(!playing);
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('rail').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&cur<N-1)go(cur+1);else if(e.key==='ArrowLeft'&&cur>0)go(cur-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();play(!playing)}});
+$('films').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.f===film)return;const k=b.dataset.f;playing=false;loadFilm(k);$('films').querySelector(`[data-f=${k}]`).focus();
+ try{history.replaceState(null,'','#'+FILMS[k].hash)}catch(_){}
+ if(reduce){t=DUR[0]*.8;render()}else setTimeout(()=>play(true),30)};
+const hs=location.hash.slice(1).split('&'),q0=(hs.find(x=>x.startsWith('t='))||'').slice(2);
+const pageLang=()=>document.documentElement.lang.slice(0,2)==='en'?'en':'fr';
+try{lang=localStorage.getItem('fw_lang')||pageLang()}catch(_){lang=pageLang()}
+if(lang!=='en')lang='fr';
+new MutationObserver(()=>{if(pageLang()!==lang)setLang(pageLang())}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+/* room taken by the site bar above the page */
+const off=()=>document.documentElement.style.setProperty('--off',Math.round($('page').getBoundingClientRect().top+scrollY)+'px');
+off();addEventListener('load',off);addEventListener('resize',off);new ResizeObserver(off).observe(document.body);
+loadFilm(Object.keys(FILMS).find(k=>FILMS[k].hash===hs[0])||'red');
+if(q0){t=+q0;render()}else if(reduce){t=DUR[0]*.8;render()}else play(true);
+})();
+</script>
+</body>
+</html>

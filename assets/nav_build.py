@@ -188,6 +188,7 @@ infos = grp('Comprendre le vin', 'Wine knowledge', groups=[
         item(I + 'Vine_and_Vineyard/Vine_Glossary.html', '10 · Glossaire', '10 · Glossary'),
         item(I + 'Geology/Geology_Map.html', 'La géologie des vignobles', 'The geology of the vineyards')]),
     grp('Vinification', 'Wine making', [
+        item(I + "How it's made/From grape to glass.html", 'Du raisin au verre : le vin en animation', 'From grape to glass: wine making, animated'),
         item(I + "How it's made/How wine is made.html", 'Vinification : rouge, blanc, liquoreux, rosé', 'How wine is made: red, white, sweet, rosé'),
         item(I + "How it's made/How sparkling wine is made.html", 'Champagne & effervescents', 'Champagne & sparkling wines'),
         item(I + "How it's made/How brandy is made.html", 'Eaux-de-vie', 'Brandy'),
