@@ -152,6 +152,8 @@ h2{font:400 28px/1 Bangers,Impact,sans-serif;letter-spacing:.5px;margin:0 0 10px
 <section class="panel">
  <h2 data-t="searchH"></h2>
  <div class="srow"><input id="q" type="search" data-tp="qPh" autocomplete="off" enterkeyhint="search"><button id="clr2" data-ta="clrSearch" data-t="clear"></button></div>
+ <div class="row"><label class="btn lbl" for="bcChk"><span data-t="chkBc"></span><input id="bcChk" type="file" accept="image/*" capture="environment"></label></div>
+ <p class="note" id="bcMsg" role="status"></p>
  <details class="how"><summary data-t="howSum"></summary>
   <ol><li data-t="how1"></li><li data-th="how2"></li><li data-th="how3"></li></ol>
   <p data-th="how4"></p>
@@ -254,6 +256,10 @@ en:{
  syncNotSet:'Not connected: purchases stay on this device only.',syncBusy:'Syncing…',syncOk:tm=>`Synced at ${tm}.`,
  syncOffline:'No connection: changes are kept here and will sync when you are back online.',syncBad:'GitHub refused this token: check it and connect again.',
  syncErr:'Sync failed: ',syncPending:'Changes waiting to sync.',syncStopQ:'Disconnect? This device keeps its purchases but stops syncing.',syncNeedTok:'Paste the token first.',
+ chkBc:'Or scan the barcode',bcChkNoLookup:c=>`Barcode ${c} read, but it is not one of your added albums, and looking it up works in the vinopedia.wine version: photograph the cover instead.`,
+ bcChkOffline:c=>`Barcode ${c} read, but it is not one of your added albums and there is no connection to look it up: search by name (Scan Text works offline).`,
+ bcChkNotFound:c=>`Barcode ${c}: no book was found for it. Search by name instead.`,
+ bcChkDone:c=>`Barcode ${c}.`,
  addBc:'Scan the barcode',bcHint:'Photograph the barcode on the back cover, close up and straight, filling most of the picture.',
  bcReading:'Reading the barcode…',bcNone:'No barcode found in this photo. Hold the phone straight, close to the barcode, without glare, and try again.',
  bcLook:c=>`Barcode ${c}: looking it up…`,bcFilled:c=>`Barcode ${c}: details filled in. Check them, then tap “Add to my collection”.`,
@@ -327,6 +333,10 @@ fr:{
  syncNotSet:'Non connecté : les achats restent sur cet appareil seulement.',syncBusy:'Synchronisation…',syncOk:tm=>`Synchronisé à ${tm}.`,
  syncOffline:'Pas de connexion : les changements sont gardés ici et seront synchronisés au retour du réseau.',syncBad:'GitHub a refusé ce jeton : vérifiez-le et reconnectez.',
  syncErr:'Échec de la synchronisation : ',syncPending:'Changements en attente de synchronisation.',syncStopQ:'Déconnecter ? Cet appareil garde ses achats mais ne synchronise plus.',syncNeedTok:'Collez d’abord le jeton.',
+ chkBc:'Ou scanner le code-barres',bcChkNoLookup:c=>`Code-barres ${c} lu, mais ce n’est pas un de vos albums ajoutés, et la recherche fonctionne dans la version vinopedia.wine : photographiez plutôt la couverture.`,
+ bcChkOffline:c=>`Code-barres ${c} lu, mais ce n’est pas un de vos albums ajoutés et il n’y a pas de connexion pour le rechercher : cherchez par le nom (Scanner le texte marche hors connexion).`,
+ bcChkNotFound:c=>`Code-barres ${c} : aucun livre trouvé. Cherchez plutôt par le nom.`,
+ bcChkDone:c=>`Code-barres ${c}.`,
  addBc:'Scanner le code-barres',bcHint:'Photographiez le code-barres au dos, de près et bien droit, en remplissant presque toute l’image.',
  bcReading:'Lecture du code-barres…',bcNone:'Aucun code-barres trouvé sur cette photo. Tenez le téléphone droit, près du code-barres, sans reflet, et réessayez.',
  bcLook:c=>`Code-barres ${c} : recherche…`,bcFilled:c=>`Code-barres ${c} : informations remplies. Vérifiez-les, puis touchez « Ajouter à ma collection ».`,
@@ -464,7 +474,7 @@ function show(S,x,extra,quiet){
  $('unbuy')&&($('unbuy').onclick=()=>mark(S,x,-1));
  $('sell')&&($('sell').onclick=()=>removeAlbums([x],1).then(()=>show(S,x,{},true)));
  $('putBack')&&($('putBack').onclick=()=>putBack(idOf(x)).then(()=>show(S,x,{},true)));
- $('addThis')&&($('addThis').onclick=()=>{clearForm();setKind(!S&&!!extra?.one_shot);$('aS').value=S?S.s:(extra?.series||'');$('aT').value=String(extra?.tome??'').replace(/^0+(?=\d)/,'');$('aTi').value=extra?.title||'';$('aA').value=extra?.authors||'';
+ $('addThis')&&($('addThis').onclick=()=>{clearForm();if(lastScan)pendingIsbn=lastScan.isbn;setKind(!S&&!!extra?.one_shot);$('aS').value=S?S.s:(extra?.series||'');$('aT').value=String(extra?.tome??'').replace(/^0+(?=\d)/,'');$('aTi').value=extra?.title||'';$('aA').value=extra?.authors||'';
   $('addMsg').textContent=t('checkThenAdd');$('addPanel').scrollIntoView({block:'start'})});
  if(!quiet)out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
 
@@ -561,7 +571,8 @@ function toast(msg,undo){const b=$('toast');$('toastT').textContent=msg;$('toast
  clearTimeout(toastTm);toastTm=setTimeout(()=>{b.hidden=true},undo?9000:4000)}
 async function mark(S,x,delta){
  const id=idOf(x),n=nOf(bought[id])+delta;
- try{await save(id,n>0?{series:S.s,tome:String(x.t),title:x.ti||'',n,added:!!x.added,date:today(),ts:Date.now()}:null);
+ const ib=lastScan&&lastScan.id===id?lastScan.isbn:bought[id]?.isbn;
+ try{await save(id,n>0?{series:S.s,tome:String(x.t),title:x.ti||'',n,added:!!x.added,date:today(),ts:Date.now(),...(ib?{isbn:ib}:{})}:null);
   if(!D.includes(S)){clearOut();return}
   const y=S.tomes.find(y=>idOf(y)===id);show(S,y||null,{why:'removed',added:delta>0})}
  catch(e){alert0(t('couldNotSave')+(e.message||e.code))}}
@@ -592,7 +603,7 @@ function runSearch(){
 $('q').addEventListener('input',runSearch);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch();if(hits[0]){nav=null;show(hits[0].S,hits[0]);$('q').blur()}}});
 function clearOut(){const o=$('out');o.hidden=true;o.innerHTML=''}
-$('clr2').onclick=()=>{$('q').value='';$('res').innerHTML='';clearOut();$('q').focus()};
+$('clr2').onclick=()=>{$('bcMsg').textContent='';lastScan=null;$('q').value='';$('res').innerHTML='';clearOut();$('q').focus()};
 $('clr1').onclick=()=>{nav=null;$('prev').style.display='none';$('status').textContent='';$('read').textContent='';$('thumb').removeAttribute('src');$('clr1row').hidden=true;clearOut();scrollTo(0,0)};
 
 // ---- purchases
@@ -618,7 +629,7 @@ async function removePurchase(id){const old=bought[id];if(!old)return;const n=ol
 // ---- add a purchase
 function fillSer(){$('serList').innerHTML=D.map(S=>`<option value="${esc(S.s)}">`).join('')}
 fillSer();
-let editId=null,pendingIsbn='',pendingCov='',pendingCovUrl='';
+let lastScan=null,editId=null,pendingIsbn='',pendingCov='',pendingCovUrl='';
 function setKind(single){$('kSingle').checked=single;$('kSeries').checked=!single;
  $('serBlock').hidden=single;$('tomeBox').hidden=single;$('twoRow').classList.toggle('one',single);
  $('tiLab').textContent=t(single?'lTitle':'lAlbum');$('aTi').placeholder=t(single?'phTitleSingle':'phTitleOpt')}
@@ -777,6 +788,30 @@ async function isbnInfo(c){
  if(!I)return bx===null&&ol===null?{offline:true}:null;
  I.cover=o&&o.cover_i?`https://covers.openlibrary.org/b/id/${o.cover_i}-M.jpg`:'';
  return I}
+function matchInfo(I){
+ if(I.series){const S=findSeries(I.series);if(S)return{S,x:findTome(S,I.tome,I.title)}}
+ const full=[I.series,I.title,I.subtitle].filter(Boolean).join(' - ');
+ for(const q of [full,I.title].filter(Boolean)){const h=search(q).find(y=>fold(full).includes(fold(bare(y.S.s)))||fold(full).includes(fold(y.S.s)));
+  if(h){const nm=full.match(/(?:\btome|\bt\.?|\bvol(?:ume)?\.?|\bn°|#)\s*(\d{1,3})\b/i);return{S:h.S,x:findTome(h.S,I.tome||(nm?nm[1]:''),I.subtitle||I.title)}}}
+ return{S:null,x:null}}
+$('bcChk').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';const msg=$('bcMsg');msg.textContent=t('bcReading');nav=null;lastScan=null;
+ let c='';try{c=await readBarcode(f)}catch(err){}
+ if(!c){msg.textContent=t('bcNone');return}
+ clearOut();
+ const kid=Object.keys(bought).find(k=>bought[k]&&bought[k].isbn===c);
+ if(kid){for(const S of D)for(const x of S.tomes)if(idOf(x)===kid){lastScan={isbn:c,id:kid};msg.textContent=t('bcChkDone',c);show(S,x);return}}
+ if(!OFF){msg.textContent=t('bcChkNoLookup',c);return}
+ if(navigator.onLine===false){msg.textContent=t('bcChkOffline',c);return}
+ msg.textContent=t('bcLook',c);
+ const I=await isbnInfo(c);
+ if(!I){msg.textContent=t('bcChkNotFound',c);return}
+ if(I.offline){msg.textContent=t('bcChkOffline',c);return}
+ const {S,x}=matchInfo(I);msg.textContent=t('bcChkDone',c);
+ if(x){const id=idOf(x);lastScan={isbn:c,id};if(I.cover&&COVERS&&!cov[id]){cov[id]=I.cover;try{localStorage.setItem(COVK,JSON.stringify(cov))}catch(e){}}show(S,x);return}
+ lastScan={isbn:c,id:''};
+ if(S){show(S,null,{tome:I.tome,title:I.title,authors:I.authors,why:I.tome?'tomeNotInList':'noTomeRead',whyN:I.tome});return}
+ show(null,null,{series:I.series||I.title,title:I.series?I.title:'',tome:I.tome,authors:I.authors,one_shot:!I.series})});
 // turn what the look-up found into the form's series / tome / title
 function fillFromInfo(I){
  if(I.series){const S0=findSeries(I.series);if(S0){const x0=findTome(S0,I.tome,I.title);
