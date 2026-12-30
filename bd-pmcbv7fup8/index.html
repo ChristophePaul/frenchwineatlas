@@ -28,6 +28,7 @@ button:disabled{opacity:.5}
 #prev{display:none;gap:14px;align-items:center;margin-top:14px}
 #prev img{width:88px;height:118px;object-fit:cover;border:3px solid var(--line);border-radius:6px}
 #status{font-weight:600}
+#ghTok{width:100%;margin-top:6px}#syncState{font-weight:600}#sync ol{padding-left:20px}#sync li{margin:6px 0}
 .verdict{font:400 40px/1 Bangers,Impact,sans-serif;letter-spacing:.5px;color:#fff;padding:10px 14px;border-radius:10px;margin:-2px 0 12px;display:inline-block;transform:rotate(-1.5deg);border:3px solid var(--line)}
 .own{background:var(--green)}.miss{background:var(--red)}.none{background:var(--blue)}.unk{background:#6b6355}
 .ser{font-weight:800;font-size:22px;line-height:1.2}
@@ -182,6 +183,19 @@ h2{font:400 28px/1 Bangers,Impact,sans-serif;letter-spacing:.5px;margin:0 0 10px
  <div class="row"><button id="copyBuys" data-t="copyBuys"></button></div>
  <p class="note" id="copyMsg" data-t="copyHint"></p>
 </section>
+<section class="panel" id="sync" hidden>
+ <h2 data-t="syncH"></h2>
+ <p id="syncState" role="status"></p>
+ <div id="syncOff">
+  <p class="note" data-t="syncWhy"></p>
+  <details class="how"><summary data-t="syncHowSum"></summary><ol>
+   <li data-th="sync1"></li><li data-th="sync2"></li><li data-th="sync3"></li><li data-th="sync4"></li></ol></details>
+  <label for="ghTok" data-t="syncTokL"></label>
+  <input id="ghTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_…">
+  <div class="row"><button class="main" id="syncGo" data-t="syncConnect"></button></div>
+ </div>
+ <div id="syncOn" hidden><div class="row"><button class="main" id="syncNow" data-t="syncNowB"></button><button id="syncStop" data-t="syncStopB"></button></div></div>
+</section>
 </div>
 <div id="vBrowse" hidden>
  <section class="panel">
@@ -227,6 +241,16 @@ en:{
  lSeries:'Series',phSeries:'e.g. Thorgal',lTome:'Tome',lAlbum:'Album title',lTitle:'Title',phTitleOpt:'Optional if you give the tome',phTitleSingle:'e.g. Maus',
  lAuthor:'Author(s)',opt:'optional, can be added later',phAuthor:'e.g. Rosinski, Van Hamme',
  addGo:'Add to my collection',save:'Save changes',cancel:'Cancel',
+ syncH:'Sync between devices',syncWhy:'Keeps your purchases and removals the same on your iPhone, laptop and any other device using this page. They are stored in a private file (a “gist”) in your GitHub account.',
+ syncHowSum:'How to connect (once per device)',
+ sync1:'Open <a href="https://github.com/settings/tokens/new?scopes=gist&description=BD%20check%20sync" target="_blank" rel="noopener">github.com → new token</a> and sign in. Only <b>gist</b> is ticked: leave it that way.',
+ sync2:'Set <b>Expiration</b> to <b>No expiration</b> (or a date you choose), then tap <b>Generate token</b> at the bottom.',
+ sync3:'Copy the token (it starts with <b>ghp_</b>) and paste it below. Keep it somewhere safe, such as your password manager, to use on your other devices.',
+ sync4:'Tap <b>Connect</b>. Do the same on each device with the same token. If a device is lost, delete the token on GitHub.',
+ syncTokL:'GitHub token',syncConnect:'Connect',syncNowB:'Sync now',syncStopB:'Disconnect this device',
+ syncNotSet:'Not connected: purchases stay on this device only.',syncBusy:'Syncing…',syncOk:tm=>`Synced at ${tm}.`,
+ syncOffline:'No connection: changes are kept here and will sync when you are back online.',syncBad:'GitHub refused this token: check it and connect again.',
+ syncErr:'Sync failed: ',syncPending:'Changes waiting to sync.',syncStopQ:'Disconnect? This device keeps its purchases but stops syncing.',syncNeedTok:'Paste the token first.',
  buysH:'Recent purchases',copyBuys:'Copy the list',copyHint:'Paste it to Claude to update your BD List spreadsheet.',
  copied:'Copied. Paste it to Claude to update your BD List spreadsheet.',copyBlocked:'Copying was blocked here: select the list above and copy it by hand.',
  browseBy:'Browse by',bySeries:'By series',byAuthor:'By author',byTitle:'By title',filterPh:'Filter…',filter:'Filter',show:'Show',all:'All',owned:'Owned',missing:'Missing',
@@ -281,6 +305,16 @@ fr:{
  lSeries:'Série',phSeries:'ex. Thorgal',lTome:'Tome',lAlbum:'Titre de l’album',lTitle:'Titre',phTitleOpt:'Facultatif si vous donnez le tome',phTitleSingle:'ex. Maus',
  lAuthor:'Auteur(s)',opt:'facultatif, à compléter plus tard',phAuthor:'ex. Rosinski, Van Hamme',
  addGo:'Ajouter à ma collection',save:'Enregistrer',cancel:'Annuler',
+ syncH:'Synchroniser vos appareils',syncWhy:'Garde vos achats et retraits identiques sur votre iPhone, votre ordinateur et tout autre appareil qui utilise cette page. Ils sont enregistrés dans un fichier privé (un « gist ») de votre compte GitHub.',
+ syncHowSum:'Comment connecter (une fois par appareil)',
+ sync1:'Ouvrez <a href="https://github.com/settings/tokens/new?scopes=gist&description=BD%20check%20sync" target="_blank" rel="noopener">github.com → nouveau jeton</a> et connectez-vous. Seul <b>gist</b> est coché : laissez-le ainsi.',
+ sync2:'Réglez <b>Expiration</b> sur <b>No expiration</b> (ou une date de votre choix), puis touchez <b>Generate token</b> en bas.',
+ sync3:'Copiez le jeton (il commence par <b>ghp_</b>) et collez-le ci-dessous. Gardez-le en lieu sûr, par exemple dans votre gestionnaire de mots de passe, pour vos autres appareils.',
+ sync4:'Touchez <b>Connecter</b>. Faites de même sur chaque appareil avec le même jeton. Si un appareil est perdu, supprimez le jeton sur GitHub.',
+ syncTokL:'Jeton GitHub',syncConnect:'Connecter',syncNowB:'Synchroniser',syncStopB:'Déconnecter cet appareil',
+ syncNotSet:'Non connecté : les achats restent sur cet appareil seulement.',syncBusy:'Synchronisation…',syncOk:tm=>`Synchronisé à ${tm}.`,
+ syncOffline:'Pas de connexion : les changements sont gardés ici et seront synchronisés au retour du réseau.',syncBad:'GitHub a refusé ce jeton : vérifiez-le et reconnectez.',
+ syncErr:'Échec de la synchronisation : ',syncPending:'Changements en attente de synchronisation.',syncStopQ:'Déconnecter ? Cet appareil garde ses achats mais ne synchronise plus.',syncNeedTok:'Collez d’abord le jeton.',
  buysH:'Achats récents',copyBuys:'Copier la liste',copyHint:'Collez-la dans Claude pour mettre à jour votre tableau BD List.',
  copied:'Copiée. Collez-la dans Claude pour mettre à jour votre tableau BD List.',copyBlocked:'La copie est bloquée ici : sélectionnez la liste ci-dessus et copiez-la à la main.',
  browseBy:'Parcourir par',bySeries:'Par série',byAuthor:'Par auteur',byTitle:'Par titre',filterPh:'Filtrer…',filter:'Filtrer',show:'Afficher',all:'Tous',owned:'Possédés',missing:'Manquants',
@@ -410,18 +444,74 @@ const LG='bd-gone-v1';
 if(OFF){try{bought=fresh(JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}try{gone=fresh(JSON.parse(localStorage.getItem(LG)||'{}'))}catch(e){}applyAdded();stats();
  $('addCamRow').hidden=true;$('addHow').dataset.t='addHowOff';$('addHow').textContent=t('addHowOff');
  $('shootLabel').hidden=true;$('offTip').hidden=false}
+// ---- sync between devices (offline build): a private GitHub gist holds {bought,gone,tomb}
+const LT='bd-tomb-v1',LK='bd-gh-tok',LGI='bd-gh-gist',LST='bd-sync-at',GF='bd-check-sync.json',GD='BD check sync (do not edit)';
+let tomb={};try{tomb=JSON.parse(localStorage.getItem(LT)||'{}')}catch(e){}
+let rawB={},rawG={};   // everything known, before the SYNC filter (kept so other devices still get it)
+if(OFF){try{rawB=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}try{rawG=JSON.parse(localStorage.getItem(LG)||'{}')}catch(e){}}
+function persist(){Object.assign(rawB,bought);Object.assign(rawG,gone);
+ for(const k in tomb){const [p,id]=[k.slice(0,1),k.slice(2)];if(p==='b')delete rawB[id];else delete rawG[id]}
+ try{localStorage.setItem(LS,JSON.stringify(rawB));localStorage.setItem(LG,JSON.stringify(rawG));localStorage.setItem(LT,JSON.stringify(tomb))}catch(e){}}
+const when=v=>v?(v.mt||v.ts||0):0;
+function mergeSide(a,b,ta,tb,p){const out={},tm={...ta};for(const k in tb)tm[k]=Math.max(tm[k]||0,tb[k]);
+ for(const id of new Set([...Object.keys(a),...Object.keys(b)])){const x=a[id],y=b[id],v=when(x)>=when(y)?x:y;const d=tm[p+':'+id]||0;
+  if(v&&when(v)>d){out[id]=v;delete tm[p+':'+id]}}
+ return [out,tm]}
+function mergeAll(L,R){let [b,t1]=mergeSide(L.bought,R.bought||{},L.tomb,R.tomb||{},'b');let [g,t2]=mergeSide(L.gone,R.gone||{},t1,t1,'g');
+ for(const k in t2)if(t2[k]<=SYNC)delete t2[k];   // tombstones older than the built-in list are no longer needed
+ return {v:1,bought:b,gone:g,tomb:t2}}
+let syncTm=0,syncing=false,syncAgain=false;
+const tok=()=>{try{return localStorage.getItem(LK)||''}catch(e){return ''}};
+function syncMsg(m){const e=$('syncState');if(e)e.textContent=m}
+function syncSoon(){if(!tok())return;syncMsg(t('syncPending'));clearTimeout(syncTm);syncTm=setTimeout(syncNow,1500)}
+async function gh(path,opt={}){const r=await fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+tok(),...(opt.body?{'Content-Type':'application/json'}:{})}});
+ if(r.status===401||r.status===403){const e=new Error('auth');e.auth=1;throw e}
+ if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r.json()}
+async function findGist(){let id='';try{id=localStorage.getItem(LGI)||''}catch(e){}
+ if(id)try{return [id,await gh('/gists/'+id)]}catch(e){if(e.status!==404)throw e}
+ for(let p=1;p<=5;p++){const l=await gh('/gists?per_page=100&page='+p);const f=l.find(x=>x.files&&x.files[GF]);
+  if(f){try{localStorage.setItem(LGI,f.id)}catch(e){}return [f.id,await gh('/gists/'+f.id)]}if(l.length<100)break}
+ const n=await gh('/gists',{method:'POST',body:JSON.stringify({description:GD,public:false,files:{[GF]:{content:JSON.stringify({v:1,bought:{},gone:{},tomb:{}})}}})});
+ try{localStorage.setItem(LGI,n.id)}catch(e){}return [n.id,n]}
+async function syncNow(){
+ if(!OFF||!tok())return;if(syncing){syncAgain=true;return}
+ if(!navigator.onLine){syncMsg(t('syncOffline'));return}
+ syncing=true;syncMsg(t('syncBusy'));
+ try{const [id,g]=await findGist();const f=g.files[GF];
+  let txt=f?f.content:'{}';if(f&&f.truncated)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();
+  let R={};try{R=JSON.parse(txt||'{}')}catch(e){}
+  persist();const M=mergeAll({bought:rawB,gone:rawG,tomb},R);
+  rawB=M.bought;rawG=M.gone;tomb=M.tomb;bought=fresh({...rawB});gone=fresh({...rawG});
+  try{localStorage.setItem(LS,JSON.stringify(rawB));localStorage.setItem(LG,JSON.stringify(rawG));localStorage.setItem(LT,JSON.stringify(tomb))}catch(e){}
+  refresh();
+  const out=JSON.stringify(M);if(out!==JSON.stringify({v:1,bought:R.bought||{},gone:R.gone||{},tomb:R.tomb||{}}))
+   await gh('/gists/'+id,{method:'PATCH',body:JSON.stringify({files:{[GF]:{content:out}}})});
+  const tm=new Date().toLocaleTimeString(lang==='fr'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit'});
+  try{localStorage.setItem(LST,tm)}catch(e){}syncMsg(t('syncOk',tm))}
+ catch(e){if(e.auth){try{localStorage.removeItem(LK);localStorage.removeItem(LGI)}catch(_){}syncUI()}syncMsg(e.auth?t('syncBad'):!navigator.onLine||e instanceof TypeError?t('syncOffline'):t('syncErr')+(e.message||e))}
+ finally{syncing=false;if(syncAgain){syncAgain=false;syncSoon()}}}
+function syncUI(){if(!OFF)return;$('sync').hidden=false;const on=!!tok();$('syncOff').hidden=on;$('syncOn').hidden=!on;
+ if(!on)syncMsg(t('syncNotSet'));else{let tm='';try{tm=localStorage.getItem(LST)||''}catch(e){}if(tm)syncMsg(t('syncOk',tm))}}
+if(OFF){
+ $('syncGo').onclick=()=>{const v=$('ghTok').value.trim();if(!v){syncMsg(t('syncNeedTok'));return}
+  try{localStorage.setItem(LK,v);localStorage.removeItem(LGI)}catch(e){}$('ghTok').value='';syncUI();syncNow()};
+ $('syncNow').onclick=()=>syncNow();
+ $('syncStop').onclick=()=>{if(!confirm(t('syncStopQ')))return;try{localStorage.removeItem(LK);localStorage.removeItem(LGI);localStorage.removeItem(LST)}catch(e){}syncUI()};
+ addEventListener('online',()=>syncNow());
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+ syncUI();setTimeout(syncNow,300)}
 async function save(id,v){
  if(!OFF&&!db)throw new Error(t('saveUnavail'));
- if(v)bought[id]=v;else delete bought[id];
- if(OFF){try{localStorage.setItem(LS,JSON.stringify(bought))}catch(e){}}
+ if(v){v={...v,mt:Date.now()};bought[id]=v;delete tomb['b:'+id]}else{delete bought[id];tomb['b:'+id]=Date.now()}
+ if(OFF){persist();syncSoon()}
  else if(v)await db.doc('bought/'+id).set(v);else await db.doc('bought/'+id).delete();
  applyAdded();fillSer();stats()}
 const today=()=>new Date().toLocaleDateString('fr-FR');
 function refresh(){applyAdded();fillSer();stats();if(!$('vBrowse').hidden)renderBrowse()}
 async function saveGone(pairs){   // [[id, record|null], ...]
  if(!OFF&&!db)throw new Error(t('saveUnavail'));
- for(const [id,v] of pairs){if(v)gone[id]=v;else delete gone[id]}
- if(OFF){try{localStorage.setItem(LG,JSON.stringify(gone))}catch(e){}}
+ for(const [id,v0] of pairs){if(v0){const v={...v0,mt:Date.now()};gone[id]=v;delete tomb['g:'+id]}else{delete gone[id];tomb['g:'+id]=Date.now()}}
+ if(OFF){persist();syncSoon()}
  else for(const [id,v] of pairs){if(v)await db.doc('bought/'+RMP+id).set(v);else await db.doc('bought/'+RMP+id).delete()}
  refresh()}
 // remove albums you sold or gave away: k copies each (all copies when k is omitted)
@@ -695,7 +785,7 @@ function setLang(l){if(l===lang)return;lang=l;try{localStorage.setItem('bd-lang'
  applyStatic();setKind($('kSingle').checked);formButtons();stats();runSearch();
  for(const i of ['addMsg','status','read'])$(i).textContent='';$('copyMsg').textContent=t('copyHint');
  if(lastShow&&!$('out').hidden)show(...lastShow,true);
- if(!$('vBrowse').hidden)renderBrowse();renderBuys();updSel()}
+ if(!$('vBrowse').hidden)renderBrowse();renderBuys();updSel();if(OFF)syncUI()}
 $('lfr').onclick=()=>setLang('fr');$('len').onclick=()=>setLang('en');
 setKind(false);formButtons();stats();
 
