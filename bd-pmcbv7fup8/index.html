@@ -99,6 +99,7 @@ select{font:600 16px Inter,sans-serif;min-height:48px;padding:0 10px;border:3px 
 .blist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;min-height:48px;border-bottom:1px solid light-dark(#ddd3b8,#3d3620);cursor:pointer}
 .blist li:focus-visible{outline:3px solid var(--blue)}
 .blist .c{flex:none;font-size:13px;color:var(--mute)}
+.nav3{display:flex;gap:8px;margin:-4px 0 12px}.nav3 button{min-height:40px;padding:0 12px;font-size:15px}.nav3 .bk{flex:1;text-align:left}
 .bhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.bhead h2{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 12px}
 .grid .card{display:flex;flex-direction:column;gap:3px;padding:0;border:0;min-height:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
@@ -162,6 +163,8 @@ h2{font:400 28px/1 Bangers,Impact,sans-serif;letter-spacing:.5px;margin:0 0 10px
  <h2 data-t="addH"></h2>
  <p class="note" id="addHow" data-t="addHowOn"></p>
  <div class="row" id="addCamRow"><label class="btn lbl" for="camAdd"><span data-t="addCam"></span><input id="camAdd" type="file" accept="image/*" capture="environment"></label></div>
+ <div class="row" id="bcRow"><label class="btn lbl" for="bcAdd"><span data-t="addBc"></span><input id="bcAdd" type="file" accept="image/*" capture="environment"></label></div>
+ <p class="note" data-t="bcHint"></p>
  <div class="seg" role="radiogroup" data-ta="kind">
   <label><input type="radio" name="kind" id="kSeries" value="series" checked> <span data-t="kSeries"></span></label>
   <label><input type="radio" name="kind" id="kSingle" value="single"> <span data-t="kSingle"></span></label>
@@ -251,6 +254,15 @@ en:{
  syncNotSet:'Not connected: purchases stay on this device only.',syncBusy:'Syncing…',syncOk:tm=>`Synced at ${tm}.`,
  syncOffline:'No connection: changes are kept here and will sync when you are back online.',syncBad:'GitHub refused this token: check it and connect again.',
  syncErr:'Sync failed: ',syncPending:'Changes waiting to sync.',syncStopQ:'Disconnect? This device keeps its purchases but stops syncing.',syncNeedTok:'Paste the token first.',
+ addBc:'Scan the barcode',bcHint:'Photograph the barcode on the back cover, close up and straight, filling most of the picture.',
+ bcReading:'Reading the barcode…',bcNone:'No barcode found in this photo. Hold the phone straight, close to the barcode, without glare, and try again.',
+ bcLook:c=>`Barcode ${c}: looking it up…`,bcFilled:c=>`Barcode ${c}: details filled in. Check them, then tap “Add to my collection”.`,
+ bcPart:c=>`Barcode ${c}: only part of the details were found. Complete them, then tap “Add to my collection”.`,
+ bcNotFound:c=>`Barcode ${c} read, but no book was found for it: type the details. The barcode is saved with the album.`,
+ bcOffline:c=>`Barcode ${c} read. No connection to look it up: type the details. The barcode is saved with the album.`,
+ bcNoLookup:c=>`Barcode ${c} read. Looking it up works in the vinopedia.wine version; here, use “Read the cover with a photo”. The barcode is saved with the album.`,
+ bcKnown:(c,d)=>`Barcode ${c}: you already added this album${d?' on '+d:''}.`,
+ backBrowse:'‹ Back to Browse',prevAlb:'Previous album',nextAlb:'Next album',
  buysH:'Recent purchases',copyBuys:'Copy the list',copyHint:'Paste it to Claude to update your BD List spreadsheet.',
  copied:'Copied. Paste it to Claude to update your BD List spreadsheet.',copyBlocked:'Copying was blocked here: select the list above and copy it by hand.',
  browseBy:'Browse by',bySeries:'By series',byAuthor:'By author',byTitle:'By title',filterPh:'Filter…',filter:'Filter',show:'Show',all:'All',owned:'Owned',missing:'Missing',
@@ -276,7 +288,7 @@ en:{
  notReadable:'Could not read this cover: type the details instead.',errNotGrantedAdd:'Cover reading was not allowed: type the details.',
  errOfflineAdd:'No connection: type the details or use Scan Text.',errCover:'Could not read the cover: ',
  noteCovers:'Covers come from Open Library when it has them (about half of the albums) and need a connection the first time; the others show a drawn card.',
- noteNoCovers:'Covers are only shown in the vinopedia.wine version of this app; here each album shows a drawn card.',
+ noteNoCovers:'Here, albums show the covers you photographed; the others show a drawn card. The vinopedia.wine version also finds covers online.',
  back:'‹ Back',nAlbums:n=>`${n} album${n>1?'s':''}`,nothingFilter:'Nothing to show with this filter.',nSeries:n=>`${n} series`,
  ofOwned:(o,n)=>`${o} of ${n} owned`,nAuthors:n=>`${n} authors`,authorCount:(n,s)=>`${n} owned · ${s} series`,
  showMore:n=>`Show more (${n} left)`,ownedBadge:c=>c>1?`✓ Owned ×${c}`:'✓ Owned',missBadge:'Missing',azLabel:'Jump to a letter',
@@ -315,6 +327,15 @@ fr:{
  syncNotSet:'Non connecté : les achats restent sur cet appareil seulement.',syncBusy:'Synchronisation…',syncOk:tm=>`Synchronisé à ${tm}.`,
  syncOffline:'Pas de connexion : les changements sont gardés ici et seront synchronisés au retour du réseau.',syncBad:'GitHub a refusé ce jeton : vérifiez-le et reconnectez.',
  syncErr:'Échec de la synchronisation : ',syncPending:'Changements en attente de synchronisation.',syncStopQ:'Déconnecter ? Cet appareil garde ses achats mais ne synchronise plus.',syncNeedTok:'Collez d’abord le jeton.',
+ addBc:'Scanner le code-barres',bcHint:'Photographiez le code-barres au dos, de près et bien droit, en remplissant presque toute l’image.',
+ bcReading:'Lecture du code-barres…',bcNone:'Aucun code-barres trouvé sur cette photo. Tenez le téléphone droit, près du code-barres, sans reflet, et réessayez.',
+ bcLook:c=>`Code-barres ${c} : recherche…`,bcFilled:c=>`Code-barres ${c} : informations remplies. Vérifiez-les, puis touchez « Ajouter à ma collection ».`,
+ bcPart:c=>`Code-barres ${c} : une partie seulement des informations a été trouvée. Complétez-les, puis touchez « Ajouter à ma collection ».`,
+ bcNotFound:c=>`Code-barres ${c} lu, mais aucun livre trouvé : tapez les informations. Le code-barres est gardé avec l’album.`,
+ bcOffline:c=>`Code-barres ${c} lu. Pas de connexion pour le rechercher : tapez les informations. Le code-barres est gardé avec l’album.`,
+ bcNoLookup:c=>`Code-barres ${c} lu. La recherche fonctionne dans la version vinopedia.wine ; ici, utilisez « Lire la couverture avec une photo ». Le code-barres est gardé avec l’album.`,
+ bcKnown:(c,d)=>`Code-barres ${c} : vous avez déjà ajouté cet album${d?' le '+d:''}.`,
+ backBrowse:'‹ Retour à Parcourir',prevAlb:'Album précédent',nextAlb:'Album suivant',
  buysH:'Achats récents',copyBuys:'Copier la liste',copyHint:'Collez-la dans Claude pour mettre à jour votre tableau BD List.',
  copied:'Copiée. Collez-la dans Claude pour mettre à jour votre tableau BD List.',copyBlocked:'La copie est bloquée ici : sélectionnez la liste ci-dessus et copiez-la à la main.',
  browseBy:'Parcourir par',bySeries:'Par série',byAuthor:'Par auteur',byTitle:'Par titre',filterPh:'Filtrer…',filter:'Filtrer',show:'Afficher',all:'Tous',owned:'Possédés',missing:'Manquants',
@@ -340,7 +361,7 @@ fr:{
  notReadable:'Impossible de lire cette couverture : tapez plutôt les informations.',errNotGrantedAdd:'La lecture de couverture n’a pas été autorisée : tapez les informations.',
  errOfflineAdd:'Pas de connexion : tapez les informations ou utilisez « Scanner le texte ».',errCover:'Impossible de lire la couverture : ',
  noteCovers:'Les couvertures viennent d’Open Library quand il les a (environ la moitié des albums) et demandent une connexion la première fois ; les autres albums ont une carte dessinée.',
- noteNoCovers:'Les couvertures ne s’affichent que dans la version vinopedia.wine de cette application ; ici chaque album a une carte dessinée.',
+ noteNoCovers:'Ici, les albums montrent les couvertures que vous avez photographiées ; les autres ont une carte dessinée. La version vinopedia.wine trouve aussi les couvertures en ligne.',
  back:'‹ Retour',nAlbums:n=>`${n} album${n>1?'s':''}`,nothingFilter:'Rien à afficher avec ce filtre.',nSeries:n=>`${n} séries`,
  ofOwned:(o,n)=>`${o} sur ${n} possédés`,nAuthors:n=>`${n} auteurs`,authorCount:(n,s)=>`${n} possédés · ${s} séries`,
  showMore:n=>`Afficher plus (encore ${n})`,ownedBadge:c=>c>1?`✓ Possédé ×${c}`:'✓ Possédé',missBadge:'Manquant',azLabel:'Aller à une lettre',
@@ -378,6 +399,7 @@ const nOf=v=>v?(v.n??1):0;
 let gone={};            // id -> {series,tome,title,k,date,ts}: copies sold or given away
 // purchases and removals made before this moment are already in the built-in list (spreadsheet update)
 const SYNC=1798635844000,fresh=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v&&!(v.ts&&v.ts<=SYNC)));
+const MYCOV=new Set([]),CVP='zz-cv-';let myCov={};
 const RMP='zz-rm-',rmOf=v=>v?(v.k||0):0;
 const copies=x=>{const id=idOf(x);return Math.max(0,x.c+nOf(bought[id])-rmOf(gone[id]))};
 const isGone=x=>copies(x)===0&&rmOf(gone[idOf(x)])>0;
@@ -408,7 +430,12 @@ function findTome(S,tome,title){
  if(title){const f=fold(title);if(f.length>=3){const x=S.tomes.find(x=>x.ti&&(fold(x.ti)===f||fold(x.ti).includes(f)||f.includes(fold(x.ti))&&fold(x.ti).length>=5));if(x)return x}}
  return null}
 
-let lastShow=null;
+let lastShow=null,nav=null;   // nav: {list,i,y} when an album was opened from Browse
+const mine=x=>{const id=idOf(x);return myCov[id]||(MYCOV.has(id)?'covers/'+id+'.jpg':'')};
+function navGo(d){if(!nav)return;const i=nav.i+d;if(i<0||i>=nav.list.length)return;nav.i=i;const x=nav.list[i];show(x.S,x)}
+function backToBrowse(){const n=nav;tab('browse');
+ const go=()=>{const c=n&&document.querySelector(`#bOut .card[data-i="${n.i}"]`);if(c)c.scrollIntoView({block:'center',behavior:'instant'});else scrollTo({top:n?n.y:0,behavior:'instant'})};
+ go();requestAnimationFrame(go)}
 function show(S,x,extra,quiet){
  lastShow=[S,x,extra];const out=$('out');out.hidden=false;$('clr1row').hidden=false;
  let v,cls,line='';
@@ -426,8 +453,12 @@ function show(S,x,extra,quiet){
  if(S){const ms=S.tomes.filter(y=>copies(y)===0&&!isGone(y));
   ml=ms.length?`<h3>${t('stillMissing',ms.length)}</h3><ul class="ml">`+ms.map(y=>`<li${y===x?' class="on"':''}><span class="t">${esc(y.t===''?'–':y.t)}</span><span>${esc(y.ti||t('titleUnknown'))}</span></li>`).join('')+'</ul>'
    :`<h3 class="done">${t('allTomes')}</h3>`}
- out.innerHTML=`<div class="verdict ${cls}">${v}</div>${COVERS&&x?'<img class="rcov" alt="" hidden>':''}${line}${act}${ml}${chips}`;
- if(COVERS&&x){const im=out.querySelector('.rcov');im.onload=()=>{im.hidden=false};im.onerror=()=>{im.hidden=true};wantCover(x,u=>{if(im.isConnected)im.src=u},null,true)}
+ const nv=nav&&!$('vCheck').hidden?`<div class="nav3"><button class="bk" id="navBack">${t('backBrowse')}</button><button id="navPrev" aria-label="${esc(t('prevAlb'))}"${nav.i>0?'':' disabled'}>‹</button><button id="navNext" aria-label="${esc(t('nextAlb'))}"${nav.i<nav.list.length-1?'':' disabled'}>›</button></div>`:'';
+ const mc=x&&mine(x);
+ out.innerHTML=`${nv}<div class="verdict ${cls}">${v}</div>${(COVERS||mc)&&x?'<img class="rcov" alt="" hidden>':''}${line}${act}${ml}${chips}`;
+ if(nv){$('navBack').onclick=backToBrowse;$('navPrev').onclick=()=>navGo(-1);$('navNext').onclick=()=>navGo(1)}
+ if((COVERS||mc)&&x){const im=out.querySelector('.rcov');im.onload=()=>{im.hidden=false};im.onerror=()=>{im.hidden=true;if(mc&&COVERS&&im.src.indexOf('covers/')>=0)wantCover(x,u=>{if(im.isConnected)im.src=u},null,true)};
+  if(mc)im.src=mc;else wantCover(x,u=>{if(im.isConnected)im.src=u},null,true)}
  out.querySelectorAll('.chip').forEach(b=>b.onclick=()=>show(S,S.tomes[+b.dataset.i]));
  $('buy')&&($('buy').onclick=()=>mark(S,x,1));
  $('unbuy')&&($('unbuy').onclick=()=>mark(S,x,-1));
@@ -537,7 +568,7 @@ async function mark(S,x,delta){
 function alert0(m){$('prev').style.display='flex';$('status').textContent=m}
 (async()=>{const c=window.claude;if(!c||OFF)return;db=await c.use('db');if(!db)return;
  const tm=setTimeout(()=>{},10000);
- db.collection('bought').onSnapshot(s=>{clearTimeout(tm);bought={};gone={};for(const d of s.docs){if(d.id.startsWith(RMP))gone[d.id.slice(RMP.length)]=d.data();else bought[d.id]=d.data()}bought=fresh(bought);gone=fresh(gone);refresh()},()=>clearTimeout(tm))})();
+ db.collection('bought').onSnapshot(s=>{clearTimeout(tm);bought={};gone={};for(const d of s.docs){if(d.id.startsWith(RMP))gone[d.id.slice(RMP.length)]=d.data();else if(d.id.startsWith(CVP)){const v=d.data();if(v&&v.img)myCov[d.id.slice(CVP.length)]=v.img}else bought[d.id]=d.data()}bought=fresh(bought);gone=fresh(gone);refresh()},()=>clearTimeout(tm))})();
 
 // ---- search
 const STOP=new Set('les des une the tome dans pour avec aux par sur vol volume editions edition dupuis dargaud casterman lombard glenat delcourt soleil bamboo album'.split(' '));
@@ -557,12 +588,12 @@ function runSearch(){
  const ul=$('res');hits=search($('q').value);
  if(fold($('q').value).length<2){ul.innerHTML='';return}
  ul.innerHTML=hits.map((x,i)=>`<li data-i="${i}"><span class="t">${esc(x.t)}</span><span><b>${esc(x.S.s)}</b> ${x.ti!==x.S.s?esc(x.ti):''}</span> <span class="${copies(x)>0?'y':'x'}">${copies(x)>0?'✓':'✗'}</span></li>`).join('')||`<li>${t('nothingFound')}</li>`;
- ul.querySelectorAll('li[data-i]').forEach(li=>li.onclick=()=>{const x=hits[+li.dataset.i];show(x.S,x)})}
+ ul.querySelectorAll('li[data-i]').forEach(li=>li.onclick=()=>{const x=hits[+li.dataset.i];nav=null;show(x.S,x)})}
 $('q').addEventListener('input',runSearch);
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch();if(hits[0]){show(hits[0].S,hits[0]);$('q').blur()}}});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch();if(hits[0]){nav=null;show(hits[0].S,hits[0]);$('q').blur()}}});
 function clearOut(){const o=$('out');o.hidden=true;o.innerHTML=''}
 $('clr2').onclick=()=>{$('q').value='';$('res').innerHTML='';clearOut();$('q').focus()};
-$('clr1').onclick=()=>{$('prev').style.display='none';$('status').textContent='';$('read').textContent='';$('thumb').removeAttribute('src');$('clr1row').hidden=true;clearOut();scrollTo(0,0)};
+$('clr1').onclick=()=>{nav=null;$('prev').style.display='none';$('status').textContent='';$('read').textContent='';$('thumb').removeAttribute('src');$('clr1row').hidden=true;clearOut();scrollTo(0,0)};
 
 // ---- purchases
 function renderBuys(){
@@ -587,13 +618,13 @@ async function removePurchase(id){const old=bought[id];if(!old)return;const n=ol
 // ---- add a purchase
 function fillSer(){$('serList').innerHTML=D.map(S=>`<option value="${esc(S.s)}">`).join('')}
 fillSer();
-let editId=null;
+let editId=null,pendingIsbn='',pendingCov='',pendingCovUrl='';
 function setKind(single){$('kSingle').checked=single;$('kSeries').checked=!single;
  $('serBlock').hidden=single;$('tomeBox').hidden=single;$('twoRow').classList.toggle('one',single);
  $('tiLab').textContent=t(single?'lTitle':'lAlbum');$('aTi').placeholder=t(single?'phTitleSingle':'phTitleOpt')}
 function formButtons(){$('addGo').textContent=t(editId?'save':'addGo');$('addClr').textContent=t(editId?'cancel':'clear')}
 for(const r of ['kSeries','kSingle'])$(r).onchange=()=>setKind($('kSingle').checked);
-function clearForm(m=true){for(const i of ['aS','aT','aTi','aA'])$(i).value='';if(m)$('addMsg').textContent='';
+function clearForm(m=true){for(const i of ['aS','aT','aTi','aA'])$(i).value='';if(m)$('addMsg').textContent='';pendingIsbn=pendingCov=pendingCovUrl='';
  editId=null;formButtons();setKind(false)}
 $('addClr').onclick=()=>clearForm();
 function editBuy(id){const v=bought[id];if(!v)return;clearForm();editId=id;
@@ -617,6 +648,8 @@ $('addGo').onclick=async()=>{
  const msg=$('addMsg'),r=resolve();
  if(r.err){msg.textContent=r.err;$(r.focus).focus();return}
  const {S,x,rec,id}=r;let justAdded=false;
+ if(pendingIsbn)rec.isbn=pendingIsbn;else if(editId&&bought[editId]?.isbn)rec.isbn=bought[editId].isbn;
+ const pc=pendingCov,pu=pendingCovUrl;
  try{
   if(editId){const old=bought[editId]||{};
    const n=(old.n||1)+(id!==editId?nOf(bought[id]):0);
@@ -628,6 +661,7 @@ $('addGo').onclick=async()=>{
    const what=`${rec.oneshot?rec.title:rec.series}${!rec.oneshot&&rec.tome?' '+t('tomeLc')+' '+rec.tome:''}${!rec.oneshot&&rec.title?' · '+rec.title:''}`;justAdded=true;
    msg.textContent=x?t('addedExisting',what,copies(x)):t('addedNew',what+(rec.oneshot?t('kSingleNote'):S?t('kNotList'):t('kNewSeries')))}
   clearForm(false);
+  if(pc)saveCov(id,pc,true);else if(pu&&COVERS&&!cov[id]){cov[id]=pu;try{localStorage.setItem(COVK,JSON.stringify(cov))}catch(e){}}
   const S2=D.find(z=>z.s===rec.series),y=S2&&S2.tomes.find(z=>idOf(z)===id);if(y)show(S2,y,{added:justAdded})}
  catch(e){msg.textContent=t('couldNotSave')+(e.message||e.code)}};
 
@@ -637,7 +671,7 @@ async function readCover(blob){
   if(!sample)throw new Error(t('coverUnavail'));
   const lim=await sample.limits();if(!lim.images)throw new Error(t('imageUnavail'));
   const prompt=`This photo shows the front cover of a French-language comic album (bande dessinée), seen in a bookshop. Read it.
-Return JSON only: {"series": string|null (series name as printed), "tome": string|null (tome/volume number as digits, e.g. "12"; null if none printed), "title": string|null (album title), "authors": string|null, "one_shot": boolean (true if this is a standalone album, e.g. a graphic novel or one-shot, not a numbered volume of a series), "matched_series": string|null, "notes": string}
+Return JSON only: {"series": string|null (series name as printed), "tome": string|null (tome/volume number as digits, e.g. "12"; null if none printed), "title": string|null (album title), "authors": string|null, "one_shot": boolean (true if this is a standalone album, e.g. a graphic novel or one-shot, not a numbered volume of a series), "matched_series": string|null, "cover_box": [left, top, right, bottom] | null (the front cover's edges as fractions 0-1 of the photo's width and height, tight around the cover only, excluding hands, shelf and background), "notes": string}
 For "matched_series", pick the ONE exact name from this list that is the same series, or null if the series is not in the list (do not force a match; spin-offs like "Thorgal Saga" or "Blueberry jeunesse" are separate series):
 ${D.map(S=>S.s).join('\n')}`;
   return await sample.json(prompt,{images:[blob],modelTier:'default'})}
@@ -645,8 +679,19 @@ async function shrink(file,thumb=true){const url=URL.createObjectURL(file);const
  const k=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight));const cv=document.createElement('canvas');
  cv.width=Math.round(img.naturalWidth*k);cv.height=Math.round(img.naturalHeight*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
  if(thumb)$('thumb').src=url;return new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
+// crop the photo to the cover Claude located, as a small JPEG for the Browse cards
+async function cropCover(blob,b){
+ if(!Array.isArray(b)||b.length!==4||b.some(v=>typeof v!=='number'||!isFinite(v)))return '';
+ let [l,tp,r,bt]=b.map(v=>Math.min(1,Math.max(0,v)));if(r-l<.15||bt-tp<.15)return '';
+ const img=await createImageBitmap(blob),W=img.width,H=img.height;
+ const sx=l*W,sy=tp*H,sw=(r-l)*W,sh=(bt-tp)*H,k=Math.min(1,420/sh,320/sw);
+ const cv=document.createElement('canvas');cv.width=Math.round(sw*k);cv.height=Math.round(sh*k);
+ cv.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.78)}
+async function saveCov(id,url,replace){if(!url||(!replace&&myCov[id]))return;myCov[id]=url;
+ if(!OFF&&db)try{await db.doc('bought/'+CVP+id).set({img:url,ts:Date.now()})}catch(e){}
+ if(!$('vBrowse').hidden)renderBrowse()}
 $('cam').addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;e.target.value='';
+ const f=e.target.files[0];if(!f)return;e.target.value='';nav=null;
  $('prev').style.display='flex';$('clr1row').hidden=false;$('status').textContent=t('reading');$('read').textContent='';
  try{
   const blob=await shrink(f);
@@ -657,22 +702,117 @@ $('cam').addEventListener('change',async e=>{
   $('status').textContent=t('done');
   if(!S){show(null,null,{series:r.series,title:r.title,tome:r.tome,authors:r.authors,one_shot:r.one_shot});return}
   const x=findTome(S,r.tome,r.title);
+  if(x)cropCover(blob,r.cover_box).then(u=>saveCov(idOf(x),u)).catch(()=>{});
   show(S,x,{tome:r.tome,title:r.title,authors:r.authors,one_shot:r.one_shot,why:r.tome?'tomeNotInList':'noTomeRead',whyN:r.tome});
  }catch(err){$('status').textContent=err?.code==='not_granted'?t('errNotGranted'):err?.code==='rate_limited'?t('errRate'):(navigator.onLine===false?t('errOffline'):t('errPhoto')+(err?.message||err))}
 });
 $('camAdd').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;e.target.value='';const msg=$('addMsg');msg.textContent=t('reading');
- try{const r=await readCover(await shrink(f,false));
+ try{const blob=await shrink(f,false),r=await readCover(blob);
+  pendingCov=await cropCover(blob,r.cover_box).catch(()=>'');
   const single=!!r.one_shot&&!r.matched_series&&!r.tome;setKind(single);
   $('aS').value=single?'':(r.matched_series||r.series||'');$('aT').value=single?'':String(r.tome??'').replace(/^0+(?=\d)/,'');$('aTi').value=single?(r.title||r.series||''):(r.title||'');$('aA').value=r.authors||'';
   msg.textContent=(r.series||r.title)?t('checkThenAdd'):t('notReadable')}
  catch(err){msg.textContent=err?.code==='not_granted'?t('errNotGrantedAdd'):navigator.onLine===false?t('errOfflineAdd'):t('errCover')+(err?.message||err)}});
+// ---- barcode (EAN-13: books carry their ISBN as one), read from a photo on the phone itself
+const EANL=['3211','2221','2122','1411','1132','1231','1114','1312','1213','3112'].map(p=>[...p].map(Number));
+const EANG=EANL.map(p=>p.slice().reverse());
+const EANP=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLG','LGLGLG','LGLGGL','LGGLGL'];
+function eanOk(c){if(!/^\d{13}$/.test(c))return false;let s=0;for(let i=0;i<12;i++)s+=(+c[i])*(i%2?3:1);return (10-s%10)%10===+c[12]}
+function eanRuns(runs,first){   // runs: widths, first: index of a dark run
+ const out=[];
+ for(let i=first;i+59<=runs.length;i+=2){
+  if(i>0&&runs[i-1]<runs[i]*3)continue;   // needs a light margin before the start bars
+  let tot=0;for(let j=i;j<i+59;j++)tot+=runs[j];const m=tot/95;
+  const g=[i,i+1,i+2,i+27,i+28,i+29,i+30,i+31,i+56,i+57,i+58];if(g.some(j=>runs[j]<m*.4||runs[j]>m*2))continue;
+  let par='',d='',bad=false;
+  const dig=(j,sets)=>{const w=runs.slice(j,j+4),s=w[0]+w[1]+w[2]+w[3],n=w.map(v=>v*7/s);let best=null,bd=9,second=9;
+   for(const [nm,set] of sets)for(let k=0;k<10;k++){const p=set[k];const dd=Math.abs(n[0]-p[0])+Math.abs(n[1]-p[1])+Math.abs(n[2]-p[2])+Math.abs(n[3]-p[3]);
+    if(dd<bd){second=bd;bd=dd;best=[nm,k]}else if(dd<second)second=dd}
+   return bd<1.6&&second-bd>.25?best:null};
+  for(let k=0;k<6&&!bad;k++){const r=dig(i+3+4*k,[['L',EANL],['G',EANG]]);if(!r)bad=true;else{par+=r[0];d+=r[1]}}
+  for(let k=0;k<6&&!bad;k++){const r=dig(i+32+4*k,[['R',EANL]]);if(!r)bad=true;else d+=r[1]}
+  if(bad)continue;const f=EANP.indexOf(par);if(f<0)continue;const c=f+d;if(eanOk(c))out.push(c)}
+ return out}
+function eanLine(px,n){   // px: luminance along one line
+ const W=Math.max(15,n>>4|1),half=W>>1,cs=new Float64Array(n+1);for(let i=0;i<n;i++)cs[i+1]=cs[i]+px[i];
+ const runs=[];let cur=-1,len=0,firstDark=-1;
+ for(let i=0;i<n;i++){const a=Math.max(0,i-half),b=Math.min(n,i+half+1),mean=(cs[b]-cs[a])/(b-a);const dk=px[i]<mean-4?1:0;
+  if(dk===cur)len++;else{if(cur>=0)runs.push(len);if(dk&&firstDark<0)firstDark=runs.length;cur=dk;len=1}}
+ runs.push(len);
+ const res=[];
+ // forward: dark runs sit at firstDark, firstDark+2, …
+ if(firstDark>=0){for(let s=firstDark;s<firstDark+2;s++)if((s-firstDark)%2===0)res.push(...eanRuns(runs,s))}
+ const rv=runs.slice().reverse();   // reversed: the line read the other way
+ res.push(...eanRuns(rv,(runs.length-1-firstDark)%2));
+ return res}
+async function readBarcode(file){
+ const bmp=await createImageBitmap(file);
+ if('BarcodeDetector' in window)try{const det=new BarcodeDetector({formats:['ean_13']});const r=await det.detect(bmp);const c=r.map(x=>x.rawValue).find(eanOk);if(c)return c}catch(e){}
+ const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),W=Math.round(bmp.width*k),H=Math.round(bmp.height*k);
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0,W,H);
+ const d=g.getImageData(0,0,W,H).data,lum=new Float32Array(W*H);for(let i=0,j=0;i<lum.length;i++,j+=4)lum[i]=d[j]*.3+d[j+1]*.59+d[j+2]*.11;
+ const votes=new Map();const vote=c=>{votes.set(c,(votes.get(c)||0)+1)};
+ const row=new Float32Array(W),col=new Float32Array(H);
+ for(let f=.06;f<.95;f+=.03){
+  const y=Math.round(H*f);for(let x=0;x<W;x++)row[x]=lum[y*W+x];eanLine(row,W).forEach(vote);
+  const x0=Math.round(W*f);for(let y2=0;y2<H;y2++)col[y2]=lum[y2*W+x0];eanLine(col,H).forEach(vote)}
+ let best='',bn=0;for(const [c,n] of votes)if(n>bn){bn=n;best=c}
+ return best}
+// look the ISBN up (vinopedia version only: claude.ai pages cannot reach other sites).
+// BnF (French national library) has every book published in France, with series and tome; Open Library adds a cover picture.
+async function isbnInfo(c){
+ const get=async(u,xml)=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),10000);try{const r=await fetch(u,{signal:ac.signal});return r.ok?(xml?await r.text():await r.json()):null}catch(e){return null}finally{clearTimeout(tm)}};
+ const [bx,ol]=await Promise.all([get('https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&recordSchema=unimarcXchange&maximumRecords=1&query='+encodeURIComponent('bib.isbn adj "'+c+'"'),1),
+  get('https://openlibrary.org/search.json?isbn='+c+'&fields=title,subtitle,author_name,cover_i,series')]);
+ const o=ol&&ol.docs&&ol.docs[0];let I=null;
+ if(bx){const x=new DOMParser().parseFromString(bx,'text/xml');
+  const fld=tag=>[...x.getElementsByTagNameNS('*','datafield')].filter(d=>d.getAttribute('tag')===tag);
+  const sub=(d,code)=>{const e=d&&[...d.getElementsByTagNameNS('*','subfield')].find(s=>s.getAttribute('code')===code);return e?e.textContent.trim():''};
+  const f200=fld('200')[0];
+  if(f200){const ser=fld('461')[0]||fld('225')[0];
+   I={title:sub(f200,'a').replace(/\s*\[.*?\]\s*/g,'').trim(),subtitle:sub(f200,'e'),series:ser?sub(ser,'t')||sub(ser,'a'):'',tome:ser?sub(ser,'v').replace(/^\D+/,''):'',
+    authors:[...fld('700'),...fld('701'),...fld('702')].map(d=>[sub(d,'b'),sub(d,'a')].filter(Boolean).join(' ')).filter(Boolean).join(', ')}}}
+ if(!I&&o)I={title:o.title||'',subtitle:o.subtitle||'',series:(o.series&&o.series[0])||'',tome:'',authors:(o.author_name||[]).join(', ')};
+ if(!I)return bx===null&&ol===null?{offline:true}:null;
+ I.cover=o&&o.cover_i?`https://covers.openlibrary.org/b/id/${o.cover_i}-M.jpg`:'';
+ return I}
+// turn what the look-up found into the form's series / tome / title
+function fillFromInfo(I){
+ if(I.series){const S0=findSeries(I.series);if(S0){const x0=findTome(S0,I.tome,I.title);
+  if(x0||I.tome){setKind(false);$('aS').value=S0.s;$('aT').value=x0?String(x0.t):I.tome;$('aTi').value=x0?(x0.ti===S0.s?'':x0.ti):I.title;if(I.authors&&!$('aA').value)$('aA').value=I.authors;return !!x0}}
+  if(I.tome){setKind(false);$('aS').value=I.series;$('aT').value=I.tome;$('aTi').value=I.title;if(I.authors&&!$('aA').value)$('aA').value=I.authors;return false}}
+ const full=[I.series,I.title,I.subtitle].filter(Boolean).join(' - ');
+ const nm=full.match(/(?:\btome|\bt\.?|\bvol(?:ume)?\.?|\bn°|#)\s*(\d{1,3})\b/i)||full.match(/\b(\d{1,3})\b(?!\s*(?:€|ans|pages))/);const n=nm?nm[1]:'';
+ let S=null,x=null;
+ for(const q of [full,I.title,I.series].filter(Boolean)){const h=search(q).find(y=>fold(full).includes(fold(bare(y.S.s)))||fold(full).includes(fold(y.S.s)));if(h){S=h.S;break}}
+ if(S){x=findTome(S,n,I.subtitle||I.title.replace(/.*?(?:tome|t\.?)\s*\d+\s*[-:–.]?\s*/i,''))}
+ if(S){setKind(S.tomes.length===1&&S.tomes[0].t==='');$('aS').value=S.s;$('aT').value=x?String(x.t):n;$('aTi').value=x?(x.ti===S.s?'':x.ti):(I.subtitle||'')}
+ else if(n){setKind(false);$('aS').value=(I.series||I.title.split(/\s+(?:-|–|:)\s+|,?\s+(?:tome|t\.?)\s*\d/i)[0]).trim();$('aT').value=n;$('aTi').value=I.subtitle||(I.title.split(/\s+(?:-|–|:)\s+/).slice(-1)[0]!==I.title?I.title.split(/\s+(?:-|–|:)\s+/).slice(-1)[0]:'')}
+ else{setKind(true);$('aTi').value=[I.title,I.subtitle].filter(Boolean).join(' : ')}
+ if(I.authors&&!$('aA').value)$('aA').value=I.authors;
+ return !!(S&&x)}
+$('bcAdd').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';const msg=$('addMsg');msg.textContent=t('bcReading');
+ let c='';try{c=await readBarcode(f)}catch(err){}
+ if(!c){msg.textContent=t('bcNone');return}
+ const keep=editId;if(!keep)clearForm(false);pendingIsbn=c;
+ const known=Object.values(bought).find(v=>v&&v.isbn===c);
+ if(known&&!keep){setKind(!!known.oneshot);$('aS').value=known.oneshot?'':known.series||'';$('aT').value=known.tome||'';$('aTi').value=known.title||'';$('aA').value=known.author||'';msg.textContent=t('bcKnown',c,known.date);return}
+ if(!OFF){msg.textContent=t('bcNoLookup',c);return}
+ if(navigator.onLine===false){msg.textContent=t('bcOffline',c);return}
+ msg.textContent=t('bcLook',c);
+ const I=await isbnInfo(c);
+ if(!I){msg.textContent=t('bcNotFound',c);return}
+ if(I.offline){msg.textContent=t('bcOffline',c);return}
+ pendingCovUrl=I.cover||`https://covers.openlibrary.org/b/isbn/${c}-M.jpg?default=false`;
+ msg.textContent=fillFromInfo(I)?t('bcFilled',c):t('bcPart',c)});
 // ---- tabs
 function tab(b){const br=b==='browse';if(!br&&selMode)setSel(false);$('vCheck').hidden=br;$('vBrowse').hidden=!br;
  $('tabCheck').classList.toggle('on',!br);$('tabBrowse').classList.toggle('on',br);
  $('tabCheck').setAttribute('aria-pressed',!br);$('tabBrowse').setAttribute('aria-pressed',br);
  if(br)renderBrowse();scrollTo(0,0)}
-$('tabCheck').onclick=()=>tab('check');$('tabBrowse').onclick=()=>tab('browse');
+$('tabCheck').onclick=()=>{if(nav&&lastShow&&!$('out').hidden){tab('check');show(...lastShow,true)}else tab('check')};$('tabBrowse').onclick=()=>tab('browse');
 
 // ---- covers (Open Library, only in the vinopedia version: claude.ai pages cannot load outside pictures)
 const COVERS=OFF,COVK='bd-cov-v2';let cov={};try{cov=JSON.parse(localStorage.getItem(COVK)||'{}')}catch(e){}
@@ -731,7 +871,8 @@ function grid(list,withSeries){
 function wire(out){
  out.querySelectorAll('.card').forEach(c=>{const img=c.querySelector('img');img.onload=()=>{img.hidden=false};img.onerror=()=>{img.hidden=true};
   const x=cardX[+c.dataset.i];hold(c,()=>toggleSel('a:'+idOf(x),c));
-  c.onclick=()=>{if(held())return;if(selMode){toggleSel('a:'+idOf(x),c);return}tab('check');show(x.S,x)};if(COVERS&&io)io.observe(c)})}
+  c.onclick=()=>{if(held())return;if(selMode){toggleSel('a:'+idOf(x),c);return}nav={list:cardX.slice(),i:+c.dataset.i,y:scrollY};tab('check');show(x.S,x)};
+  const mc=mine(x);if(mc){img.src=mc;if(COVERS)img.onerror=()=>{img.hidden=true;wantCover(x,u=>{img.src=u},c)}}else if(COVERS&&io)io.observe(c)})}
 // ---- selecting albums / series to remove (press and hold, or the Select button)
 let selMode=false,lp=0;const sel=new Set();
 const held=()=>{if(Date.now()-lp<700){lp=0;return true}return false};
