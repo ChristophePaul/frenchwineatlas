@@ -451,19 +451,19 @@ const B1=[345,480,612], tilt=(p,g,y=262)=>LV.forEach((l,i)=>T(p+'l'+i,l[0],y,l[1
 const pale={yeast:'#b5651d',cloudy:'#cdbb82'};
 const FILMS={
 red:{sug:[220,2],hash:'rouge',mk:['sq','#6c151d'],accent:'#7a1220',grape:C.grape,must:C.juice,press:C.wine,skins:1,f0:'#d98a9a',f1:C.wine,wine:C.wine,age0:'#8e1c3f',yeast:C.gold,sea:'SUANS',
- s:[['grow',12],['pick',9],['crush',8],['ferment',10],['press',8],['age',9],['bottle',9.5],['enjoy',9]]},
+ s:[['grow',12],['pick',9],['crush',8],['ferment',11],['press',8],['age',9],['bottle',9.5],['enjoy',9]]},
 white:{sug:[204,2],hash:'blanc',mk:['sq','#b3d572'],accent:'#5f7a16',...pale,grape:'#c9bd4e',press:'#e8da86',f0:'#ecdf9c',f1:'#e8d25c',wine:'#e8d25c',age0:'#ecdf9c',sea:'ANSU',
- s:[['grow',12],['pick',9],['press',8],['settle',9],['ferment',10],['age',9],['bottle',9.5],['enjoy',9]]},
+ s:[['grow',12],['pick',9],['press',8],['settle',9],['ferment',11],['age',9],['bottle',9.5],['enjoy',9]]},
 rose:{sug:[212,2],hash:'rose',mk:['sq','#f0a7ae'],accent:'#b44a60',...pale,grape:C.grape,must:'#f3e0c6',press:'#f2aeb0',f0:'#f2aeb0',f1:'#ee9ca6',wine:'#ee9ca6',age0:'#f2aeb0',vat:1,sea:'ANS',glass:'#f0a7ae',
- s:[['grow',12],['pick',9],['crush',8],['soak',8.5],['press',8],['ferment',10],['age',8],['bottle',9.5],['enjoy',9]]},
+ s:[['grow',12],['pick',9],['crush',8],['soak',8.5],['press',8],['ferment',11],['age',8],['bottle',9.5],['enjoy',9]]},
 sweet:{sug:[360,125],hash:'liquoreux',mk:['sq','#e8c72b'],accent:'#8f6206',...pale,yeast:'#8a4a12',grape:'#d3bb4a',pick:'#94603a',press:'#e8b84a',f0:'#ecc566',f1:'#e2a52e',wine:'#dd9d24',age0:'#e8b84a',left:.45,autumn:1,sea:'NSUANSU',glass:'#e2ab3c',
- s:[['grow',12],['rot',10],['pick',9],['press',8],['ferment',9],['age',9.5],['bottle',9.5],['enjoy',9]]},
+ s:[['grow',12],['rot',10],['pick',9],['press',8],['ferment',10],['age',9.5],['bottle',9.5],['enjoy',9]]},
 champ:{sug:[178,2],hash:'champagne',mk:['ro','#b3d572'],accent:'#7d6212',...pale,grape:'#c9bd4e',press:'#ecdf9c',f0:'#ecdf9c',f1:'#ead988',wine:'#ead674',bub:1,
- s:[['grow',12],['pick',9],['press',8],['ferment',10],['blend',8.5],['second',10.5],['riddle',9.5],['disgorge',10.5],['enjoy',9]]},
+ s:[['grow',12],['pick',9],['press',8],['ferment',11],['blend',8.5],['second',10.5],['riddle',9.5],['disgorge',10.5],['enjoy',9]]},
 anc:{sug:[190,100],hash:'ancestrale',mk:['ro','#b3d572'],accent:'#7d6212',...pale,grape:'#c9bd4e',press:'#ecdf9c',f0:'#ecdf9c',f1:'#ead988',wine:'#ead674',left:.45,cap:1,quick:1,bub:1,
- s:[['grow',12],['pick',9],['press',8],['ferment',9],['bottle',9.5],['second',10],['enjoy',9]]},
+ s:[['grow',12],['pick',9],['press',8],['ferment',10],['bottle',9.5],['second',10],['enjoy',9]]},
 charmat:{sug:[178,2],hash:'cuve-close',mk:['ro','#b3d572'],accent:'#7d6212',...pale,grape:'#c9bd4e',press:'#ecdf9c',f0:'#ecdf9c',f1:'#ead988',wine:'#ead674',bub:1,
- s:[['grow',12],['pick',9],['press',8],['ferment',10],['tank',10],['bottle',9.5],['enjoy',9]]}};
+ s:[['grow',12],['pick',9],['press',8],['ferment',11],['tank',10],['bottle',9.5],['enjoy',9]]}};
 const rnd=(i,k=1)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)}; // steady scatter
 /* seasons seen through a round window: S spring, U summer, A autumn, N winter */
 const SEA={S:['#cfe4e6','#9bbf4a','#a9c05e',1],U:['#bfe0ea','#5f8a24','#8fae44',1],A:['#ecd9b4','#c9772a','#c2a75a',1],N:['#d5dbe0','#c9772a','#ffffff',0]};
@@ -522,7 +522,8 @@ const ferm=(p,o)=>{const L=o.left||0,TE=L?6:8.6,wall=o.closed?26:16;return[room(
   for(let i=0;i<nb;i++){const q=(s*(o.closed?.3:.55)+rnd(i,7))%1;A(p+'b'+i,{cx:392+rnd(i,8)*184+Math.sin(q*9+i)*4,cy:mix(405,o.skins?232:210,q),r:3+i%4,opacity:o.closed?pr(s,1.5+i*.18,2.3+i*.18):pr(s,1.5,2.6)*(1-quiet)})}
   for(let i=0;i<4;i++){const q=(s*.5+i/4)%1;A(p+'f'+i,{cx:483+Math.sin(q*6+i)*9,cy:mix(92,40,q),r:4+q*7,opacity:o.closed?0:pr(s,2,3)*(1-q)*(1-quiet)})}
  }]};
-K.ferment=()=>ferm('f',{skins:P.skins,left:P.left,f0:P.f0,f1:P.f1});
+/* one second's pause first, so the starting sugar level can be read */
+K.ferment=()=>{const[g,u]=ferm('f',{skins:P.skins,left:P.left,f0:P.f0,f1:P.f1});return[g,s=>u(Math.max(0,s-1))]};
 K.tank=()=>ferm('x',{closed:1,f0:P.f1,f1:P.wine});
 
 /* settling: the solids sink, the clear juice is drawn off */
