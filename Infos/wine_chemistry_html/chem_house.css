@@ -53,3 +53,20 @@ html:root caption{color:var(--h-gold-soft) !important;}
 html:root .figure img{border-color:var(--h-hair) !important;}
 html:root .figure figcaption,html:root .source-note{color:var(--h-muted) !important;}
 html:root .source-note{border-top-color:var(--h-hair) !important;}
+
+/* « Le saviez-vous ? » notes scattered through wine_chemistry_web.html (2026-12-31) */
+.fun-row{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 30px;padding:28px 24px}
+html:root .page .fun-note{position:relative;display:flex;gap:14px;align-items:flex-start;align-self:flex-start;flex:0 1 300px;margin:0;padding:20px 18px 16px;
+ background:#fbf3df;color:#3a1219;border:1px solid rgba(142,31,51,.22);border-radius:4px 14px 6px 12px;box-shadow:0 8px 18px rgba(60,15,25,.16);
+ transform:rotate(-1.8deg);transition:transform .25s ease}
+html:root .page .fun-note:nth-child(even){transform:rotate(1.5deg) translateY(10px)}
+html:root .page .fun-note:hover{transform:none}
+.fun-note::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#c9485f,#7d1a2c 70%);box-shadow:0 2px 4px rgba(40,5,12,.35)}
+.fun-ico{font-size:32px;line-height:1.1}
+html:root .page .fun-note p{margin:0;max-width:none;color:#3a1219}
+html:root .page .fun-note .fun-kick{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#80540f}
+html:root .page .fun-note .fun-title{font:italic 500 20px/1.25 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#8e1f33;margin:3px 0 4px}
+html:root .page .fun-note .fun-text{font-size:15px;line-height:1.45}
+@media(max-width:700px){.fun-row{padding:22px 16px;gap:20px}html:root .page .fun-note,html:root .page .fun-note:nth-child(even){transform:none;flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html:root .page .fun-note{transition:none}}
