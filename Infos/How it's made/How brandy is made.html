@@ -181,6 +181,27 @@
     border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.35); pointer-events:none; opacity:0; transition:opacity .12s; line-height:1.4}
   #tip b{color:#d4a72c}
   footer{text-align:center; color:var(--ink-soft); font-size:14px; padding:30px 16px 40px}
+  /* link to the animation: a strip of film with its reel */
+  .filmbox{position:relative; display:flex; align-items:center; gap:16px; width:fit-content; max-width:100%; box-sizing:border-box; margin:6px auto 20px; padding:25px 20px;
+    background:var(--card); border:1px solid var(--w); border-radius:10px; overflow:hidden; box-shadow:var(--shadow); color:var(--ink); text-decoration:none; transition:transform .18s, box-shadow .18s}
+  .filmbox::before,.filmbox::after{content:""; position:absolute; left:0; right:0; height:14px;
+    background:linear-gradient(90deg, transparent 5px, var(--card) 5px 15px, transparent 15px) 0 50%/20px 6px repeat-x, var(--w)}
+  .filmbox::before{top:0} .filmbox::after{bottom:0}
+  .filmbox:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(60,40,20,.22)}
+  .filmbox:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+  .filmbox .reel{width:78px; height:64px; flex:none}
+  .filmbox .r1{fill:var(--w)} .filmbox .r2{fill:var(--card)} .filmbox .r3{fill:var(--w-lt)}
+  .filmbox .spin{transform-origin:32px 28px; transition:transform 1.2s ease}
+  .filmbox:hover .spin{transform:rotate(216deg)}
+  .filmbox .ft{display:flex; flex-direction:column; line-height:1.3; font-size:15px; color:var(--ink-soft)}
+  .filmbox .ft b{font-size:20px; color:var(--w)}
+  html[data-theme="dark"] .filmbox .ft b{color:var(--ink)}
+  .filmbox .play{width:40px; height:40px; flex:none; margin-left:8px}
+  .filmbox .play circle{fill:none; stroke:var(--w); stroke-width:2} .filmbox .play path{fill:var(--w)}
+  .filmbox:hover .play circle{fill:var(--w)} .filmbox:hover .play path{fill:#fff}
+  @media(max-width:420px){ .filmbox{gap:12px; padding:23px 14px} .filmbox .reel{width:62px; height:51px} .filmbox .ft b{font-size:18px} .filmbox .play{margin-left:0; width:34px; height:34px} }
+  @media(max-width:370px){ .filmbox .play{display:none} }
+  @media(prefers-reduced-motion:reduce){ .filmbox,.filmbox .spin{transition:none} .filmbox:hover,.filmbox:hover .spin{transform:none} }
   footer a{color:var(--w); font-weight:700; text-decoration:none; border-bottom:1px solid currentColor}
 </style>
 </head>
@@ -197,6 +218,7 @@
     <button data-w="marc"><svg class="dot" viewBox="0 0 24 24"><path d="M7 4h10q3 5 1.4 9.5a6.6 6.6 0 0 1-12.8 0Q4 9 7 4z" fill="#b47aa5" stroke="#b47aa5" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 18.5v2M8.5 21h7" fill="none" stroke="#b47aa5" stroke-width="1.8" stroke-linecap="round"/></svg><span>Marc &amp; fine</span></button>
   </div></div>
   <p class="intro" id="intro"></p>
+  <a class="filmbox" id="animlink" href="From%20grape%20to%20spirit.html"><svg class="reel" viewBox="0 0 78 64" aria-hidden="true"><path class="r1" d="M32 46H74a2 2 0 0 1 2 2V60a2 2 0 0 1-2 2H32z"/><g class="r2"><rect x="37" y="47.6" width="3" height="2.4" rx=".6"/><rect x="37" y="57" width="3" height="2.4" rx=".6"/><rect x="43" y="47.6" width="3" height="2.4" rx=".6"/><rect x="43" y="57" width="3" height="2.4" rx=".6"/><rect x="49" y="47.6" width="3" height="2.4" rx=".6"/><rect x="49" y="57" width="3" height="2.4" rx=".6"/><rect x="55" y="47.6" width="3" height="2.4" rx=".6"/><rect x="55" y="57" width="3" height="2.4" rx=".6"/><rect x="61" y="47.6" width="3" height="2.4" rx=".6"/><rect x="61" y="57" width="3" height="2.4" rx=".6"/><rect x="67" y="47.6" width="3" height="2.4" rx=".6"/><rect x="67" y="57" width="3" height="2.4" rx=".6"/><rect x="73" y="47.6" width="3" height="2.4" rx=".6"/><rect x="73" y="57" width="3" height="2.4" rx=".6"/><rect x="38" y="51.6" width="10" height="4" rx=".6"/><rect x="51" y="51.6" width="10" height="4" rx=".6"/><rect x="64" y="51.6" width="9" height="4" rx=".6"/></g><circle class="r1" cx="32" cy="32" r="30"/><g transform="translate(0 4)"><g class="spin"><circle class="r3" cx="32" cy="28" r="24.5"/><g class="r2"><circle cx="32.0" cy="15.0" r="5"/><circle cx="44.4" cy="24.0" r="5"/><circle cx="39.6" cy="38.5" r="5"/><circle cx="24.4" cy="38.5" r="5"/><circle cx="19.6" cy="24.0" r="5"/><circle cx="32" cy="28" r="2.6"/></g></g></g></svg><span class="ft"><b data-fr="Voir l’animation" data-en="Watch the animation">Voir l’animation</b><span data-fr="Étape par étape, en images" data-en="Step by step, in pictures">Étape par étape, en images</span></span><svg class="play" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><path d="M16 12.5v15l12-7.5z"/></svg></a>
   <div class="legend">
     <span><i class="lg-box"></i><b data-fr="Étape essentielle" data-en="Essential step">Étape essentielle</b></span>
     <span><i class="lg-box opt"></i><b data-fr="Étape facultative" data-en="Optional step">Étape facultative</b></span>
@@ -925,6 +947,9 @@ function move(ev){ let x=ev.clientX+14, y=ev.clientY+16; if(x+270>innerWidth) x=
 
 wine = fromHash() || 'cognac';
 render();
+/* the animation opens on the spirit shown here */
+{ const al=document.getElementById('animlink'), sync=()=>{ al.href='From%20grape%20to%20spirit.html#'+WINES[wine].hash; }; sync();
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-wine']}); }
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 </script>
 </body>
